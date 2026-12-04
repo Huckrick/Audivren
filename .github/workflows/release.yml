@@ -48,6 +48,7 @@ jobs:
           pnpm run typecheck
           pnpm run build
       - name: Build pinned Opus tools
+        id: media_macos
         if: runner.os == 'macOS'
         run: pnpm run setup:media
       - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
@@ -58,6 +59,7 @@ jobs:
           update: true
           install: curl make tar mingw-w64-ucrt-x86_64-gcc
       - name: Build pinned Opus tools for Windows x64
+        id: media_windows
         if: runner.os == 'Windows'
         shell: msys2 {0}
         run: node scripts/setup-media.mjs
@@ -69,6 +71,7 @@ jobs:
           AUDIVREN_PACKAGE_DIR: ${{ github.workspace }}/.tools/release
         run: |
           test "$(uname -m)" = arm64
+          pnpm run rust fetch --locked --target aarch64-apple-darwin
           python scripts/package-studio-macos.py
       - name: Build Windows x64 NSIS installer
         if: runner.os == 'Windows'
@@ -98,6 +101,15 @@ jobs:
           path: .tools/release/Audivren-Studio-*
           if-no-files-found: error
           include-hidden-files: true
+      - name: Log native media setup failures
+        if: failure() && (steps.media_macos.outcome == 'failure' || steps.media_windows.outcome == 'failure')
+        shell: bash
+        run: |
+          for log in reports/local/media-setup/*.log; do
+            test -f "$log" || continue
+            echo "=== $log ==="
+            tail -40 "$log"
+          done
 
   publish:
     if: inputs.publish

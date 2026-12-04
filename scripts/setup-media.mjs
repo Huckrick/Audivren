@@ -43,11 +43,10 @@ await Promise.all(lock.sources.map(async (source) => {
   if (digest(data) !== source.sha256) throw new Error(`${source.name}: checksum mismatch; refused extraction/build`);
 }));
 for (const source of lock.sources) {
-  const archive = resolve(sources, source.archive);
-  const listing = await run('tar', ['-tzf', archive], sources, `${source.name}-inventory`);
-  if (listing.split('\n').filter(Boolean).some((p) => !p.startsWith(source.directory + '/') || p.split('/').includes('..'))) throw new Error('Unsafe source archive path');
+  const listing = await run('tar', ['-tzf', source.archive], sources, `${source.name}-inventory`);
+  if (listing.split(/\r?\n/).filter(Boolean).some((p) => !p.startsWith(source.directory + '/') || p.split('/').includes('..'))) throw new Error('Unsafe source archive path');
   await rm(resolve(sources, source.directory), { recursive: true, force: true });
-  await run('tar', ['-xzf', archive], sources, `${source.name}-extract`);
+  await run('tar', ['-xzf', source.archive], sources, `${source.name}-extract`);
   const directory = resolve(sources, source.directory);
   console.log(`Building pinned ${source.name} ${source.version} (source SHA verified)`);
   const options = [`--prefix=${buildPrefix}`, '--disable-shared', '--enable-static', ...source.configure];
