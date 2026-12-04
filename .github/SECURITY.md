@@ -1,3 +1,5 @@
-# Reporting a security vulnerability
+# Security policy
 
-Use GitHub's private vulnerability reporting form on the repository Security tab. Include the affected version, platform, and steps to reproduce. Share only files you have permission to disclose.
+Use GitHub Issues or Discussions for general feedback. Keep vulnerability details, credentials, raw logs, private audio, and local paths out of public posts.
+
+The repository currently has no private vulnerability reporting form. Published advisories appear on the [GitHub Security page](https://github.com/Huckrick/Audivren/security/advisories).
