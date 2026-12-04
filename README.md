@@ -1,8 +1,10 @@
-# Audivren
+<p align="center"><img src="assets/brand/audivren-app-icon.svg" alt="Audivren logo" width="112"></p>
 
-**Open-source audio middleware for games and the interactive web.** Design sound behavior in a visual desktop Studio, compile it into audio banks, and drive playback from your game with Web Audio or the Godot 4 addon.
+<h1 align="center">Audivren</h1>
 
-[Download Studio](https://github.com/Huckrick/Audivren/releases/latest) · [Web SDK quickstart](docs/SDK_QUICKSTART.md) · [Godot 4 guide](adapters/godot/README.md) · [MIT license](LICENSE)
+<p align="center"><strong>Open-source audio middleware for games and the interactive web.</strong><br>Design sound behavior in a visual desktop Studio, compile it into audio banks, and drive playback from your game with Web Audio or the Godot 4 addon.</p>
+
+<p align="center"><strong><a href="https://github.com/Huckrick/Audivren/releases/latest">Download Audivren Studio</a></strong> · <a href="docs/SDK_QUICKSTART.md">Web SDK quickstart</a> · <a href="adapters/godot/README.md">Godot 4 guide</a> · <a href="LICENSE">MIT license</a></p>
 
 ![Audivren’s visual event graph, with parallel and sequential branches and the selected node’s inspector](docs/screenshots/event-blueprint.png)
 
