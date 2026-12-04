@@ -2,9 +2,11 @@
 import argparse
 import hashlib
 import json
+import sys
 import tempfile
+from http.client import HTTPException
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,14 +24,40 @@ def verified(path, record):
     return digest.hexdigest() == record["sha256"]
 
 
-def download(family, destination):
+def fetch_archive(family, destination, url, headers):
     remaining = family["bytes"]
-    with urlopen(family["url"], timeout=30) as response, destination.open("wb") as output:
+    request = Request(url, headers=headers)
+    with urlopen(request, timeout=30) as response, destination.open("wb") as output:
+        if response.status != 200:
+            raise ValueError(f"Official download returned HTTP {response.status}")
         for block in iter(lambda: response.read(1024 * 1024), b""):
             remaining -= len(block)
             if remaining < 0:
                 raise ValueError(f"Archive exceeds the locked size: {family['name']}")
             output.write(block)
+    if remaining:
+        received = family["bytes"] - remaining
+        raise ValueError(f"Received {received} of {family['bytes']} expected archive bytes")
+    if not verified(destination, family):
+        raise ValueError("Archive SHA-256 differs from the font lock")
+
+
+def download(family, destination):
+    url = family["url"]
+    cache_headers = {"Cache-Control": "no-cache"}
+    attempts = (
+        (url, {}),
+        (url, cache_headers),
+        (f"{url}?sha256={family['sha256']}", cache_headers),
+    )
+    for index, (attempt_url, headers) in enumerate(attempts, start=1):
+        try:
+            fetch_archive(family, destination, attempt_url, headers)
+            return
+        except (OSError, HTTPException, ValueError) as error:
+            print(f"{destination.name} download {index}/{len(attempts)}: {error}", file=sys.stderr, flush=True)
+            if index == len(attempts):
+                raise ValueError(f"Could not download the locked Xiaomi archive: {destination.name}") from error
 
 
 def prepare(archives):
@@ -44,7 +72,7 @@ def prepare(archives):
             if not archives:
                 print(f"Downloading official MiSans archive: {name}", flush=True)
                 download(family, archive)
-            if not verified(archive, family):
+            elif not verified(archive, family):
                 raise ValueError(f"Archive differs from the Studio font lock: {name}")
             with ZipFile(archive) as package:
                 for font in family["files"]:
