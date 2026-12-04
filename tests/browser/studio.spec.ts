@@ -1,0 +1,323 @@
+import { test, expect } from '@playwright/test';
+import { spawn } from 'node:child_process';
+import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const studioBin = resolve(root, 'target/debug/audivren-studio');
+
+test.use({ locale: 'en-US' });
+
+async function startStudioServer(port: number, projectDir: string) {
+  const child = spawn(studioBin, [], {
+    cwd: root,
+    env: {
+      ...process.env,
+      AUDIVREN_STUDIO_PORT: String(port),
+      AUDIVREN_STUDIO_PROJECTS: projectDir,
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  await new Promise<void>((done, fail) => {
+    const timer = setTimeout(() => fail(new Error('Studio server startup timeout')), 15000);
+    child.stdout.on('data', (chunk) => {
+      if (chunk.toString().includes('Audivren Studio ready')) {
+        clearTimeout(timer);
+        done();
+      }
+    });
+    child.on('exit', (code) => {
+      clearTimeout(timer);
+      fail(new Error(`Studio server exited early (${code})`));
+    });
+  });
+  return child;
+}
+
+test('WP06 Studio end-to-end: starter project, edit, build, audition, and static three.js export', async ({ page, context }, info) => {
+  test.setTimeout(90000);
+  const projectDir = await mkdtemp(join(tmpdir(), 'audivren-studio-e2e-'));
+  const port = 4400 + Math.floor(Math.random() * 500);
+  const server = await startStudioServer(port, projectDir);
+  const consoleErrors: string[] = [];
+  page.on('pageerror', (err) => consoleErrors.push(err.message));
+
+  try {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
+
+    // Open CC0 starter project from Project Hub without writing JSON
+    await page.getByRole('button', { name: /载入 CC0 示例工程|Load CC0 Starter/ }).first().click();
+    await expect(page.locator('.project-title strong')).toHaveText('Station_01.audproj', { timeout: 10000 });
+
+    // Verify dual explorers render Wwise hierarchy + WorkUnit-grouped events and waveform peaks load
+    await expect(page.locator('.explorer')).toHaveCount(2);
+    await expect(page.locator('.waveform svg').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('.explorer-b .wwise-folder')).toHaveCount(2);
+
+    // Verify balanced bottom dock (Monitor has spacious coordinate chart >= 45% width and zero text clipping)
+    const transportBox = await page.locator('.transport').boundingBox();
+    const monitorBox = await page.locator('.runtime-panel').boundingBox();
+    const transportBottomBox = await page.locator('.transport-bottom').boundingBox();
+    expect(transportBox).toBeTruthy();
+    expect(monitorBox).toBeTruthy();
+    expect(transportBottomBox).toBeTruthy();
+    expect(transportBottomBox!.y + transportBottomBox!.height).toBeLessThanOrEqual(transportBox!.y + transportBox!.height + 1);
+    expect(monitorBox!.width).toBeGreaterThanOrEqual(transportBox!.width);
+    await expect(page.locator('.coord-chart-svg')).toBeVisible();
+    await expect(page.locator('.transport-sync-bar')).toBeVisible();
+
+    // Verify contextual tabs: Audio Asset selected -> shows Source, MUST NOT show Event Blueprint!
+    await expect(page.locator('.editor-tabs button', { hasText: /音频源|Source/ })).toBeVisible();
+    await expect(page.locator('.editor-tabs button', { hasText: /事件蓝图|Event Blueprint/ })).toHaveCount(0);
+
+    // Capture desktop Studio screenshot for visual review
+    await mkdir(resolve(root, 'reports/WP06'), { recursive: true });
+    await page.screenshot({ path: resolve(root, 'reports/WP06/studio-desktop.png') });
+
+    // Select a Sound object (SFX_Impact_Layer) -> MUST NOT show Event Blueprint, DOES show RTPC & State Bindings!
+    await page.locator('.explorer').first().locator('.wwise-row', { hasText: 'SFX_Impact_Layer' }).first().click();
+    await expect(page.locator('.editor-tabs button', { hasText: /事件蓝图|Event Blueprint/ })).toHaveCount(0);
+    await page.locator('.editor-tabs button', { hasText: /RTPC \/ State 绑定|RTPC & State Bindings/ }).click();
+    await expect(page.locator('.state-offset-row')).toHaveCount(1);
+    await page.screenshot({ path: resolve(root, 'reports/WP06/studio-sound-bindings.png') });
+
+    // Open Event Blueprint on sfx.combo_hit -> pure wire-driven DAG (NO parallel/sequential buttons inside nodes!)
+    await page.locator('.explorer-b .wwise-row', { hasText: 'sfx.combo_hit' }).click();
+    await expect(page.locator('.editor-tabs button', { hasText: /事件蓝图|Event Blueprint/ })).toBeVisible();
+    await expect(page.locator('.ue-blueprint-viewport')).toBeVisible();
+    await expect(page.locator('.ue-entry-anchor')).toBeVisible();
+    await expect(page.locator('.ue-mode-toggle')).toHaveCount(0);
+    await expect(page.locator('.ue-wire.exec')).toHaveCount(3);
+    await expect(page.locator('.ue-wire.seq-exec')).toHaveCount(2);
+    await expect(page.locator('.ue-node.ue-setGain')).toHaveCount(2);
+    // Programmatically verify ZERO overlap across all rendered Blueprint nodes
+    const nodeBoxes = await page.locator('.ue-node').evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.x, y: r.y, w: r.width, h: r.height };
+      }),
+    );
+    expect(nodeBoxes.length).toBe(5);
+    for (let i = 0; i < nodeBoxes.length; i++) {
+      for (let j = i + 1; j < nodeBoxes.length; j++) {
+        const a = nodeBoxes[i]!;
+        const b = nodeBoxes[j]!;
+        const overlaps = a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+        expect(overlaps, `Node ${i} overlaps Node ${j}`).toBe(false);
+      }
+    }
+    await page.screenshot({ path: resolve(root, 'reports/WP06/studio-blueprint.png') });
+
+    // Adding a new node via toolbar MUST NOT auto-wire it (appears as unwired!)
+    await page.locator('.ue-hud-bottom button', { hasText: '+ Play' }).click();
+    await expect(page.locator('.ue-node')).toHaveCount(6);
+    await expect(page.locator('.ue-node.ue-unwired')).toHaveCount(1);
+    await expect(page.locator('.ue-wire')).toHaveCount(5);
+
+    // REAL MOUSE DRAG #1: Drag from Node 1's cyan `播完 (On Finished)` pin -> Node 6's `触发 (Trigger In)` pin!
+    const fromPin = (await page.locator('button[aria-label="Node 1 On Finished"]').boundingBox())!;
+    const toPin = (await page.locator('button[aria-label="Node 6 Trigger In"]').boundingBox())!;
+    await page.mouse.move(fromPin.x + fromPin.width / 2, fromPin.y + fromPin.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(toPin.x + toPin.width / 2, toPin.y + toPin.height / 2, { steps: 10 });
+    await page.mouse.up();
+    await expect(page.locator('.ue-wire')).toHaveCount(6);
+    await expect(page.locator('.ue-wire.seq-exec')).toHaveCount(3);
+    await expect(page.locator('.ue-node.ue-unwired')).toHaveCount(0);
+
+    // IN-PLACE TYPE CONVERSION: Convert Node 6 directly from Play -> Bus Volume -> Stop Self while preserving its wire!
+    await expect(page.locator('.bp-inspector-card')).toBeVisible();
+    await page.locator('select[aria-label="Node 6 action type"]').selectOption('setGainBus');
+    await expect(page.locator('.ue-node.ue-setGain')).toHaveCount(3);
+    await expect(page.locator('.ue-wire.seq-exec')).toHaveCount(3);
+    await page.locator('select[aria-label="Node 6 action type"]').selectOption('stopSelf');
+    await expect(page.locator('.ue-node.ue-stopSelf')).toHaveCount(1);
+    await expect(page.locator('.ue-wire.seq-exec')).toHaveCount(3);
+
+    // REAL MOUSE DRAG #2: Pull Node 6's Input pin into empty space to disconnect, then click Undo cleanly!
+    const inPin6 = (await page.locator('button[aria-label="Node 6 Trigger In"]').boundingBox())!;
+    const vpBox = (await page.locator('.ue-blueprint-viewport').boundingBox())!;
+    await page.mouse.move(inPin6.x + inPin6.width / 2, inPin6.y + inPin6.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(vpBox.x + 40, vpBox.y + vpBox.height - 30, { steps: 8 });
+    await page.mouse.up();
+    await expect(page.locator('.ue-wire')).toHaveCount(5);
+    await expect(page.locator('.ue-node.ue-unwired')).toHaveCount(1);
+
+    // Clicking a wire shows the unified obsidian-glass disconnect pill (`断开 / Cut`) — hover alone stays clean!
+    await expect(page.locator('.ue-wire-action-pill')).toHaveCount(0);
+    await page.locator('.ue-wire-hit').first().click({ force: true });
+    await expect(page.locator('.ue-wire-action-pill')).toBeVisible();
+    await page.locator('.ue-wire-action-pill').click();
+    await expect(page.locator('.ue-wire')).toHaveCount(4);
+    await expect(page.locator('.ue-node.ue-unwired')).toHaveCount(2);
+
+    // Pressing Delete while a wire is selected inside Blueprint cuts the wire and NEVER deletes the whole Event!
+    await page.locator('.ue-wire-hit').first().click({ force: true });
+    await page.locator('.ue-blueprint-viewport').focus();
+    await page.keyboard.press('Delete');
+    await expect(page.locator('.ue-wire')).toHaveCount(3);
+    await expect(page.locator('.explorer-b .wwise-row', { hasText: 'sfx.combo_hit' })).toBeVisible();
+
+    // Undo all 7 test mutations cleanly back to original 5-node DAG
+    for (let i = 0; i < 7; i++) {
+      await page.getByRole('button', { name: 'Undo' }).click();
+    }
+    await expect(page.locator('.ue-node')).toHaveCount(5);
+    await expect(page.locator('.ue-wire')).toHaveCount(5);
+
+    // Select first asset to test Inspector edit + Undo
+    await page.locator('.explorer').first().getByRole('button', { name: /Audio/ }).click();
+    await page.locator('.explorer').first().locator('.wwise-row').first().click();
+    await expect(page.locator('.editor-heading h1')).toHaveText('UI_Click_01.wav');
+    const nameInput = page.getByLabel(/对象名称|Object name/);
+    await nameInput.fill('UI_Click_Edited.wav');
+    await nameInput.press('Enter');
+    await expect(page.locator('.editor-heading h1')).toHaveText('UI_Click_Edited.wav');
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(page.locator('.editor-heading h1')).toHaveText('UI_Click_01.wav');
+
+    // Check 3D Spatial Audition tab renders both 2D radar and three.js WebGL canvas
+    await page.getByRole('button', { name: /3D 试听|3D Audition/ }).click();
+    await expect(page.locator('.radar-stage svg')).toBeVisible();
+    await expect(page.locator('.scene-wrap canvas')).toBeVisible();
+
+    // Regression: Spacebar audition on an unbuilt Event MUST run in-memory — ZERO compiler_build & Performance Monitor stays IDLE!
+    await page.locator('.explorer-b .wwise-row', { hasText: 'sfx.combo_hit' }).click();
+    let compilerCalledDuringSpace = false;
+    const onReq = (req: import('@playwright/test').Request) => {
+      if (req.url().includes('/api') && req.postData()?.includes('compiler_build')) {
+        compilerCalledDuringSpace = true;
+      }
+    };
+    page.on('request', onReq);
+    await page.keyboard.press('Space');
+    await page.waitForTimeout(250);
+    page.off('request', onReq);
+    expect(compilerCalledDuringSpace).toBe(false);
+    await expect(page.locator('.runtime-panel .live-badge')).toHaveText('IDLE');
+    await page.keyboard.press('Space');
+
+    // Build complete static site via real Rust Compiler
+    await page.getByRole('button', { name: /构建音频包|Build Bank/ }).click();
+    await expect(page.locator('[data-build-status="succeeded"]')).toHaveText('Build complete', { timeout: 45000 });
+    await expect(page.locator('.build-table tbody tr')).toHaveCount(5);
+
+    // Prepare and play via formal Web Audio Runtime (click sfx.combo_hit first so smart transport targets it)
+    await page.locator('.explorer-b .wwise-row', { hasText: 'sfx.combo_hit' }).click();
+    await page.getByRole('button', { name: /准备试听|Prepare/ }).click();
+    const playBtn = page.locator('.transport').getByRole('button', { name: 'Play', exact: true });
+    await expect(playBtn).toBeEnabled({ timeout: 15000 });
+    await playBtn.click();
+    await expect(page.locator('.live-badge.on')).toHaveText('LIVE');
+
+    // Toggle State preset button in Transport (records live capture event!)
+    await page.locator('.transport-sync-bar button', { hasText: 'Combat' }).click();
+
+    // Switch to Profiler Mode and verify Live Voice Graph, Capture Log, Coordinate Chart, and honest WP07 badges
+    await page.locator('.mode-switch button', { hasText: /性能分析|Profiler/ }).click();
+    await expect(page.locator('.profiler-shell')).toBeVisible();
+    await expect(page.locator('.voice-graph-stage')).toBeVisible();
+    await expect(page.locator('.profiler-bottom .coord-chart-svg')).toBeVisible();
+    await page.screenshot({ path: resolve(root, 'reports/WP06/studio-profiler.png') });
+    await page.locator('.mode-switch button', { hasText: /工作台|Workbench/ }).click();
+
+    // Open exported static three.js site and verify it runs without Studio API
+    const exportLink = page.locator('a', { hasText: /three\.js 产物|three\.js Output/ });
+    const exportHref = await exportLink.getAttribute('href');
+    expect(exportHref).toBeTruthy();
+
+    const exportPage = await context.newPage();
+    await exportPage.goto(exportHref!, { waitUntil: 'networkidle' });
+    await expect(exportPage.locator('#event-select option')).toHaveCount(5, { timeout: 10000 });
+    await exportPage.locator('#unlock-btn').click();
+    await expect(exportPage.locator('#status')).toContainText('Playing', { timeout: 10000 });
+    await exportPage.locator('#dispose-btn').click();
+    await expect(exportPage.locator('#status')).toContainText('Released');
+    await exportPage.close();
+
+    expect(consoleErrors).toEqual([]);
+    await info.attach('studio-evidence', {
+      contentType: 'application/json',
+      body: Buffer.from(JSON.stringify({ port, exportHref, consoleErrors: consoleErrors.length })),
+    });
+  } finally {
+    server.kill('SIGTERM');
+    await rm(projectDir, { recursive: true, force: true });
+  }
+});
+
+test('Studio switches all eight languages and serves its bundled fonts and license locally', async ({ page }) => {
+  test.setTimeout(60000);
+  const projectDir = await mkdtemp(join(tmpdir(), 'audivren-studio-locales-'));
+  const port = 4900 + Math.floor(Math.random() * 500);
+  const url = `http://127.0.0.1:${port}`;
+  const server = await startStudioServer(port, projectDir);
+
+  try {
+    await page.route('**/*', (route) =>
+      route.request().url().startsWith(url + '/') ? route.continue() : route.abort(),
+    );
+    await page.addInitScript(() => {
+      if (localStorage.getItem('audivren-language') === null) {
+        localStorage.setItem('audivren-language', 'zh');
+      }
+    });
+    await page.goto(url);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
+    await page.getByRole('dialog', { name: /工程中心/ }).getByRole('button', { name: '设置' }).click();
+
+    const language = page.locator('#studio-language');
+    await expect(language.locator('option')).toHaveCount(8);
+    for (const [code, label, credits] of [
+      ['zh-Hant', '介面語言', '字型與署名'],
+      ['ja', '表示言語', 'フォントとクレジット'],
+      ['ko', '인터페이스 언어', '글꼴 및 저작권'],
+      ['en', 'Interface Language', 'Fonts & Credits'],
+      ['pt-BR', 'Idioma da interface', 'Fontes e créditos'],
+      ['es', 'Idioma de la interfaz', 'Fuentes y créditos'],
+      ['ru', 'Язык интерфейса', 'Шрифты и авторство'],
+      ['zh-Hans', '界面语言', '字体与署名'],
+    ] as const) {
+      await language.selectOption(code);
+      await expect(page.locator('html')).toHaveAttribute('lang', code);
+      await expect(page.getByRole('combobox', { name: label })).toHaveValue(code);
+      await expect(page.getByRole('heading', { name: credits })).toBeVisible();
+      await expect(page.getByText('© Beijing Xiaomi Mobile Software Co., Ltd.')).toBeVisible();
+      if (code === 'ja') {
+        const heading = page.getByRole('heading', { name: credits });
+        await expect(heading).toHaveCSS('font-family', /^"?Studio MiSans"?,/);
+        const faces = await page.evaluate(async () => (await document.fonts.load('400 13px "Studio MiSans"', '日本語')).length);
+        expect(faces).toBeGreaterThan(0);
+      }
+    }
+
+    await language.selectOption('es');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    const license = await page.request.get(url + '/fonts/MiSans-License.pdf');
+    expect(license.ok()).toBe(true);
+    expect(license.headers()['content-type']).toBe('application/pdf');
+    expect((await license.body()).subarray(0, 5).toString()).toBe('%PDF-');
+
+    const loaded = await page.evaluate(async () => {
+      const checks = [['MiSans Latin', 'Русский Português ¡Español!'], ['Studio MiSans', '简体中文'], ['MiSans TC', '繁體中文']];
+      return Promise.all(checks.map(async ([family, sample]) => {
+        const faces = await document.fonts.load(`400 13px "${family}"`, sample);
+        return faces.some((face) => face.status === 'loaded');
+      }));
+    });
+    expect(loaded).toEqual([true, true, true]);
+    const font = await page.request.get(url + '/fonts/MiSansLatin-Regular.woff2');
+    expect(font.headers()['content-type']).toBe('font/woff2');
+    expect((await font.body()).subarray(0, 4).toString()).toBe('wOF2');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.getByRole('button', { name: 'Abrir ejemplo CC0', exact: true })).toBeVisible();
+  } finally {
+    server.kill('SIGTERM');
+    await rm(projectDir, { recursive: true, force: true });
+  }
+});

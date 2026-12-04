@@ -1,0 +1,10 @@
+{
+  "name": "@audivren/adapter-three",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@audivren/contracts": "workspace:*" }
+}

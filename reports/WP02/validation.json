@@ -1,0 +1,746 @@
+{
+  "workPackage": "WP02",
+  "checkedAtUtc": "2026-11-30T13:08:09.498Z",
+  "host": {
+    "os": "darwin",
+    "arch": "arm64"
+  },
+  "bundleSha256": "21b2839b413b54f4f84715de5b384ce8deb48062ed9cb3375875dbc52749aac5",
+  "allPassed": true,
+  "results": [
+    {
+      "command": "pnpm run doctor",
+      "exitCode": 0,
+      "durationMs": 465,
+      "log": "reports/local/01-doctor.log"
+    },
+    {
+      "command": "pnpm run archive:verify",
+      "exitCode": 0,
+      "durationMs": 258,
+      "log": "reports/local/02-archive:verify.log"
+    },
+    {
+      "command": "pnpm run generate:check",
+      "exitCode": 0,
+      "durationMs": 1190,
+      "log": "reports/local/03-generate:check.log"
+    },
+    {
+      "command": "pnpm run lint",
+      "exitCode": 0,
+      "durationMs": 1114,
+      "log": "reports/local/04-lint.log"
+    },
+    {
+      "command": "pnpm run typecheck",
+      "exitCode": 0,
+      "durationMs": 2008,
+      "log": "reports/local/05-typecheck.log"
+    },
+    {
+      "command": "pnpm run test",
+      "exitCode": 0,
+      "durationMs": 903,
+      "log": "reports/local/06-test.log"
+    },
+    {
+      "command": "pnpm run build",
+      "exitCode": 0,
+      "durationMs": 796,
+      "log": "reports/local/07-build.log"
+    },
+    {
+      "command": "pnpm run test:browser",
+      "exitCode": 0,
+      "durationMs": 3133,
+      "log": "reports/local/08-test:browser.log"
+    },
+    {
+      "command": "pnpm run rust fmt --all -- --check",
+      "exitCode": 0,
+      "durationMs": 301,
+      "log": "reports/local/09-rust.log"
+    },
+    {
+      "command": "pnpm run rust clippy --workspace --all-targets -- -D warnings",
+      "exitCode": 0,
+      "durationMs": 386,
+      "log": "reports/local/10-rust.log"
+    },
+    {
+      "command": "pnpm run rust test --workspace --locked",
+      "exitCode": 0,
+      "durationMs": 612,
+      "log": "reports/local/11-rust.log"
+    },
+    {
+      "command": "pnpm run size",
+      "exitCode": 0,
+      "durationMs": 257,
+      "log": "reports/local/12-size.log"
+    },
+    {
+      "command": "pnpm run dependencies:report",
+      "exitCode": 0,
+      "durationMs": 663,
+      "log": "reports/local/13-dependencies:report.log"
+    },
+    {
+      "command": "pnpm run repository:check",
+      "exitCode": 0,
+      "durationMs": 246,
+      "log": "reports/local/14-repository:check.log"
+    }
+  ],
+  "unitTests": {
+    "passed": 60,
+    "failed": 0
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-11-30T13:08:04.309Z",
+      "duration": 2709.387,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "name": "real OfflineAudioContext renders gain × bus × independent user volume once and then silence",
+        "passed": true,
+        "evidence": [
+          {
+            "browser": "159.0.8154.6",
+            "offlineGain": {
+              "rmsEarly": 0.04427282955747992,
+              "rmsLate": 0.04427282955747992,
+              "rmsSilence": 0,
+              "state": "Ended",
+              "beforeDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              },
+              "afterDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "real fade scheduling stops before the source tail and preserves overlapping linear automation",
+        "passed": true,
+        "evidence": [
+          {
+            "fade": {
+              "rmsEarly": 0.02695687577832005,
+              "rmsLate": 0,
+              "rmsSilence": 0,
+              "state": "Ended",
+              "beforeDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              },
+              "afterDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              }
+            },
+            "ramp": {
+              "at25ms": 0.375,
+              "at75ms": 0.25
+            }
+          }
+        ]
+      },
+      {
+        "name": "real user gesture unlocks live audio; analyser sees signal; stop completes and external context remains owned by host",
+        "passed": true,
+        "evidence": [
+          {
+            "beforeGesture": {
+              "state": "suspended",
+              "beforeGesture": {
+                "ok": false,
+                "error": {
+                  "code": "AUDIO_LOCKED"
+                }
+              }
+            },
+            "signal": {
+              "rms": 0.08879140078331822,
+              "handleState": "Playing",
+              "inspect": {
+                "engine": {
+                  "instances": 1,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 1,
+                  "voiceGains": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0
+              }
+            },
+            "stopped": {
+              "state": "Ended",
+              "inspect": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0
+              }
+            },
+            "disposed": {
+              "contextState": "running",
+              "inspect": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "closing the host Context ends live events, disconnects nodes and rejects later starts",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "M0 HTML demo is usable and release closes its owned AudioContext",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "WP00 browser module/schema/lifecycle harness",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "missing assets stay 404 and fixtures work without Service Worker or Range",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "native equalpower flips channels with world position and listener rotation; distance gain is applied exactly once",
+        "passed": true,
+        "evidence": [
+          {
+            "browser": "159.0.8154.6",
+            "left": {
+              "left": 0.35354846998503553,
+              "right": 4.707782663288901e-8,
+              "during": {
+                "engine": {
+                  "instances": 1,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 1,
+                  "voiceGains": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 1,
+                  "distanceGains": 1,
+                  "emitters": 1,
+                  "hrtfVoices": 0
+                }
+              },
+              "after": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 0,
+                  "hrtfVoices": 0
+                }
+              }
+            },
+            "right": {
+              "left": 2.164860012492667e-17,
+              "right": 0.35354846998503553,
+              "during": {
+                "engine": {
+                  "instances": 1,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 1,
+                  "voiceGains": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 1,
+                  "distanceGains": 1,
+                  "emitters": 1,
+                  "hrtfVoices": 0
+                }
+              },
+              "after": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 0,
+                  "hrtfVoices": 0
+                }
+              }
+            },
+            "rotated": {
+              "left": 2.164860012492667e-17,
+              "right": 0.35354846998503553,
+              "during": {
+                "engine": {
+                  "instances": 1,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 1,
+                  "voiceGains": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 1,
+                  "distanceGains": 1,
+                  "emitters": 1,
+                  "hrtfVoices": 0
+                }
+              },
+              "after": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 0,
+                  "hrtfVoices": 0
+                }
+              }
+            },
+            "far": {
+              "left": 0.17677423499251776,
+              "right": 2.3538913316444506e-8,
+              "during": {
+                "engine": {
+                  "instances": 1,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 1,
+                  "voiceGains": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 1,
+                  "distanceGains": 1,
+                  "emitters": 1,
+                  "hrtfVoices": 0
+                }
+              },
+              "after": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 0,
+                  "hrtfVoices": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "live HRTF produces signal, enforces 8 physical voices, and adapter detach releases every spatial voice",
+        "passed": true,
+        "evidence": [
+          {
+            "started": {
+              "posted": [
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 1
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 2
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 3
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 4
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 5
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 6
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 7
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 8
+                  }
+                },
+                {
+                  "ok": false,
+                  "error": {
+                    "code": "VOICE_LIMIT"
+                  }
+                }
+              ],
+              "inspect": {
+                "engine": {
+                  "instances": 8,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 8,
+                  "voiceGains": 8,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 8,
+                  "distanceGains": 8,
+                  "emitters": 9,
+                  "hrtfVoices": 8
+                }
+              }
+            },
+            "signal": 0.10918070745240348,
+            "afterDetach": {
+              "runtime": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 0,
+                  "hrtfVoices": 0
+                }
+              },
+              "adapter": {
+                "listener": 0,
+                "emitters": 0
+              }
+            },
+            "disposed": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "real three WebGL scene renders and cleans up the audio instance",
+        "passed": true,
+        "evidence": []
+      }
+    ]
+  },
+  "notRun": [
+    "Remote GitHub CI",
+    "Human listening/physical soundcard quality approval",
+    "Firefox/Safari/Android/iOS physical devices",
+    "Later work-package production gates",
+    "M0 owner approval"
+  ]
+}

@@ -1,0 +1,2440 @@
+{
+  "checkedAtUtc": "2026-11-30T14:42:48.425Z",
+  "scope": "Firefox and Playwright WebKit desktop automation on this macOS host; WebKit is not Safari/iOS; no physical-device or human soundcard quality approval",
+  "stats": {
+    "startTime": "2026-11-30T14:40:23.751Z",
+    "duration": 23120.277,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "name": "200-only real long music: 192/256/320 direct and Blob play signal, pause, resume, fade and clean up",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 7210,
+      "evidence": [
+        {
+          "scope": "short functional windows, not full-song/human listening or physical-device approval",
+          "cases": [
+            {
+              "id": 5001,
+              "mode": "direct",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5001,
+                      "state": "Playing",
+                      "currentTimeSec": 0.357333,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 369,
+                "maxSignal": 0.000014343764632940292,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5001,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 369,
+                "maxSignal": 0.000025564291718183085,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 369,
+                "maxSignal": 0.000025564291718183085,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            },
+            {
+              "id": 5002,
+              "mode": "direct",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5002,
+                      "state": "Playing",
+                      "currentTimeSec": 0.362666,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 361,
+                "maxSignal": 0.000013864822903997265,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5002,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 361,
+                "maxSignal": 0.00003260685843997635,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 361,
+                "maxSignal": 0.00003260685843997635,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            },
+            {
+              "id": 5003,
+              "mode": "direct",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5003,
+                      "state": "Playing",
+                      "currentTimeSec": 0.362666,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 361,
+                "maxSignal": 0.00001440339838154614,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5003,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 361,
+                "maxSignal": 0.000029952800105093047,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 361,
+                "maxSignal": 0.000029952800105093047,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            },
+            {
+              "id": 5001,
+              "mode": "blob",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 8175887,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 24527661,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5001,
+                      "state": "Playing",
+                      "currentTimeSec": 0.357333,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 362,
+                "maxSignal": 0.000014343764632940292,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 8175887,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 24527661,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5001,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 362,
+                "maxSignal": 0.000025564291718183085,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 24527661,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 362,
+                "maxSignal": 0.000025564291718183085,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            },
+            {
+              "id": 5002,
+              "mode": "blob",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 10481389,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 31444167,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5002,
+                      "state": "Playing",
+                      "currentTimeSec": 0.362666,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 362,
+                "maxSignal": 0.000013864822903997265,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 10481389,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 31444167,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5002,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 362,
+                "maxSignal": 0.00003260685843997635,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 31444167,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 362,
+                "maxSignal": 0.00003260685843997635,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            },
+            {
+              "id": 5003,
+              "mode": "blob",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 12789247,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 38367741,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5003,
+                      "state": "Playing",
+                      "currentTimeSec": 0.357333,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 364,
+                "maxSignal": 0.00001440339838154614,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 12789247,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 38367741,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5003,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 299.52,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": true,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 364,
+                "maxSignal": 0.000029952800105093047,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 38367741,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 364,
+                "maxSignal": 0.000029952800105093047,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            }
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "200-only real long music: 192/256/320 direct and Blob play signal, pause, resume, fade and clean up",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 8892,
+      "evidence": [
+        {
+          "scope": "short functional windows, not full-song/human listening or physical-device approval",
+          "cases": [
+            {
+              "id": 5001,
+              "mode": "direct",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5001,
+                      "state": "Playing",
+                      "currentTimeSec": 0.3668157506666195,
+                      "durationSec": 362.62,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 723,
+                "maxSignal": 0.000014343762813950889,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5001,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 362.62,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 723,
+                "maxSignal": 0.000025564289899193682,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 723,
+                "maxSignal": 0.000025564289899193682,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            },
+            {
+              "id": 5002,
+              "mode": "direct",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5002,
+                      "state": "Playing",
+                      "currentTimeSec": 0.3641429486389741,
+                      "durationSec": 351.06,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 781,
+                "maxSignal": 0.000013864821085007861,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5002,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 351.06,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 781,
+                "maxSignal": 0.000023327596863964573,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 781,
+                "maxSignal": 0.000023327596863964573,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            },
+            {
+              "id": 5003,
+              "mode": "direct",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5003,
+                      "state": "Playing",
+                      "currentTimeSec": 0.3685573069940544,
+                      "durationSec": 368.02,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 816,
+                "maxSignal": 0.00001440339838154614,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5003,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 368.02,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 816,
+                "maxSignal": 0.000025857665605144575,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "direct",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 0,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": true,
+                    "blob": false,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 816,
+                "maxSignal": 0.000025857665605144575,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            },
+            {
+              "id": 5001,
+              "mode": "blob",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 8175887,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 24527661,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5001,
+                      "state": "Playing",
+                      "currentTimeSec": 0.3650684076661985,
+                      "durationSec": 362.62,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 873,
+                "maxSignal": 0.000014343762813950889,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 8175887,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 24527661,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5001,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 362.62,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 873,
+                "maxSignal": 0.0000329446374962572,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 24527661,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 873,
+                "maxSignal": 0.0000329446374962572,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            },
+            {
+              "id": 5002,
+              "mode": "blob",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 10481389,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 31444167,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5002,
+                      "state": "Playing",
+                      "currentTimeSec": 0.3768562276792594,
+                      "durationSec": 351.06,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 833,
+                "maxSignal": 0.000025905254005920142,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 10481389,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 31444167,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5002,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 351.06,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 833,
+                "maxSignal": 0.000025905254005920142,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 31444167,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 833,
+                "maxSignal": 0.000025905254005920142,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            },
+            {
+              "id": 5003,
+              "mode": "blob",
+              "playing": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 12789247,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 38367741,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5003,
+                      "state": "Playing",
+                      "currentTimeSec": 0.3695965410387654,
+                      "durationSec": 368.02,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": false,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 829,
+                "maxSignal": 0.00001440339838154614,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "stopped": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 1,
+                  "mediaSourceNodes": 1,
+                  "mediaGains": 1,
+                  "objectUrls": 1,
+                  "blobBytes": 12789247,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 38367741,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 3,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [
+                    {
+                      "id": 1,
+                      "generation": 1,
+                      "assetId": 5003,
+                      "state": "Stopped",
+                      "currentTimeSec": 0,
+                      "durationSec": 368.02,
+                      "declaredDurationSec": 299.52,
+                      "nativeDurationMatchesManifest": false,
+                      "paused": true,
+                      "loop": false,
+                      "readyState": 4
+                    }
+                  ],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 829,
+                "maxSignal": 0.000025857665605144575,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              },
+              "released": {
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "externalInputs": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "media": {
+                  "mode": "blob",
+                  "mediaElements": 0,
+                  "mediaSourceNodes": 0,
+                  "mediaGains": 0,
+                  "objectUrls": 0,
+                  "blobBytes": 0,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "peakManagedEncodedBytes": 38367741,
+                  "pendingPreparations": 0,
+                  "pendingPlays": 0,
+                  "listeners": 0,
+                  "capabilities": {
+                    "direct": false,
+                    "blob": true,
+                    "ordinaryLoop": false,
+                    "seek": false
+                  },
+                  "tracks": [],
+                  "decodedPcmInAudioBuffers": 0,
+                  "browserInternalMediaBuffers": "UNOBSERVABLE"
+                },
+                "firstSignalMs": 829,
+                "maxSignal": 0.000025857665605144575,
+                "automatedMutedOutput": true,
+                "humanListening": "PENDING OWNER",
+                "gapless": false
+              }
+            }
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "ordinary Media looping is observed after a real native wrap; no gapless claim",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 1442,
+      "evidence": [
+        {
+          "backend": {
+            "voices": 0,
+            "voiceGains": 0,
+            "externalInputs": 1,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 0,
+            "pcmBytes": 0,
+            "pendingDecodes": 0,
+            "listeners": 0,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "media": {
+            "mode": "direct",
+            "mediaElements": 1,
+            "mediaSourceNodes": 1,
+            "mediaGains": 1,
+            "objectUrls": 0,
+            "blobBytes": 0,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "peakManagedEncodedBytes": 0,
+            "pendingPreparations": 0,
+            "pendingPlays": 0,
+            "listeners": 3,
+            "capabilities": {
+              "direct": true,
+              "blob": false,
+              "ordinaryLoop": true,
+              "seek": false
+            },
+            "tracks": [
+              {
+                "id": 1,
+                "generation": 1,
+                "assetId": 6001,
+                "state": "Playing",
+                "currentTimeSec": 0.002666,
+                "durationSec": 1,
+                "declaredDurationSec": 1,
+                "nativeDurationMatchesManifest": true,
+                "paused": false,
+                "loop": true,
+                "readyState": 4
+              }
+            ],
+            "decodedPcmInAudioBuffers": 0,
+            "browserInternalMediaBuffers": "UNOBSERVABLE"
+          },
+          "firstSignalMs": 3,
+          "maxSignal": 0.013541457243263721,
+          "automatedMutedOutput": true,
+          "humanListening": "PENDING OWNER",
+          "gapless": false
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "ordinary Media looping is observed after a real native wrap; no gapless claim",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 1890,
+      "evidence": [
+        {
+          "backend": {
+            "voices": 0,
+            "voiceGains": 0,
+            "externalInputs": 1,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 0,
+            "pcmBytes": 0,
+            "pendingDecodes": 0,
+            "listeners": 0,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "media": {
+            "mode": "direct",
+            "mediaElements": 1,
+            "mediaSourceNodes": 1,
+            "mediaGains": 1,
+            "objectUrls": 0,
+            "blobBytes": 0,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "peakManagedEncodedBytes": 0,
+            "pendingPreparations": 0,
+            "pendingPlays": 0,
+            "listeners": 3,
+            "capabilities": {
+              "direct": true,
+              "blob": false,
+              "ordinaryLoop": true,
+              "seek": false
+            },
+            "tracks": [
+              {
+                "id": 1,
+                "generation": 1,
+                "assetId": 6001,
+                "state": "Playing",
+                "currentTimeSec": 0,
+                "durationSec": 1,
+                "declaredDurationSec": 1,
+                "nativeDurationMatchesManifest": true,
+                "paused": false,
+                "loop": true,
+                "readyState": 4
+              }
+            ],
+            "decodedPcmInAudioBuffers": 0,
+            "browserInternalMediaBuffers": "UNOBSERVABLE"
+          },
+          "firstSignalMs": 599,
+          "maxSignal": 0.015168784186244011,
+          "automatedMutedOutput": true,
+          "humanListening": "PENDING OWNER",
+          "gapless": false
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "Blob budget, HTTP error, corrupt payload and slow preparation return explicit failure and zero owned nodes",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 1089,
+      "evidence": [
+        {
+          "budget": {
+            "ok": false,
+            "error": {
+              "code": "BUDGET_EXCEEDED"
+            }
+          },
+          "missing": {
+            "ok": false,
+            "error": {
+              "code": "LOAD_FAILED"
+            }
+          },
+          "corrupt": {
+            "ok": false,
+            "error": {
+              "code": "LOAD_FAILED"
+            }
+          },
+          "timeout": {
+            "ok": false,
+            "error": {
+              "code": "MEDIA_TIMEOUT"
+            }
+          },
+          "released": {
+            "backend": {
+              "voices": 0,
+              "voiceGains": 0,
+              "externalInputs": 0,
+              "buses": 0,
+              "userGains": 0,
+              "assets": 0,
+              "pcmBytes": 0,
+              "pendingDecodes": 0,
+              "listeners": 0,
+              "pendingNotifications": 0,
+              "ownsContext": false,
+              "contextState": "closed"
+            },
+            "media": {
+              "mode": "direct",
+              "mediaElements": 0,
+              "mediaSourceNodes": 0,
+              "mediaGains": 0,
+              "objectUrls": 0,
+              "blobBytes": 0,
+              "inflightEncoded": 0,
+              "copyBytes": 0,
+              "peakManagedEncodedBytes": 0,
+              "pendingPreparations": 0,
+              "pendingPlays": 0,
+              "listeners": 0,
+              "capabilities": {
+                "direct": false,
+                "blob": false,
+                "ordinaryLoop": false,
+                "seek": false
+              },
+              "tracks": [],
+              "decodedPcmInAudioBuffers": 0,
+              "browserInternalMediaBuffers": "UNOBSERVABLE"
+            },
+            "firstSignalMs": null,
+            "maxSignal": 0,
+            "automatedMutedOutput": true,
+            "humanListening": "PENDING OWNER",
+            "gapless": false
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "Blob budget, HTTP error, corrupt payload and slow preparation return explicit failure and zero owned nodes",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 455,
+      "evidence": [
+        {
+          "budget": {
+            "ok": false,
+            "error": {
+              "code": "BUDGET_EXCEEDED"
+            }
+          },
+          "missing": {
+            "ok": false,
+            "error": {
+              "code": "LOAD_FAILED"
+            }
+          },
+          "corrupt": {
+            "ok": false,
+            "error": {
+              "code": "LOAD_FAILED"
+            }
+          },
+          "timeout": {
+            "ok": false,
+            "error": {
+              "code": "MEDIA_TIMEOUT"
+            }
+          },
+          "released": {
+            "backend": {
+              "voices": 0,
+              "voiceGains": 0,
+              "externalInputs": 0,
+              "buses": 0,
+              "userGains": 0,
+              "assets": 0,
+              "pcmBytes": 0,
+              "pendingDecodes": 0,
+              "listeners": 0,
+              "pendingNotifications": 0,
+              "ownsContext": false,
+              "contextState": "closed"
+            },
+            "media": {
+              "mode": "direct",
+              "mediaElements": 0,
+              "mediaSourceNodes": 0,
+              "mediaGains": 0,
+              "objectUrls": 0,
+              "blobBytes": 0,
+              "inflightEncoded": 0,
+              "copyBytes": 0,
+              "peakManagedEncodedBytes": 0,
+              "pendingPreparations": 0,
+              "pendingPlays": 0,
+              "listeners": 0,
+              "capabilities": {
+                "direct": false,
+                "blob": false,
+                "ordinaryLoop": false,
+                "seek": false
+              },
+              "tracks": [],
+              "decodedPcmInAudioBuffers": 0,
+              "browserInternalMediaBuffers": "UNOBSERVABLE"
+            },
+            "firstSignalMs": null,
+            "maxSignal": 0,
+            "automatedMutedOutput": true,
+            "humanListening": "PENDING OWNER",
+            "gapless": false
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "release cancels in-flight Media, stale handles cannot restart, and repeated dispose is stable",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 390,
+      "evidence": [
+        {
+          "playing": {
+            "ok": false,
+            "error": {
+              "code": "CANCELLED"
+            }
+          },
+          "stale": {
+            "ok": false,
+            "error": {
+              "code": "INSTANCE_ENDED"
+            }
+          },
+          "same": true,
+          "disposal": {
+            "ok": true
+          },
+          "inspect": {
+            "backend": {
+              "voices": 0,
+              "voiceGains": 0,
+              "externalInputs": 0,
+              "buses": 0,
+              "userGains": 0,
+              "assets": 0,
+              "pcmBytes": 0,
+              "pendingDecodes": 0,
+              "listeners": 0,
+              "pendingNotifications": 0,
+              "ownsContext": false,
+              "contextState": "running"
+            },
+            "media": {
+              "mode": "direct",
+              "mediaElements": 0,
+              "mediaSourceNodes": 0,
+              "mediaGains": 0,
+              "objectUrls": 0,
+              "blobBytes": 0,
+              "inflightEncoded": 0,
+              "copyBytes": 0,
+              "peakManagedEncodedBytes": 0,
+              "pendingPreparations": 0,
+              "pendingPlays": 0,
+              "listeners": 0,
+              "capabilities": {
+                "direct": false,
+                "blob": false,
+                "ordinaryLoop": false,
+                "seek": false
+              },
+              "tracks": [],
+              "decodedPcmInAudioBuffers": 0,
+              "browserInternalMediaBuffers": "UNOBSERVABLE"
+            }
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "release cancels in-flight Media, stale handles cannot restart, and repeated dispose is stable",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 288,
+      "evidence": [
+        {
+          "playing": {
+            "ok": false,
+            "error": {
+              "code": "CANCELLED"
+            }
+          },
+          "stale": {
+            "ok": false,
+            "error": {
+              "code": "INSTANCE_ENDED"
+            }
+          },
+          "same": true,
+          "disposal": {
+            "ok": true
+          },
+          "inspect": {
+            "backend": {
+              "voices": 0,
+              "voiceGains": 0,
+              "externalInputs": 0,
+              "buses": 0,
+              "userGains": 0,
+              "assets": 0,
+              "pcmBytes": 0,
+              "pendingDecodes": 0,
+              "listeners": 0,
+              "pendingNotifications": 0,
+              "ownsContext": false,
+              "contextState": "running"
+            },
+            "media": {
+              "mode": "direct",
+              "mediaElements": 0,
+              "mediaSourceNodes": 0,
+              "mediaGains": 0,
+              "objectUrls": 0,
+              "blobBytes": 0,
+              "inflightEncoded": 0,
+              "copyBytes": 0,
+              "peakManagedEncodedBytes": 0,
+              "pendingPreparations": 0,
+              "pendingPlays": 0,
+              "listeners": 0,
+              "capabilities": {
+                "direct": false,
+                "blob": false,
+                "ordinaryLoop": false,
+                "seek": false
+              },
+              "tracks": [],
+              "decodedPcmInAudioBuffers": 0,
+              "browserInternalMediaBuffers": "UNOBSERVABLE"
+            }
+          }
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "physicalDevices": {
+    "androidChrome": "NOT RUN",
+    "iOSSafari": "NOT RUN",
+    "realSafariBrowser": "NOT RUN"
+  },
+  "ownerLongRun": "PENDING OWNER — one-hour automatic soak cancelled by explicit request"
+}

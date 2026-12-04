@@ -1,0 +1,14 @@
+packages:
+  - packages/*
+  - apps/studio-ui
+
+storeDir: .tools/pnpm-store
+cacheDir: .tools/pnpm-cache
+autoInstallPeers: false
+strictPeerDependencies: true
+# Static upload needs no Images emulation; exclude its native LGPL libvips graph.
+# This removes an unused dependency, without patching third-party source.
+overrides:
+  'miniflare@5.20261127.1-beta>sharp': '-'
+allowBuilds:
+  esbuild: true

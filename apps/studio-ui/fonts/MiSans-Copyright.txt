@@ -1,0 +1,10 @@
+Audivren Studio uses the MiSans typefaces.
+
+MiSans / MiSans TC (4.009) and MiSans Latin (4.007)
+Font copyright holder: Beijing Xiaomi Mobile Software Co., Ltd.
+MiSans: Copyright © 2020–2025
+MiSans TC: Copyright © 2023–2025
+MiSans Latin: Copyright © 2020–2024
+See the copyright notices in the original font files and MiSans-License.pdf.
+
+Source: https://hyperos.mi.com/font/zh/download/

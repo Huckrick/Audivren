@@ -1,0 +1,11 @@
+{
+  "workPackage": "WP06",
+  "milestone": "M1-implementation-owner-authorized",
+  "ownerGate": "PENDING",
+  "M0Approval": "PENDING",
+  "cloudflare": "DEFERRED_BY_OWNER",
+  "longSoak": "OWNER_MANUAL",
+  "authorizedThrough": "WP06",
+  "maintenance": "Existing Studio, CLI, Web and Godot integration hardening; simulated acceptance authorized 2026-12-02",
+  "firstPartyLicense": "MIT"
+}

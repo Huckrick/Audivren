@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Audivren Static Scene</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="export-shell">
+    <header class="export-bar">
+      <div class="export-brand">
+        <strong>Audivren</strong>
+        <span>STATIC THREE.JS RUNTIME</span>
+      </div>
+      <div class="export-controls">
+        <select id="event-select" aria-label="Event"></select>
+        <label class="export-check"><input id="spatial-toggle" type="checkbox" checked> 3D Spatial</label>
+        <button id="unlock-btn" class="primary">Unlock &amp; Play</button>
+        <button id="stop-btn">Stop</button>
+        <button id="dispose-btn">Release</button>
+      </div>
+      <div class="export-status" id="status">Click Unlock &amp; Play to start Web Audio</div>
+    </header>
+    <section class="export-stage">
+      <canvas id="scene-canvas" aria-label="three.js audio scene"></canvas>
+      <div class="export-hud">
+        <label>Emitter X <input id="emitter-x" type="range" min="-12" max="12" step="0.2" value="3"><span id="emitter-x-val">3.0 m</span></label>
+        <label>Emitter Z <input id="emitter-z" type="range" min="-12" max="12" step="0.2" value="0"><span id="emitter-z-val">0.0 m</span></label>
+        <label>User Volume <input id="user-vol" type="range" min="-60" max="0" step="1" value="-6"><span id="user-vol-val">-6 dB</span></label>
+        <div class="export-metrics" id="metrics">Voices: 0 · PCM: 0 KiB</div>
+      </div>
+    </section>
+    <footer class="export-footer">
+      <span>Audio powered by Audivren — by Astresonic</span>
+      <span id="build-meta">Pure static output · No dynamic server or Range required</span>
+    </footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

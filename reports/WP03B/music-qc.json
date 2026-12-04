@@ -1,0 +1,885 @@
+{
+  "source": {
+    "title": "Goldberg Variations BWV 988 — Aria",
+    "composer": "Johann Sebastian Bach",
+    "performer": "Kimiko Ishizaka",
+    "producer": "Anne-Marie Sylvestre",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "authorPage": "https://opengoldbergvariations.org/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_BWV_988_01_Aria.flac",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Goldberg_Variations_BWV_988_01_Aria.flac",
+    "bytes": 81737255,
+    "upstreamSha1": "d7714c9de3ac6f091741fb097a7981aeec63ec49",
+    "sha256": "9f09f3add96b887b890d896c188b336db0aad30a3c7820de8913f1ce2aaf644d",
+    "durationSec": 299.52,
+    "verifiedLosslessPcm": {
+      "sampleRateHz": 96000,
+      "channels": 2,
+      "frames": 28753920,
+      "float32PcmBytes": 230031360
+    },
+    "cachePath": ".tools/goldberg-aria.flac",
+    "checkedAt": "2026-11-30",
+    "usage": "Local lossless master; selected audition excerpts/encoded legal targets only in M0 deployment. Full master excluded from Git and Web deployment."
+  },
+  "records": [
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 192,
+        "complexity": 10,
+        "discardComments": true,
+        "serial": "2668229549",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": -3.1427286254862946e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0011843442916870117,
+          -0.0011326074600219727
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03324826538407609,
+        "samplePeak": 0.37371957302093506,
+        "sampleRateHz": 96000
+      },
+      "levelDeltaDb": 0.0017540540159157738,
+      "licenseRef": "ishizaka-goldberg-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "truePeak": "NOT MEASURED"
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": -4.733035424648443e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          1.9735484858550775e-34,
+          1.9735484858550775e-34
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0007337325369007885,
+          -0.0006515958230011165
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.033254980314247486,
+        "samplePeak": 0.3747968077659607,
+        "sampleRateHz": 96000
+      },
+      "schemaVersion": 1,
+      "source": ".tools/goldberg-aria.flac",
+      "sourceHash": "9f09f3add96b887b890d896c188b336db0aad30a3c7820de8913f1ce2aaf644d",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -3.1427286254862946e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0011843442916870117,
+          -0.0011326074600219727
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03324826538407609,
+        "samplePeak": 0.37371957302093506,
+        "sampleRateHz": 96000
+      },
+      "target": ".tools/music-build/7a66260a80ffcc86c6c45be07c2c3999cda973aee8d829fa39557be0b89fd816.opus",
+      "targetBytes": 8175887,
+      "targetHash": "7a66260a80ffcc86c6c45be07c2c3999cda973aee8d829fa39557be0b89fd816",
+      "trimFrames": null,
+      "assetId": 5001,
+      "kind": "full-bgm",
+      "title": "192kbps VBR · Aria 299.52s",
+      "url": "7a66260a80ffcc86c6c45be07c2c3999cda973aee8d829fa39557be0b89fd816.opus",
+      "nominalKbps": 192,
+      "actualAverageKbps": 218.3730502136752
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 256,
+        "complexity": 10,
+        "discardComments": true,
+        "serial": "2668229549",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": -3.1427286254862946e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0011843442916870117,
+          -0.0011326074600219727
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03324826538407609,
+        "samplePeak": 0.37371957302093506,
+        "sampleRateHz": 96000
+      },
+      "levelDeltaDb": 0.001984188567222196,
+      "licenseRef": "ishizaka-goldberg-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "truePeak": "NOT MEASURED"
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": -0.0000013813431785542572,
+        "durationSec": 299.52,
+        "firstFrame": [
+          1.9735484858550775e-34,
+          1.9735484858550775e-34
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0007336319540627301,
+          -0.000655694748274982
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03325586142391831,
+        "samplePeak": 0.3761424422264099,
+        "sampleRateHz": 96000
+      },
+      "schemaVersion": 1,
+      "source": ".tools/goldberg-aria.flac",
+      "sourceHash": "9f09f3add96b887b890d896c188b336db0aad30a3c7820de8913f1ce2aaf644d",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -3.1427286254862946e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0011843442916870117,
+          -0.0011326074600219727
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03324826538407609,
+        "samplePeak": 0.37371957302093506,
+        "sampleRateHz": 96000
+      },
+      "target": ".tools/music-build/c3c41b81ec3bee102b64d9e1c4883c00134f7848641884822fcc52eb52d7a412.opus",
+      "targetBytes": 10481389,
+      "targetHash": "c3c41b81ec3bee102b64d9e1c4883c00134f7848641884822fcc52eb52d7a412",
+      "trimFrames": null,
+      "assetId": 5002,
+      "kind": "full-bgm",
+      "title": "256kbps VBR · Aria 299.52s",
+      "url": "c3c41b81ec3bee102b64d9e1c4883c00134f7848641884822fcc52eb52d7a412.opus",
+      "nominalKbps": 256,
+      "actualAverageKbps": 279.9516292735043
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 320,
+        "complexity": 10,
+        "discardComments": true,
+        "serial": "2668229549",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": -3.1427286254862946e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0011843442916870117,
+          -0.0011326074600219727
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03324826538407609,
+        "samplePeak": 0.37371957302093506,
+        "sampleRateHz": 96000
+      },
+      "levelDeltaDb": 0.0008138831301641492,
+      "licenseRef": "ishizaka-goldberg-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "truePeak": "NOT MEASURED"
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 7.510895225812515e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          1.9735484858550775e-34,
+          1.9735484858550775e-34
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0007349761435762048,
+          -0.0006557900924235582
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03325138095096271,
+        "samplePeak": 0.3740386366844177,
+        "sampleRateHz": 96000
+      },
+      "schemaVersion": 1,
+      "source": ".tools/goldberg-aria.flac",
+      "sourceHash": "9f09f3add96b887b890d896c188b336db0aad30a3c7820de8913f1ce2aaf644d",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -3.1427286254862946e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0011843442916870117,
+          -0.0011326074600219727
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03324826538407609,
+        "samplePeak": 0.37371957302093506,
+        "sampleRateHz": 96000
+      },
+      "target": ".tools/music-build/2e4286de9f7b49281469ef1659e38b5a9e2762b454d3c9fb8e68509b6c599916.opus",
+      "targetBytes": 12789247,
+      "targetHash": "2e4286de9f7b49281469ef1659e38b5a9e2762b454d3c9fb8e68509b6c599916",
+      "trimFrames": null,
+      "assetId": 5003,
+      "kind": "full-bgm",
+      "title": "320kbps VBR · Aria 299.52s",
+      "url": "2e4286de9f7b49281469ef1659e38b5a9e2762b454d3c9fb8e68509b6c599916.opus",
+      "nominalKbps": 320,
+      "actualAverageKbps": 341.5931356837607
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 256,
+        "complexity": 10,
+        "discardComments": true,
+        "serial": "2668229549",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": -3.1427286254862946e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0011843442916870117,
+          -0.0011326074600219727
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03324826538407609,
+        "samplePeak": 0.37371957302093506,
+        "sampleRateHz": 96000
+      },
+      "levelDeltaDb": -0.017976826283960155,
+      "licenseRef": "ishizaka-goldberg-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "truePeak": "NOT MEASURED"
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 0.0000192228894003487,
+        "durationSec": 1,
+        "firstFrame": [
+          -0.005309329368174076,
+          -0.009953928180038929
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0.014334524981677532,
+          -0.008512284606695175
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.012744617591577629,
+        "samplePeak": 0.06892866641283035,
+        "sampleRateHz": 96000
+      },
+      "schemaVersion": 1,
+      "source": ".tools/goldberg-aria.flac",
+      "sourceHash": "9f09f3add96b887b890d896c188b336db0aad30a3c7820de8913f1ce2aaf644d",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.000015401254097620647,
+        "durationSec": 1,
+        "firstFrame": [
+          -0.007416129112243652,
+          -0.014076471328735352
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0.0286940336227417,
+          -0.016507506370544434
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.012771021913661515,
+        "samplePeak": 0.06888735294342041,
+        "sampleRateHz": 96000
+      },
+      "target": ".tools/music-build/77ab6e3d310932b7fec72a989cc645d75bef36c5d7c4f060bc8b9b982d7fbc4b.opus",
+      "targetBytes": 36218,
+      "targetHash": "77ab6e3d310932b7fec72a989cc645d75bef36c5d7c4f060bc8b9b982d7fbc4b",
+      "trimFrames": {
+        "endFrame": 11616000,
+        "startFrame": 11520000
+      },
+      "assetId": 6001,
+      "kind": "loop-probe",
+      "title": "1s real music excerpt · ordinary loop",
+      "url": "77ab6e3d310932b7fec72a989cc645d75bef36c5d7c4f060bc8b9b982d7fbc4b.opus",
+      "nominalKbps": 256,
+      "actualAverageKbps": 289.744
+    },
+    {
+      "codec": "pcm",
+      "encoder": {
+        "format": "float32 PCM",
+        "name": "hound",
+        "reason": "lossless or sensitive short loop exception",
+        "version": "3.5.1"
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": -3.1427286254862946e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0011843442916870117,
+          -0.0011326074600219727
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03324826538407609,
+        "samplePeak": 0.37371957302093506,
+        "sampleRateHz": 96000
+      },
+      "levelDeltaDb": 0,
+      "licenseRef": "ishizaka-goldberg-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/wav",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "truePeak": "NOT MEASURED"
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 5.097917281091213e-7,
+        "durationSec": 20,
+        "firstFrame": [
+          -0.007416129112243652,
+          -0.014076471328735352
+        ],
+        "frames": 1920000,
+        "lastFrame": [
+          0.04572117328643799,
+          0.004250764846801758
+        ],
+        "pcmBytes": 15360000,
+        "rms": 0.02971682147921442,
+        "samplePeak": 0.23318183422088623,
+        "sampleRateHz": 96000
+      },
+      "schemaVersion": 1,
+      "source": ".tools/goldberg-aria.flac",
+      "sourceHash": "9f09f3add96b887b890d896c188b336db0aad30a3c7820de8913f1ce2aaf644d",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 5.097917281091213e-7,
+        "durationSec": 20,
+        "firstFrame": [
+          -0.007416129112243652,
+          -0.014076471328735352
+        ],
+        "frames": 1920000,
+        "lastFrame": [
+          0.04572117328643799,
+          0.004250764846801758
+        ],
+        "pcmBytes": 15360000,
+        "rms": 0.02971682147921442,
+        "samplePeak": 0.23318183422088623,
+        "sampleRateHz": 96000
+      },
+      "target": ".tools/music-build/f4d40e4312093b5c3098f9ff96cf5844b3d1edadcf8092dd89fa735327491a47.wav",
+      "targetBytes": 15360068,
+      "targetHash": "f4d40e4312093b5c3098f9ff96cf5844b3d1edadcf8092dd89fa735327491a47",
+      "trimFrames": {
+        "endFrame": 13440000,
+        "startFrame": 11520000
+      },
+      "assetId": 6101,
+      "kind": "quality-reference",
+      "title": "20s lossless PCM audition reference",
+      "url": "f4d40e4312093b5c3098f9ff96cf5844b3d1edadcf8092dd89fa735327491a47.wav",
+      "nominalKbps": null,
+      "actualAverageKbps": 6144.0272
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 192,
+        "complexity": 10,
+        "discardComments": true,
+        "serial": "2668229549",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": -3.1427286254862946e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0011843442916870117,
+          -0.0011326074600219727
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03324826538407609,
+        "samplePeak": 0.37371957302093506,
+        "sampleRateHz": 96000
+      },
+      "levelDeltaDb": 0.0047067743205894625,
+      "licenseRef": "ishizaka-goldberg-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "truePeak": "NOT MEASURED"
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 2.5678855664888665e-7,
+        "durationSec": 20,
+        "firstFrame": [
+          -0.00508226128295064,
+          -0.009859777055680752
+        ],
+        "frames": 1920000,
+        "lastFrame": [
+          0.02327834442257881,
+          0.002440620446577668
+        ],
+        "pcmBytes": 15360000,
+        "rms": 0.029732929014757874,
+        "samplePeak": 0.23613695800304413,
+        "sampleRateHz": 96000
+      },
+      "schemaVersion": 1,
+      "source": ".tools/goldberg-aria.flac",
+      "sourceHash": "9f09f3add96b887b890d896c188b336db0aad30a3c7820de8913f1ce2aaf644d",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 5.097917281091213e-7,
+        "durationSec": 20,
+        "firstFrame": [
+          -0.007416129112243652,
+          -0.014076471328735352
+        ],
+        "frames": 1920000,
+        "lastFrame": [
+          0.04572117328643799,
+          0.004250764846801758
+        ],
+        "pcmBytes": 15360000,
+        "rms": 0.02971682147921442,
+        "samplePeak": 0.23318183422088623,
+        "sampleRateHz": 96000
+      },
+      "target": ".tools/music-build/a523030445a8c1a590302f028949d1280f849081954de4b8010fbc3ce2106351.opus",
+      "targetBytes": 547821,
+      "targetHash": "a523030445a8c1a590302f028949d1280f849081954de4b8010fbc3ce2106351",
+      "trimFrames": {
+        "endFrame": 13440000,
+        "startFrame": 11520000
+      },
+      "assetId": 6201,
+      "kind": "quality-excerpt",
+      "title": "20s matched excerpt · 192kbps",
+      "url": "a523030445a8c1a590302f028949d1280f849081954de4b8010fbc3ce2106351.opus",
+      "nominalKbps": 192,
+      "actualAverageKbps": 219.1284
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 256,
+        "complexity": 10,
+        "discardComments": true,
+        "serial": "2668229549",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": -3.1427286254862946e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0011843442916870117,
+          -0.0011326074600219727
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03324826538407609,
+        "samplePeak": 0.37371957302093506,
+        "sampleRateHz": 96000
+      },
+      "levelDeltaDb": -0.0001283292045155668,
+      "licenseRef": "ishizaka-goldberg-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "truePeak": "NOT MEASURED"
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": -0.0000019637503564462183,
+        "durationSec": 20,
+        "firstFrame": [
+          -0.005309329368174076,
+          -0.009953928180038929
+        ],
+        "frames": 1920000,
+        "lastFrame": [
+          0.023349113762378693,
+          0.002480874303728342
+        ],
+        "pcmBytes": 15360000,
+        "rms": 0.02971638243289346,
+        "samplePeak": 0.23319149017333984,
+        "sampleRateHz": 96000
+      },
+      "schemaVersion": 1,
+      "source": ".tools/goldberg-aria.flac",
+      "sourceHash": "9f09f3add96b887b890d896c188b336db0aad30a3c7820de8913f1ce2aaf644d",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 5.097917281091213e-7,
+        "durationSec": 20,
+        "firstFrame": [
+          -0.007416129112243652,
+          -0.014076471328735352
+        ],
+        "frames": 1920000,
+        "lastFrame": [
+          0.04572117328643799,
+          0.004250764846801758
+        ],
+        "pcmBytes": 15360000,
+        "rms": 0.02971682147921442,
+        "samplePeak": 0.23318183422088623,
+        "sampleRateHz": 96000
+      },
+      "target": ".tools/music-build/f8e115913afdb942494f2c3f079d5b5f2cc2ffabcfd8062a7e7a8eb7ed86ed98.opus",
+      "targetBytes": 702004,
+      "targetHash": "f8e115913afdb942494f2c3f079d5b5f2cc2ffabcfd8062a7e7a8eb7ed86ed98",
+      "trimFrames": {
+        "endFrame": 13440000,
+        "startFrame": 11520000
+      },
+      "assetId": 6202,
+      "kind": "quality-excerpt",
+      "title": "20s matched excerpt · 256kbps",
+      "url": "f8e115913afdb942494f2c3f079d5b5f2cc2ffabcfd8062a7e7a8eb7ed86ed98.opus",
+      "nominalKbps": 256,
+      "actualAverageKbps": 280.80159999999995
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 320,
+        "complexity": 10,
+        "discardComments": true,
+        "serial": "2668229549",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": -3.1427286254862946e-7,
+        "durationSec": 299.52,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 28753920,
+        "lastFrame": [
+          -0.0011843442916870117,
+          -0.0011326074600219727
+        ],
+        "pcmBytes": 230031360,
+        "rms": 0.03324826538407609,
+        "samplePeak": 0.37371957302093506,
+        "sampleRateHz": 96000
+      },
+      "levelDeltaDb": 0.0007755795053729427,
+      "licenseRef": "ishizaka-goldberg-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "truePeak": "NOT MEASURED"
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 0.0000029342249207706674,
+        "durationSec": 20,
+        "firstFrame": [
+          -0.005309539847075939,
+          -0.009954018518328667
+        ],
+        "frames": 1920000,
+        "lastFrame": [
+          0.023329319432377815,
+          0.0024748011492192745
+        ],
+        "pcmBytes": 15360000,
+        "rms": 0.029719475068850497,
+        "samplePeak": 0.23241260647773743,
+        "sampleRateHz": 96000
+      },
+      "schemaVersion": 1,
+      "source": ".tools/goldberg-aria.flac",
+      "sourceHash": "9f09f3add96b887b890d896c188b336db0aad30a3c7820de8913f1ce2aaf644d",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 5.097917281091213e-7,
+        "durationSec": 20,
+        "firstFrame": [
+          -0.007416129112243652,
+          -0.014076471328735352
+        ],
+        "frames": 1920000,
+        "lastFrame": [
+          0.04572117328643799,
+          0.004250764846801758
+        ],
+        "pcmBytes": 15360000,
+        "rms": 0.02971682147921442,
+        "samplePeak": 0.23318183422088623,
+        "sampleRateHz": 96000
+      },
+      "target": ".tools/music-build/d3ecc1b427f18e941ec98e9efd72d7c87c3df6164b33420b7a0f2c83061a6ea8.opus",
+      "targetBytes": 855984,
+      "targetHash": "d3ecc1b427f18e941ec98e9efd72d7c87c3df6164b33420b7a0f2c83061a6ea8",
+      "trimFrames": {
+        "endFrame": 13440000,
+        "startFrame": 11520000
+      },
+      "assetId": 6203,
+      "kind": "quality-excerpt",
+      "title": "20s matched excerpt · 320kbps",
+      "url": "d3ecc1b427f18e941ec98e9efd72d7c87c3df6164b33420b7a0f2c83061a6ea8.opus",
+      "nominalKbps": 320,
+      "actualAverageKbps": 342.3936
+    }
+  ],
+  "humanListening": "PENDING OWNER",
+  "ordinaryLoop": "NOT gapless / not sample-accurate Media looping",
+  "physicalDevices": "NOT RUN"
+}

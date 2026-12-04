@@ -1,0 +1,45 @@
+{
+  "phase": "WP00",
+  "releaseGate": "NOT RUN — Event/Bank/real audio entries not implemented",
+  "compression": {
+    "gzipLevel": 9,
+    "brotliQuality": 11
+  },
+  "entries": [
+    {
+      "name": "contracts",
+      "rawBytes": 0,
+      "minifiedBytes": 0,
+      "gzipBytes": 20,
+      "brotliBytes": 1,
+      "inputs": [
+        "packages/contracts/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/contracts.min.js"
+      ]
+    },
+    {
+      "name": "runtime-core",
+      "rawBytes": 3162,
+      "minifiedBytes": 1757,
+      "gzipBytes": 789,
+      "brotliBytes": 695,
+      "inputs": [
+        "packages/runtime-core/src/result.ts",
+        "packages/runtime-core/src/session.ts",
+        "packages/runtime-core/src/cancellation.ts",
+        "packages/runtime-core/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/runtime-core.min.js"
+      ]
+    }
+  ],
+  "dynamicChunks": [],
+  "audioMedia": "NOT IMPLEMENTED",
+  "wasmBytes": 0,
+  "desktopShell": "NOT IMPLEMENTED"
+}

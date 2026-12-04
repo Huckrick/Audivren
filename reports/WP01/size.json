@@ -1,0 +1,108 @@
+{
+  "phase": "WP01",
+  "releaseGate": "M0 real Buffer entry measured; Standard/Spatial/Media/production gates not yet implemented or approved",
+  "compression": {
+    "gzipLevel": 9,
+    "brotliQuality": 11
+  },
+  "entries": [
+    {
+      "name": "contracts",
+      "rawBytes": 0,
+      "minifiedBytes": 0,
+      "gzipBytes": 20,
+      "brotliBytes": 1,
+      "inputs": [
+        "packages/contracts/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/contracts.min.js"
+      ]
+    },
+    {
+      "name": "runtime-core",
+      "rawBytes": 10292,
+      "minifiedBytes": 6219,
+      "gzipBytes": 2119,
+      "brotliBytes": 1932,
+      "inputs": [
+        "packages/runtime-core/src/result.ts",
+        "packages/runtime-core/src/session.ts",
+        "packages/runtime-core/src/cancellation.ts",
+        "packages/runtime-core/src/buffer-engine.ts",
+        "packages/runtime-core/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/runtime-core.min.js"
+      ]
+    },
+    {
+      "name": "backend-web",
+      "rawBytes": 11799,
+      "minifiedBytes": 7924,
+      "gzipBytes": 2661,
+      "brotliBytes": 2411,
+      "inputs": [
+        "packages/backend-web/src/gain.ts",
+        "packages/backend-web/src/web-audio.ts",
+        "packages/backend-web/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/backend-web.min.js"
+      ]
+    },
+    {
+      "name": "host-web",
+      "rawBytes": 3000,
+      "minifiedBytes": 1724,
+      "gzipBytes": 913,
+      "brotliBytes": 801,
+      "inputs": [
+        "packages/host-web/src/fetch-assets.ts",
+        "packages/host-web/src/scheduler.ts",
+        "packages/host-web/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/host-web.min.js"
+      ]
+    },
+    {
+      "name": "runtime-web",
+      "rawBytes": 27853,
+      "minifiedBytes": 17008,
+      "gzipBytes": 5381,
+      "brotliBytes": 4920,
+      "inputs": [
+        "packages/runtime-core/src/result.ts",
+        "packages/runtime-core/src/session.ts",
+        "packages/runtime-core/src/cancellation.ts",
+        "packages/runtime-core/src/buffer-engine.ts",
+        "packages/runtime-core/src/index.ts",
+        "packages/backend-web/src/gain.ts",
+        "packages/backend-web/src/web-audio.ts",
+        "packages/backend-web/src/index.ts",
+        "packages/host-web/src/fetch-assets.ts",
+        "packages/host-web/src/scheduler.ts",
+        "packages/host-web/src/index.ts",
+        "packages/runtime-web/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/runtime-web.min.js"
+      ]
+    }
+  ],
+  "budgets": {
+    "microGzipBytes": 8192,
+    "measured": 5381,
+    "passed": true
+  },
+  "dynamicChunks": [],
+  "audioMedia": "SEPARATE FIXTURES — not part of JavaScript bytes",
+  "wasmBytes": 0,
+  "desktopShell": "NOT IMPLEMENTED"
+}

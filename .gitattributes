@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.docx binary
+*.wav binary
+*.flac binary
+# Preserve upstream notice bytes so recorded SHA-256 remains valid after checkout.
+docs/third-party/licenses/** -text whitespace=-blank-at-eol,-blank-at-eof
+tools/media/licenses/** -text whitespace=-blank-at-eol,-blank-at-eof
+tests/audio-golden/kenney/readme.txt -text whitespace=-blank-at-eol,-blank-at-eof

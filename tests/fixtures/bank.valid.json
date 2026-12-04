@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "buildId": "fixture-001",
+  "id": 16,
+  "events": [
+    12,
+    13
+  ],
+  "assets": [
+    1,
+    2,
+    3
+  ],
+  "dependencies": [
+    15
+  ],
+  "budgetBytes": 16777216,
+  "unloadPolicy": "stop"
+}

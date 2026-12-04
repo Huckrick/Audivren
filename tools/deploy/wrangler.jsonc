@@ -1,0 +1,11 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "audivren-m0-wp03b",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../../.tools/m0-site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

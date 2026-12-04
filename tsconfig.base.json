@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022"],
+    "types": [],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@audivren/contracts": ["./packages/contracts/src/index.ts"],
+      "@audivren/runtime-core": ["./packages/runtime-core/src/index.ts"],
+      "@audivren/backend-web": ["./packages/backend-web/src/index.ts"],
+      "@audivren/backend-web/spatial": ["./packages/backend-web/src/spatial.ts"],
+      "@audivren/backend-web/media": ["./packages/backend-web/src/media.ts"],
+      "@audivren/backend-web/filters": ["./packages/backend-web/src/filters.ts"],
+      "@audivren/host-web": ["./packages/host-web/src/index.ts"],
+      "@audivren/runtime-web": ["./packages/runtime-web/src/index.ts"],
+      "@audivren/runtime-web/spatial": ["./packages/runtime-web/src/spatial.ts"],
+      "@audivren/runtime-web/managed": ["./packages/runtime-web/src/managed.ts"],
+      "@audivren/runtime-web/music": ["./packages/runtime-web/src/music.ts"],
+      "@audivren/runtime-web/standard": ["./packages/runtime-web/src/standard.ts"],
+      "@audivren/runtime-web/standard-spatial": ["./packages/runtime-web/src/standard-spatial.ts"],
+      "@audivren/runtime-web/standard-media": ["./packages/runtime-web/src/standard-media.ts"],
+      "@audivren/runtime-web/standard-spatial-media": ["./packages/runtime-web/src/standard-spatial-media.ts"],
+      "@audivren/adapter-three": ["./packages/adapter-three/src/index.ts"]
+    }
+  }
+}

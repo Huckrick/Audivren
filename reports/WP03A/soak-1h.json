@@ -1,0 +1,2985 @@
+{
+  "status": "CANCELLED_BY_USER",
+  "durationRequestedSec": 3600,
+  "qualifiesOneHour": false,
+  "host": {
+    "os": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "cpu": "Apple M4"
+  },
+  "startedAtUtc": "2026-11-30T13:58:58.398Z",
+  "scope": "Actual elapsed-time headless desktop Chromium + 8 continuous native HRTF loops, 30Hz control and repeated scene/resource traffic; no physical-device/quality approval",
+  "samples": [
+    {
+      "elapsedSec": 0.0000015840000000935105,
+      "atUtc": "2026-11-30T13:59:00.042Z",
+      "heapAfterGc": {
+        "usedBytes": 2593584,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 443973632,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 15,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 15,
+            "pcmBytes": 991608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 15,
+            "steadyPcm": 991608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 1087624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 145992,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 26,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 2,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 15
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 0,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 0,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 0,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 0,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 0,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 0,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 0,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 0,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 0.272,
+        "signalRms": 0.0025613268364469313,
+        "sceneSwitches": 1
+      }
+    },
+    {
+      "elapsedSec": 30.0092395,
+      "atUtc": "2026-11-30T13:59:30.007Z",
+      "heapAfterGc": {
+        "usedBytes": 2783840,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 464207872,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 15,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 15,
+            "pcmBytes": 991608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 15,
+            "steadyPcm": 991608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 26,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 4,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 4,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 4,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 4,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 4,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Ready",
+              "generation": 3,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 15
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 2,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 2,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 2,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 2,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 30.24,
+        "signalRms": 0.0019684581782860883,
+        "sceneSwitches": 15
+      }
+    },
+    {
+      "elapsedSec": 60.020279834,
+      "atUtc": "2026-11-30T14:00:00.012Z",
+      "heapAfterGc": {
+        "usedBytes": 2874016,
+        "totalBytes": 3833856
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 467992576,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 15,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 15,
+            "pcmBytes": 1009744,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 15,
+            "steadyPcm": 1009744,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 26,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Ready",
+              "generation": 7,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 15
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 6,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 6,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 6,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 6,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 6,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 6,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 6,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 6,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 6,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 60.245333333333335,
+        "signalRms": 0.002703411156862227,
+        "sceneSwitches": 30
+      }
+    },
+    {
+      "elapsedSec": 90.045061334,
+      "atUtc": "2026-11-30T14:00:30.039Z",
+      "heapAfterGc": {
+        "usedBytes": 2811628,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 470417408,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 15,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 15,
+            "pcmBytes": 991608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 15,
+            "steadyPcm": 991608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 26,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 10,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 10,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 10,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 10,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 10,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Ready",
+              "generation": 9,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 15
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 8,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 8,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 8,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 8,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 90.24,
+        "signalRms": 0.001995490714546869,
+        "sceneSwitches": 45
+      }
+    },
+    {
+      "elapsedSec": 120.064230459,
+      "atUtc": "2026-11-30T14:01:00.061Z",
+      "heapAfterGc": {
+        "usedBytes": 2820396,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 473907200,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 15,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 15,
+            "pcmBytes": 1009744,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 15,
+            "steadyPcm": 1009744,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 26,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Ready",
+              "generation": 13,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 15
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 12,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 12,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 12,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 12,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 12,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 12,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 12,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 12,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 12,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 120.26133333333334,
+        "signalRms": 0.0024288687794320717,
+        "sceneSwitches": 60
+      }
+    },
+    {
+      "elapsedSec": 150.085382709,
+      "atUtc": "2026-11-30T14:01:30.080Z",
+      "heapAfterGc": {
+        "usedBytes": 2836656,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 476348416,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 15,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 15,
+            "pcmBytes": 991608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 15,
+            "steadyPcm": 991608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 26,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 16,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 16,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 16,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 16,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 16,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Ready",
+              "generation": 15,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 15
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 14,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 14,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 14,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 14,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 150.27733333333333,
+        "signalRms": 0.0022397091512201504,
+        "sceneSwitches": 75
+      }
+    },
+    {
+      "elapsedSec": 180.096927209,
+      "atUtc": "2026-11-30T14:02:00.095Z",
+      "heapAfterGc": {
+        "usedBytes": 2838536,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 478625792,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 15,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 15,
+            "pcmBytes": 1009744,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 15,
+            "steadyPcm": 1009744,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 26,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Ready",
+              "generation": 19,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 15
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 18,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 18,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 18,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 18,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 18,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 18,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 18,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 18,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 18,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 180.28266666666667,
+        "signalRms": 0.0021709846601273165,
+        "sceneSwitches": 90
+      }
+    },
+    {
+      "elapsedSec": 210.11092258399998,
+      "atUtc": "2026-11-30T14:02:30.109Z",
+      "heapAfterGc": {
+        "usedBytes": 2863788,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 480755712,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 15,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 15,
+            "pcmBytes": 991608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 15,
+            "steadyPcm": 991608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 26,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 22,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 22,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 22,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 22,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 22,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Ready",
+              "generation": 21,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 15
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 20,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 20,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 20,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 20,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 210.29333333333332,
+        "signalRms": 0.0027040259648256214,
+        "sceneSwitches": 105
+      }
+    },
+    {
+      "elapsedSec": 240.14205562499998,
+      "atUtc": "2026-11-30T14:03:00.128Z",
+      "heapAfterGc": {
+        "usedBytes": 2895416,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 483524608,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 15,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 15,
+            "pcmBytes": 1009744,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 15,
+            "steadyPcm": 1009744,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 26,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Ready",
+              "generation": 25,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 15
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 24,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 24,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 24,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 24,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 24,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 24,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 24,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 24,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 24,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 240.304,
+        "signalRms": 0.002022627220014631,
+        "sceneSwitches": 120
+      }
+    },
+    {
+      "elapsedSec": 270.15094724999994,
+      "atUtc": "2026-11-30T14:03:30.145Z",
+      "heapAfterGc": {
+        "usedBytes": 2898952,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 485670912,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 14,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 14,
+            "pcmBytes": 799608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 14,
+            "steadyPcm": 799608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 25,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 28,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 28,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 28,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 28,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Ready",
+              "generation": 27,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 14
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 26,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 26,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 26,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 26,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 26,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 270.32,
+        "signalRms": 0.002482824459639352,
+        "sceneSwitches": 134
+      }
+    },
+    {
+      "elapsedSec": 300.18087770899996,
+      "atUtc": "2026-11-30T14:04:00.173Z",
+      "heapAfterGc": {
+        "usedBytes": 2900064,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 488439808,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 14,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 14,
+            "pcmBytes": 895608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 14,
+            "steadyPcm": 895608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 25,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 30,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 30,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 30,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 30,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 30,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 30,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 30,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 30,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 30,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Ready",
+              "generation": 29,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 14
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 300.3466666666667,
+        "signalRms": 0.0023528986006508606,
+        "sceneSwitches": 149
+      }
+    },
+    {
+      "elapsedSec": 330.189260125,
+      "atUtc": "2026-11-30T14:04:30.186Z",
+      "heapAfterGc": {
+        "usedBytes": 2902816,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 490635264,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 14,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 14,
+            "pcmBytes": 799608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 14,
+            "steadyPcm": 799608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 25,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 34,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 34,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 34,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 34,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Ready",
+              "generation": 33,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 14
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 32,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 32,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 32,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 32,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 32,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 330.352,
+        "signalRms": 0.0023378270871625578,
+        "sceneSwitches": 164
+      }
+    },
+    {
+      "elapsedSec": 360.192510167,
+      "atUtc": "2026-11-30T14:05:00.186Z",
+      "heapAfterGc": {
+        "usedBytes": 2902852,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 492601344,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 14,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 14,
+            "pcmBytes": 895608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 14,
+            "steadyPcm": 895608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 25,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 36,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 36,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 36,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 36,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 36,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 36,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 36,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 36,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 36,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Ready",
+              "generation": 35,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 14
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 360.3466666666667,
+        "signalRms": 0.00257956009307874,
+        "sceneSwitches": 179
+      }
+    },
+    {
+      "elapsedSec": 390.20654016699996,
+      "atUtc": "2026-11-30T14:05:30.193Z",
+      "heapAfterGc": {
+        "usedBytes": 2903068,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 495009792,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 14,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 14,
+            "pcmBytes": 799608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 14,
+            "steadyPcm": 799608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 25,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 40,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 40,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 40,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 40,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Ready",
+              "generation": 39,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 14
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 38,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 38,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 38,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 38,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 38,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 390.352,
+        "signalRms": 0.0020969832749417228,
+        "sceneSwitches": 194
+      }
+    },
+    {
+      "elapsedSec": 420.243375792,
+      "atUtc": "2026-11-30T14:06:00.237Z",
+      "heapAfterGc": {
+        "usedBytes": 2903164,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 492421120,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 14,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 14,
+            "pcmBytes": 895608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 14,
+            "steadyPcm": 895608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 25,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 42,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 42,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 42,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 42,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 42,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 42,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 42,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 42,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 42,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Ready",
+              "generation": 41,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 14
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 420.3946666666667,
+        "signalRms": 0.002622450252844899,
+        "sceneSwitches": 209
+      }
+    },
+    {
+      "elapsedSec": 450.27180516699997,
+      "atUtc": "2026-11-30T14:06:30.272Z",
+      "heapAfterGc": {
+        "usedBytes": 2982220,
+        "totalBytes": 3833856
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 494632960,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 14,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 14,
+            "pcmBytes": 799608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 14,
+            "steadyPcm": 799608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 25,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 46,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 46,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 46,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 46,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Ready",
+              "generation": 45,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 14
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 44,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 44,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 44,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 44,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 44,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 450.42133333333334,
+        "signalRms": 0.0023840334148945473,
+        "sceneSwitches": 224
+      }
+    },
+    {
+      "elapsedSec": 480.273801625,
+      "atUtc": "2026-11-30T14:07:00.265Z",
+      "heapAfterGc": {
+        "usedBytes": 2978696,
+        "totalBytes": 3833856
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 499154944,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 14,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 14,
+            "pcmBytes": 895608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 14,
+            "steadyPcm": 895608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 25,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 48,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 48,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 48,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Unloaded",
+              "generation": 48,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 48,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 48,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 48,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 48,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 48,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Ready",
+              "generation": 47,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 14
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 480.3946666666667,
+        "signalRms": 0.0023336280255422926,
+        "sceneSwitches": 239
+      }
+    },
+    {
+      "elapsedSec": 510.29904225,
+      "atUtc": "2026-11-30T14:07:32.316Z",
+      "heapAfterGc": {
+        "usedBytes": 2901528,
+        "totalBytes": 3571712
+      },
+      "osMemory": {
+        "status": "MEASURED",
+        "ownedProcessCount": 5,
+        "browserProcessTreeRssBytes": 501235712,
+        "meaning": "OS RSS of this automation-owned browser process tree; not JS Heap, not managed PCM, not a mobile-device measurement"
+      },
+      "snapshot": {
+        "runtime": {
+          "buildId": "m0-pressure-a10108d19131",
+          "engine": {
+            "instances": 8,
+            "assets": 15,
+            "pendingNotifications": 0
+          },
+          "backend": {
+            "voices": 8,
+            "voiceGains": 8,
+            "buses": 4,
+            "userGains": 1,
+            "assets": 15,
+            "pcmBytes": 991608,
+            "pendingDecodes": 0,
+            "listeners": 1,
+            "pendingNotifications": 0,
+            "ownsContext": false,
+            "contextState": "running"
+          },
+          "resources": {
+            "assets": 201,
+            "uniqueAssets": 200,
+            "decoded": 15,
+            "steadyPcm": 991608,
+            "reservedPcm": 0,
+            "peakManagedPcm": 2527624,
+            "inflightEncoded": 0,
+            "copyBytes": 0,
+            "encodedCache": 0,
+            "peakEncodedWithCopies": 325161,
+            "observedDecodeOvershootBytes": 0,
+            "bankPins": 26,
+            "preparePins": 0,
+            "activeVoices": 8,
+            "pendingCount": 0,
+            "pendingTasks": 0,
+            "download": {
+              "active": 0,
+              "queued": 0
+            },
+            "decode": {
+              "active": 0,
+              "queued": 0
+            },
+            "browserInternalOverhead": "UNOBSERVABLE"
+          },
+          "banks": [
+            {
+              "id": 3001,
+              "state": "Ready",
+              "generation": 1,
+              "explicit": true,
+              "parentReferences": 1,
+              "residentPins": 11
+            },
+            {
+              "id": 3002,
+              "state": "Unloaded",
+              "generation": 52,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3003,
+              "state": "Unloaded",
+              "generation": 52,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3004,
+              "state": "Unloaded",
+              "generation": 52,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3005,
+              "state": "Ready",
+              "generation": 51,
+              "explicit": true,
+              "parentReferences": 0,
+              "residentPins": 15
+            },
+            {
+              "id": 3006,
+              "state": "Unloaded",
+              "generation": 50,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3007,
+              "state": "Unloaded",
+              "generation": 50,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3008,
+              "state": "Unloaded",
+              "generation": 50,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3009,
+              "state": "Unloaded",
+              "generation": 50,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3010,
+              "state": "Unloaded",
+              "generation": 50,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            },
+            {
+              "id": 3011,
+              "state": "Unloaded",
+              "generation": 50,
+              "explicit": false,
+              "parentReferences": 0,
+              "residentPins": 0
+            }
+          ]
+        },
+        "spatial": {
+          "panners": 8,
+          "distanceGains": 8,
+          "emitters": 64,
+          "hrtfVoices": 8
+        },
+        "audioTime": 510.42133333333334,
+        "signalRms": 0.0025810202476960996,
+        "sceneSwitches": 253
+      }
+    }
+  ],
+  "notRun": [
+    "Android physical device",
+    "iOS physical device",
+    "Human listening"
+  ],
+  "bundleSha256": "bdfaf246b8115cf8f38fe9f0a8f185e7cfd59390a0c3c673aff5ba2ce617d284",
+  "fixtureReceipt": {
+    "recipeHash": "a10108d191315861c47e5b0c0b4a5aa078c3cc001b6f68b0ef0ff8f6ffbf4467",
+    "distribution": {
+      "totalAliases": 201,
+      "uniqueTargets": 200,
+      "originalRecordingTargets": 12,
+      "syntheticTargets": 188,
+      "codecs": {
+        "pcm": 1,
+        "opus": 199
+      },
+      "channels": {
+        "1": 94,
+        "2": 106
+      },
+      "durationSec": {
+        "min": 0.03201814058956916,
+        "max": 4,
+        "total": 288.99657596371884
+      },
+      "encodedBytes": 5499540,
+      "pcmAt48kHz": 83163528,
+      "humanListening": "PENDING; generated signals are not real music quality evidence"
+    }
+  },
+  "browser": "159.0.8154.6",
+  "lastHeartbeatUtc": "2026-11-30T14:07:32.360Z",
+  "terminationDetail": "page.evaluate: Target page, context or browser has been closed",
+  "reason": "负责人明确要求不运行一小时自动测试，长时稳定性由负责人测试；短运行不是一小时证据。",
+  "completedAtUtc": "2026-11-30T14:08:48.076Z"
+}

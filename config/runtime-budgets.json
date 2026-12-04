@@ -1,0 +1,12 @@
+{
+  "microGzipBytes": 8192,
+  "standardGzipBytes": 20480,
+  "standardSpatialWithAdapterGzipBytes": 25600,
+  "spatialIncrementGzipBytes": 4096,
+  "adapterGzipBytes": 1024,
+  "originalStandardGzipBytes": 16384,
+  "originalStandardSpatialWithAdapterGzipBytes": 21504,
+  "scope": "Owner-approved temporary engineering allowance through WP06; release goals retained",
+  "ownerDecision": "允许临时预算，继续 WP06",
+  "approvedOn": "2026-11-30"
+}

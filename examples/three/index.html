@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audivren · M0 空间验证</title>
+<style>body{margin:0;background:#111821;color:#dde6ec;font:15px system-ui}main{max-width:1000px;margin:auto;padding:24px}a{color:#8ee4d2}button,select,input{margin:6px;padding:9px;background:#21323b;color:inherit;border:1px solid #45616b;border-radius:6px}canvas{width:100%;border:1px solid #45616b}pre{white-space:pre-wrap;background:#17232c;padding:15px}label{display:inline-block}#status{color:#94e5cf}</style>
+<main><a href="../">← Buffer 验证台</a><h1>WP02 · three 世界坐标与空间播放</h1><p>耳机试听：移动声源，观察左右、距离和相机转向。球体为真实 three 场景；下方为实际资源台账。HRTF 听感与移动真机尚待人工验收。</p>
+<div><button id="start">启用并播放空间循环</button><button id="stop">停止并释放音频</button><select id="model" aria-label="空间算法"><option value="equalpower">equalpower</option><option value="hrtf">HRTF</option></select><button id="turn">翻转相机位置</button></div>
+<div><label>世界 X <input id="x" type="range" min="-8" max="8" step="0.1" value="-3"></label><label>世界 Z <input id="z" type="range" min="-8" max="8" step="0.1" value="0"></label></div>
+<p id="status" role="status">等待手势</p><div id="scene"></div><pre id="metrics">未创建音频实例</pre><p>Audio powered by Audivren — by Astresonic · 仅自制测试信号 · three.js MIT</p></main><script type="module" src="app.js"></script></html>

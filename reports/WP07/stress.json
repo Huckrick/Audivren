@@ -1,0 +1,30 @@
+{
+  "phase": "WP07",
+  "scope": "Deterministic Portable Runtime Core 10,000 post/stop soak and 200-round Bank load/unload contention test on Node.js; separate from browser/device endurance testing",
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "tenThousandPostStopSoak": {
+    "cycles": 10000,
+    "posted": 10000,
+    "pausedResumed": 400,
+    "elapsedMs": 32.28,
+    "cyclesPerSec": 309811,
+    "leakedVoices": 0,
+    "leakedRefs": 0,
+    "leakedTimers": 0,
+    "heapDeltaBytes": 2162968,
+    "passed": true
+  },
+  "bankContentionStress": {
+    "rounds": 200,
+    "elapsedMs": 9.55,
+    "finalSteadyPcm": 0,
+    "finalBankPins": 0,
+    "finalDecodedAssets": 0,
+    "leakedTimers": 0,
+    "passed": true
+  }
+}

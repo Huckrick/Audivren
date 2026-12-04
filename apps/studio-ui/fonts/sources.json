@@ -1,0 +1,72 @@
+{
+  "license": "LicenseRef-MiSans",
+  "agreement": {
+    "file": "MiSans-License.pdf",
+    "sha256": "4a93a27cd2bd81b3b5ecfd0a853144a876fa26938a93a68443c67d74172fcb86"
+  },
+  "families": [
+    {
+      "name": "MiSans",
+      "version": "4.009",
+      "url": "https://hyperos.mi.com/font-download/MiSans.zip",
+      "bytes": 227880072,
+      "sha256": "b6aa1fc827035922612df8edf36e5609bca1c5441e25cd57572204569b7b81d9",
+      "files": [
+        {
+          "member": "MiSans/woff2/MiSans-Regular.woff2",
+          "file": "MiSans-Regular.woff2",
+          "bytes": 4858624,
+          "sha256": "d704c1a932c0bd7e8a071d276cd81c0ed0c9fecfa26ac234f4bed0559fe1cb2d"
+        },
+        {
+          "member": "MiSans/woff2/MiSans-Semibold.woff2",
+          "file": "MiSans-Semibold.woff2",
+          "bytes": 5034212,
+          "sha256": "78227c6ec59566785c65ac0b5312328bfa2f879918f3d7403725785615a9a8f6"
+        }
+      ]
+    },
+    {
+      "name": "MiSans TC",
+      "version": "4.009",
+      "url": "https://hyperos.mi.com/font-download/MiSans_TC.zip",
+      "bytes": 114017249,
+      "sha256": "417831f033601f1738fefb2ce9158586d0143385a9dd0c4cfa985bcc16c7443b",
+      "files": [
+        {
+          "member": "MiSans TC/woff2/MisansTC-Regular.woff2",
+          "file": "MisansTC-Regular.woff2",
+          "bytes": 2415132,
+          "sha256": "7df335b49494a43eb7e95f31cb8d205df372ea7100a1afe2c4a486539b5efa75"
+        },
+        {
+          "member": "MiSans TC/woff2/MisansTC-Semibold.woff2",
+          "file": "MisansTC-Semibold.woff2",
+          "bytes": 2524068,
+          "sha256": "90166bf0e77795f70e9bed01631759faae94aac442425e5ae484b7ea78e4e4cf"
+        }
+      ]
+    },
+    {
+      "name": "MiSans Latin",
+      "version": "4.007",
+      "url": "https://hyperos.mi.com/font-download/MiSans_Latin.zip",
+      "bytes": 3480193,
+      "sha256": "d24091ccd409a4152ffcc12cd659c16df9cdcdb4c702d8ae355b321e711f0004",
+      "files": [
+        {
+          "member": "MiSans Latin/woff2/MiSansLatin-Regular.woff2",
+          "file": "MiSansLatin-Regular.woff2",
+          "bytes": 61144,
+          "sha256": "fc17182f3f2b941cef6ca1317cb50d556532fdff46d8c540234543947b9fa0e5"
+        },
+        {
+          "member": "MiSans Latin/woff2/MiSansLatin-Semibold.woff2",
+          "file": "MiSansLatin-Semibold.woff2",
+          "bytes": 69284,
+          "sha256": "8d81deaf1c0fae067649d572171f63c08c2bb434c3a3263aa6f1c831282a2c46"
+        }
+      ]
+    }
+  ]
+}

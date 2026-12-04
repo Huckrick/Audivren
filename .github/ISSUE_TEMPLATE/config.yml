@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions
+    url: https://github.com/Huckrick/Audivren/discussions
+    about: Ask a question or share a Studio, Web Audio, or Godot workflow.

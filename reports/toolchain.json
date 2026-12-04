@@ -1,0 +1,33 @@
+{
+  "ok": false,
+  "host": {
+    "os": "darwin",
+    "arch": "arm64"
+  },
+  "node": {
+    "value": "24.22.3",
+    "exitCode": 0
+  },
+  "testNode": {
+    "value": "v24.22.3",
+    "exitCode": 0,
+    "source": "project-local-official"
+  },
+  "pnpm": {
+    "value": "",
+    "exitCode": 1
+  },
+  "rust": {
+    "value": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "exitCode": 0
+  },
+  "cargo": {
+    "value": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "exitCode": 0
+  },
+  "git": {
+    "value": "git version 2.50.1 (Apple Git-155)",
+    "exitCode": 0
+  },
+  "rustIsProjectLocal": true
+}

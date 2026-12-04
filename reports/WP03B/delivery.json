@@ -1,0 +1,17 @@
+{
+  "phase": "WP03B",
+  "scope": "local complete static package",
+  "status": "READY",
+  "artifact": ".tools/audivren-m0-wp03b.zip",
+  "artifactBytes": 54083742,
+  "artifactSha256": "086085def05a6cf2551805409d15ee406620596fb8ec8f60f983053310b5f206",
+  "buildId": "m0-5a6b26911ca80ecf6922",
+  "files": 273,
+  "preview": "http://127.0.0.1:4173/",
+  "cloudflare": "DEFERRED_BY_OWNER",
+  "ownerLongRun": "OWNER_MANUAL — no automatic one-hour test",
+  "humanListening": "PENDING OWNER",
+  "M0Approval": "PENDING OWNER",
+  "nextAuthorized": "WP04→WP05→WP06 by latest explicit owner instruction",
+  "remoteCI": "NOT RUN"
+}

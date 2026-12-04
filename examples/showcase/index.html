@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Audivren Interactive Web Audio Showcase</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <strong>Audivren</strong>
+      <span class="badge">Static 200-Only · Standard + 3D Spatial</span>
+    </div>
+    <div class="actions">
+      <button id="btn-init" class="primary">Unlock &amp; Load Bank</button>
+      <button id="btn-stop" disabled>Stop All</button>
+      <button id="btn-dispose" disabled>Release Audio</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card viewport-card">
+      <div class="card-head">
+        <h2>3D Spatial Scene (three.js + @audivren/adapter-three)</h2>
+        <span id="status" class="status">Idle — click Unlock &amp; Load Bank</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="scene"></canvas>
+      </div>
+      <div class="spatial-controls">
+        <label>
+          <span>Spatial Model</span>
+          <select id="model">
+            <option value="hrtf" selected>HRTF (Binaural)</option>
+            <option value="equalpower">Equalpower</option>
+          </select>
+        </label>
+        <label class="inline-check">
+          <input id="orbit" type="checkbox" checked />
+          <span>Auto-Orbit Emitter</span>
+        </label>
+        <label>
+          <span>Emitter X (<strong id="x-val">2.5 m</strong>)</span>
+          <input id="emitter-x" type="range" min="-8" max="8" step="0.1" value="2.5" />
+        </label>
+        <label>
+          <span>Emitter Z (<strong id="z-val">0.0 m</strong>)</span>
+          <input id="emitter-z" type="range" min="-8" max="8" step="0.1" value="0" />
+        </label>
+        <label>
+          <span>Listener Yaw (<strong id="yaw-val">0°</strong>)</span>
+          <input id="listener-yaw" type="range" min="-180" max="180" step="1" value="0" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="card-head">
+        <h2>Interactive Audio Graph</h2>
+        <span class="badge">BroadcastChannel Profiler Ready</span>
+      </div>
+
+      <div class="group">
+        <h3>Events &amp; Containers</h3>
+        <div class="btn-row">
+          <button id="ev-switch" disabled>Switch Impact (sfx.impact)</button>
+          <button id="ev-layer" disabled>Layered Synth (sfx.layer)</button>
+          <button id="ev-drone" disabled>Toggle 3D Loop (sfx.drone_3d)</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Switch &amp; RTPC Parameters</h3>
+        <label>
+          <span>Material Switch</span>
+          <select id="surface">
+            <option value="bright">bright (tone.wav)</option>
+            <option value="wide">wide (stereo.wav)</option>
+          </select>
+        </label>
+        <label>
+          <span>Intensity RTPC (<strong id="rtpc-val">0.80</strong> · Gain + Lowpass)</span>
+          <input id="rtpc-intensity" type="range" min="0" max="1" step="0.01" value="0.8" />
+        </label>
+        <label>
+          <span>Master User Volume (<strong id="vol-val">-6 dB</strong>)</span>
+          <input id="user-vol" type="range" min="-36" max="0" step="1" value="-6" />
+        </label>
+      </div>
+
+      <div class="group">
+        <h3>Live Runtime Telemetry</h3>
+        <pre id="metrics">Not initialized</pre>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+export const entries = [
+  ['contracts', 'packages/contracts/src/index.ts'],
+  ['runtime-core', 'packages/runtime-core/src/index.ts'],
+  ['backend-web', 'packages/backend-web/src/index.ts'],
+  ['host-web', 'packages/host-web/src/index.ts'],
+  ['runtime-web', 'packages/runtime-web/src/index.ts'],
+  ['spatial', 'packages/runtime-web/src/spatial.ts'],
+  ['managed', 'packages/runtime-web/src/managed.ts'],
+  ['standard', 'packages/runtime-web/src/standard.ts'],
+  ['standard-spatial', 'packages/runtime-web/src/standard-spatial.ts'],
+  ['standard-media', 'packages/runtime-web/src/standard-media.ts'],
+  ['standard-spatial-media', 'packages/runtime-web/src/standard-spatial-media.ts'],
+  ['music', 'packages/runtime-web/src/music.ts'],
+  ['adapter-three', 'packages/adapter-three/src/index.ts'],
+];

@@ -1,0 +1,16 @@
+{
+  "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+  "host": {
+    "os": "darwin",
+    "arch": "arm64"
+  },
+  "versions": {
+    "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+    "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+  },
+  "binaries": {
+    "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40",
+    "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef"
+  },
+  "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output"
+}

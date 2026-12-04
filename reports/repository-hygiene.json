@@ -1,0 +1,5 @@
+{
+  "scope": "Tracked and non-ignored files; basic artifact/path/private-key checks, not a comprehensive secret scanner",
+  "filesChecked": 1503,
+  "failures": []
+}

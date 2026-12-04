@@ -1,0 +1,13 @@
+[workspace]
+members = ["crates/project", "crates/media", "crates/compiler", "crates/studio", "apps/studio-tauri", "tools/schema-codegen"]
+resolver = "2"
+
+[workspace.package]
+license = "MIT"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }

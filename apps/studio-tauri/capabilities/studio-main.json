@@ -1,0 +1,1 @@
+{ "identifier": "studio-main", "description": "Only local Studio main window may invoke scoped editor commands", "windows": ["main"], "permissions": ["allow-studio-command", "allow-project-choose", "allow-media-choose", "allow-media-import-bytes"] }

@@ -1,0 +1,346 @@
+{
+  "workPackage": "WP01",
+  "checkedAtUtc": "2026-11-30T12:56:23.827Z",
+  "host": {
+    "os": "darwin",
+    "arch": "arm64"
+  },
+  "bundleSha256": "22df0dbd66b150b936770ddd792fcea421229e80f0b062a277f28e8a3dc96611",
+  "allPassed": true,
+  "results": [
+    {
+      "command": "pnpm run doctor",
+      "exitCode": 0,
+      "durationMs": 466,
+      "log": "reports/local/01-doctor.log"
+    },
+    {
+      "command": "pnpm run archive:verify",
+      "exitCode": 0,
+      "durationMs": 259,
+      "log": "reports/local/02-archive:verify.log"
+    },
+    {
+      "command": "pnpm run generate:check",
+      "exitCode": 0,
+      "durationMs": 1243,
+      "log": "reports/local/03-generate:check.log"
+    },
+    {
+      "command": "pnpm run lint",
+      "exitCode": 0,
+      "durationMs": 807,
+      "log": "reports/local/04-lint.log"
+    },
+    {
+      "command": "pnpm run typecheck",
+      "exitCode": 0,
+      "durationMs": 1579,
+      "log": "reports/local/05-typecheck.log"
+    },
+    {
+      "command": "pnpm run test",
+      "exitCode": 0,
+      "durationMs": 624,
+      "log": "reports/local/06-test.log"
+    },
+    {
+      "command": "pnpm run build",
+      "exitCode": 0,
+      "durationMs": 609,
+      "log": "reports/local/07-build.log"
+    },
+    {
+      "command": "pnpm run test:browser",
+      "exitCode": 0,
+      "durationMs": 2620,
+      "log": "reports/local/08-test:browser.log"
+    },
+    {
+      "command": "pnpm run rust fmt --all -- --check",
+      "exitCode": 0,
+      "durationMs": 307,
+      "log": "reports/local/09-rust.log"
+    },
+    {
+      "command": "pnpm run rust clippy --workspace --all-targets -- -D warnings",
+      "exitCode": 0,
+      "durationMs": 375,
+      "log": "reports/local/10-rust.log"
+    },
+    {
+      "command": "pnpm run rust test --workspace --locked",
+      "exitCode": 0,
+      "durationMs": 609,
+      "log": "reports/local/11-rust.log"
+    },
+    {
+      "command": "pnpm run size",
+      "exitCode": 0,
+      "durationMs": 239,
+      "log": "reports/local/12-size.log"
+    },
+    {
+      "command": "pnpm run dependencies:report",
+      "exitCode": 0,
+      "durationMs": 631,
+      "log": "reports/local/13-dependencies:report.log"
+    },
+    {
+      "command": "pnpm run repository:check",
+      "exitCode": 0,
+      "durationMs": 232,
+      "log": "reports/local/14-repository:check.log"
+    }
+  ],
+  "unitTests": {
+    "passed": 56,
+    "failed": 0
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-11-30T12:56:19.212Z",
+      "duration": 2204.695,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "name": "real OfflineAudioContext renders gain × bus × independent user volume once and then silence",
+        "passed": true,
+        "evidence": [
+          {
+            "browser": "159.0.8154.6",
+            "offlineGain": {
+              "rmsEarly": 0.04427282955747992,
+              "rmsLate": 0.04427282955747992,
+              "rmsSilence": 0,
+              "state": "Ended",
+              "beforeDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              },
+              "afterDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "real fade scheduling stops before the source tail and preserves overlapping linear automation",
+        "passed": true,
+        "evidence": [
+          {
+            "fade": {
+              "rmsEarly": 0.02695687577832005,
+              "rmsLate": 0,
+              "rmsSilence": 0,
+              "state": "Ended",
+              "beforeDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              },
+              "afterDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              }
+            },
+            "ramp": {
+              "at25ms": 0.375,
+              "at75ms": 0.25
+            }
+          }
+        ]
+      },
+      {
+        "name": "real user gesture unlocks live audio; analyser sees signal; stop completes and external context remains owned by host",
+        "passed": true,
+        "evidence": [
+          {
+            "beforeGesture": {
+              "state": "suspended",
+              "beforeGesture": {
+                "ok": false,
+                "error": {
+                  "code": "AUDIO_LOCKED"
+                }
+              }
+            },
+            "signal": {
+              "rms": 0.08879140078331822,
+              "handleState": "Playing",
+              "inspect": {
+                "engine": {
+                  "instances": 1,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 1,
+                  "voiceGains": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0
+              }
+            },
+            "stopped": {
+              "state": "Ended",
+              "inspect": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0
+              }
+            },
+            "disposed": {
+              "contextState": "running",
+              "inspect": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "closing the host Context ends live events, disconnects nodes and rejects later starts",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "M0 HTML demo is usable and release closes its owned AudioContext",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "WP00 browser module/schema/lifecycle harness",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "missing assets stay 404 and fixtures work without Service Worker or Range",
+        "passed": true,
+        "evidence": []
+      }
+    ]
+  },
+  "notRun": [
+    "Remote GitHub CI",
+    "Human listening/physical soundcard quality approval",
+    "Firefox/Safari/Android/iOS physical devices",
+    "Later work-package production gates",
+    "M0 owner approval"
+  ]
+}

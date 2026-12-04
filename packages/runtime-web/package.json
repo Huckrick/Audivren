@@ -1,0 +1,5 @@
+{
+  "name": "@audivren/runtime-web", "version": "0.1.0", "private": true, "license": "MIT", "type": "module", "sideEffects": false,
+  "exports": { ".": "./src/index.ts", "./spatial": "./src/spatial.ts", "./managed": "./src/managed.ts", "./music": "./src/music.ts", "./standard": "./src/standard.ts", "./standard-spatial": "./src/standard-spatial.ts", "./standard-media": "./src/standard-media.ts", "./standard-spatial-media": "./src/standard-spatial-media.ts" },
+  "dependencies": { "@audivren/contracts": "workspace:*", "@audivren/runtime-core": "workspace:*", "@audivren/backend-web": "workspace:*", "@audivren/host-web": "workspace:*" }
+}

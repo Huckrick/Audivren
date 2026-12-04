@@ -1,0 +1,2660 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schemas.astresonic.invalid/audio/protocol-v1",
+  "title": "AuthoringProject",
+  "$ref": "#/definitions/AuthoringProject",
+  "definitions": {
+    "LoopRegion": {
+      "type": "object",
+      "properties": {
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "endFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "startFrame",
+        "endFrame"
+      ],
+      "additionalProperties": true
+    },
+    "Range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": true
+    },
+    "CurvePoint": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "number"
+        },
+        "output": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "input",
+        "output"
+      ],
+      "additionalProperties": true
+    },
+    "MediaVariant": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "mime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "codec": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        }
+      },
+      "required": [
+        "url",
+        "mime",
+        "bytes",
+        "codec"
+      ],
+      "additionalProperties": true
+    },
+    "RegistryEntry": {
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "deleted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "uuid",
+        "id",
+        "deleted"
+      ],
+      "additionalProperties": true
+    },
+    "IdRegistry": {
+      "type": "object",
+      "properties": {
+        "nextId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RegistryEntry"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "nextId",
+        "entries"
+      ],
+      "additionalProperties": true
+    },
+    "Settings": {
+      "type": "object",
+      "properties": {
+        "sampleRateHz": {
+          "type": "integer",
+          "minimum": 8000,
+          "maximum": 192000
+        },
+        "maxContainerDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        }
+      },
+      "required": [
+        "sampleRateHz",
+        "maxContainerDepth"
+      ],
+      "additionalProperties": true
+    },
+    "WorkUnit": {
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "uuid",
+        "name",
+        "objects",
+        "dependencies"
+      ],
+      "additionalProperties": true
+    },
+    "AuthoringAsset": {
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "sourceHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "channels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "sampleRateHz": {
+          "type": "integer",
+          "minimum": 8000,
+          "maximum": 192000
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "loop": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/LoopRegion"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "loadPolicy": {
+          "type": "string",
+          "enum": [
+            "resident",
+            "on-demand",
+            "media"
+          ]
+        },
+        "playbackMode": {
+          "type": "string",
+          "enum": [
+            "buffer",
+            "media"
+          ]
+        },
+        "qualityClass": {
+          "type": "string",
+          "enum": [
+            "critical-sfx",
+            "ordinary-sfx",
+            "critical-ambience",
+            "music",
+            "ui"
+          ]
+        },
+        "licenseRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "trimDb": {
+          "type": "number",
+          "minimum": -120,
+          "maximum": 24
+        }
+      },
+      "required": [
+        "uuid",
+        "path",
+        "sourceHash",
+        "channels",
+        "sampleRateHz",
+        "frames",
+        "loop",
+        "loadPolicy",
+        "playbackMode",
+        "qualityClass",
+        "licenseRef",
+        "trimDb"
+      ],
+      "additionalProperties": true
+    },
+    "RuntimeAsset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "targetHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "channels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "sampleRateHz": {
+          "type": "integer",
+          "minimum": 8000,
+          "maximum": 192000
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "loop": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/LoopRegion"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "loadPolicy": {
+          "type": "string",
+          "enum": [
+            "resident",
+            "on-demand",
+            "media"
+          ]
+        },
+        "playbackMode": {
+          "type": "string",
+          "enum": [
+            "buffer",
+            "media"
+          ]
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MediaVariant"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "trimDb": {
+          "type": "number",
+          "minimum": -120,
+          "maximum": 24,
+          "default": 0
+        }
+      },
+      "required": [
+        "id",
+        "targetHash",
+        "channels",
+        "sampleRateHz",
+        "frames",
+        "loop",
+        "loadPolicy",
+        "playbackMode",
+        "variants"
+      ],
+      "additionalProperties": true
+    },
+    "AuthoringSound": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "uuid": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": {
+              "const": "single",
+              "type": "string"
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "pitchSemitones": {
+              "type": "number",
+              "minimum": -48,
+              "maximum": 48
+            },
+            "assetId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "bindings": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/AuthoringBinding"
+              }
+            },
+            "busId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxInstances": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "cooldownMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "stateOffsets": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/AuthoringStateOffset"
+              }
+            }
+          },
+          "required": [
+            "uuid",
+            "type",
+            "gainDb",
+            "pitchSemitones",
+            "assetId"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "uuid": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": {
+              "const": "random",
+              "type": "string"
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "pitchSemitones": {
+              "type": "number",
+              "minimum": -48,
+              "maximum": 48
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "weights": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "noRepeat": {
+              "type": "boolean"
+            },
+            "randomGainDb": {
+              "$ref": "#/definitions/Range"
+            },
+            "randomPitchSemitones": {
+              "$ref": "#/definitions/Range"
+            },
+            "bindings": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/AuthoringBinding"
+              }
+            },
+            "busId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxInstances": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "cooldownMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "stateOffsets": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/AuthoringStateOffset"
+              }
+            }
+          },
+          "required": [
+            "uuid",
+            "type",
+            "gainDb",
+            "pitchSemitones",
+            "children",
+            "weights",
+            "noRepeat",
+            "randomGainDb",
+            "randomPitchSemitones"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "uuid": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": {
+              "const": "sequence",
+              "type": "string"
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "pitchSemitones": {
+              "type": "number",
+              "minimum": -48,
+              "maximum": 48
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "bindings": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/AuthoringBinding"
+              }
+            },
+            "busId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxInstances": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "cooldownMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "stateOffsets": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/AuthoringStateOffset"
+              }
+            }
+          },
+          "required": [
+            "uuid",
+            "type",
+            "gainDb",
+            "pitchSemitones",
+            "children"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "uuid": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": {
+              "const": "layer",
+              "type": "string"
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "pitchSemitones": {
+              "type": "number",
+              "minimum": -48,
+              "maximum": 48
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "bindings": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/AuthoringBinding"
+              }
+            },
+            "busId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxInstances": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "cooldownMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "stateOffsets": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/AuthoringStateOffset"
+              }
+            }
+          },
+          "required": [
+            "uuid",
+            "type",
+            "gainDb",
+            "pitchSemitones",
+            "children"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "uuid",
+            "type",
+            "gainDb",
+            "pitchSemitones",
+            "parameterId",
+            "branches"
+          ],
+          "properties": {
+            "uuid": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": {
+              "type": "string",
+              "const": "switch"
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "pitchSemitones": {
+              "type": "number",
+              "minimum": -48,
+              "maximum": 48
+            },
+            "bindings": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/AuthoringBinding"
+              }
+            },
+            "parameterId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "branches": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10000,
+              "items": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "soundId"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "soundId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "busId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxInstances": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "cooldownMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "stateOffsets": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/AuthoringStateOffset"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "RuntimeSound": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "type": {
+              "const": "single",
+              "type": "string"
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "pitchSemitones": {
+              "type": "number",
+              "minimum": -48,
+              "maximum": 48
+            },
+            "assetId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "bindings": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/RuntimeBinding"
+              }
+            },
+            "busId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "maxInstances": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "cooldownMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "stateOffsets": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/RuntimeStateOffset"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "gainDb",
+            "pitchSemitones",
+            "assetId"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "type": {
+              "const": "random",
+              "type": "string"
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "pitchSemitones": {
+              "type": "number",
+              "minimum": -48,
+              "maximum": 48
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "weights": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "noRepeat": {
+              "type": "boolean"
+            },
+            "randomGainDb": {
+              "$ref": "#/definitions/Range"
+            },
+            "randomPitchSemitones": {
+              "$ref": "#/definitions/Range"
+            },
+            "bindings": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/RuntimeBinding"
+              }
+            },
+            "busId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "maxInstances": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "cooldownMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "stateOffsets": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/RuntimeStateOffset"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "gainDb",
+            "pitchSemitones",
+            "children",
+            "weights",
+            "noRepeat",
+            "randomGainDb",
+            "randomPitchSemitones"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "type": {
+              "const": "sequence",
+              "type": "string"
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "pitchSemitones": {
+              "type": "number",
+              "minimum": -48,
+              "maximum": 48
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "bindings": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/RuntimeBinding"
+              }
+            },
+            "busId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "maxInstances": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "cooldownMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "stateOffsets": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/RuntimeStateOffset"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "gainDb",
+            "pitchSemitones",
+            "children"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "type": {
+              "const": "layer",
+              "type": "string"
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "pitchSemitones": {
+              "type": "number",
+              "minimum": -48,
+              "maximum": 48
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "bindings": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/RuntimeBinding"
+              }
+            },
+            "busId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "maxInstances": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "cooldownMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "stateOffsets": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/RuntimeStateOffset"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "gainDb",
+            "pitchSemitones",
+            "children"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "type",
+            "gainDb",
+            "pitchSemitones",
+            "parameterId",
+            "branches"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "type": {
+              "type": "string",
+              "const": "switch"
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "pitchSemitones": {
+              "type": "number",
+              "minimum": -48,
+              "maximum": 48
+            },
+            "bindings": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/RuntimeBinding"
+              }
+            },
+            "parameterId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "branches": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10000,
+              "items": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "soundId"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "soundId": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "busId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "maxInstances": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "cooldownMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "stateOffsets": {
+              "type": "array",
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/definitions/RuntimeStateOffset"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "AuthoringAction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "play"
+            },
+            "soundId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "loop": {
+              "type": "boolean"
+            },
+            "delayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "fadeInMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "after": {
+              "$ref": "#/definitions/ActionTrigger"
+            },
+            "unwired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "soundId"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "delay"
+            },
+            "ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            }
+          },
+          "required": [
+            "op",
+            "ms"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "stopSelf"
+            },
+            "fadeMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "delayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "after": {
+              "$ref": "#/definitions/ActionTrigger"
+            },
+            "unwired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "fadeMs"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "setGain"
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "bus",
+                "instance"
+              ]
+            },
+            "busId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "fadeMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "delayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "after": {
+              "$ref": "#/definitions/ActionTrigger"
+            },
+            "unwired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "target",
+            "gainDb",
+            "fadeMs"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "setState"
+            },
+            "parameterId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "delayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "after": {
+              "$ref": "#/definitions/ActionTrigger"
+            },
+            "unwired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "parameterId",
+            "value"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "setRTPC"
+            },
+            "parameterId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "value": {
+              "type": "number"
+            },
+            "delayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "after": {
+              "$ref": "#/definitions/ActionTrigger"
+            },
+            "unwired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "parameterId",
+            "value"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "AuthoringEvent": {
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "uniqueName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AuthoringAction"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "busId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "maxInstances": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "cooldownMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600000
+        },
+        "gainDb": {
+          "type": "number",
+          "minimum": -120,
+          "maximum": 24
+        },
+        "pitchSemitones": {
+          "type": "number",
+          "minimum": -48,
+          "maximum": 48
+        },
+        "bindings": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/definitions/AuthoringBinding"
+          }
+        }
+      },
+      "required": [
+        "uuid",
+        "uniqueName",
+        "actions",
+        "busId",
+        "priority",
+        "maxInstances",
+        "cooldownMs"
+      ],
+      "additionalProperties": true
+    },
+    "AuthoringBus": {
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gainDb": {
+          "type": "number",
+          "minimum": -120,
+          "maximum": 24
+        },
+        "mute": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "uuid",
+        "name",
+        "parentId",
+        "gainDb",
+        "mute"
+      ],
+      "additionalProperties": true
+    },
+    "AuthoringParameter": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "uuid": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "type": {
+              "type": "string",
+              "const": "state"
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "global",
+                "emitter",
+                "instance"
+              ]
+            },
+            "smoothingMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "default": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            }
+          },
+          "required": [
+            "uuid",
+            "name",
+            "type",
+            "scope",
+            "smoothingMs",
+            "default",
+            "values"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "uuid": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "type": {
+              "type": "string",
+              "const": "switch"
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "global",
+                "emitter",
+                "instance"
+              ]
+            },
+            "smoothingMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "default": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            }
+          },
+          "required": [
+            "uuid",
+            "name",
+            "type",
+            "scope",
+            "smoothingMs",
+            "default",
+            "values"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "uuid": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "type": {
+              "type": "string",
+              "const": "rtpc"
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "global",
+                "emitter",
+                "instance"
+              ]
+            },
+            "smoothingMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "default": {
+              "type": "number"
+            },
+            "range": {
+              "$ref": "#/definitions/Range"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "curve": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CurvePoint"
+              },
+              "minItems": 2,
+              "maxItems": 10000
+            }
+          },
+          "required": [
+            "uuid",
+            "name",
+            "type",
+            "scope",
+            "smoothingMs",
+            "default",
+            "range",
+            "unit",
+            "curve"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "RuntimeAction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "play"
+            },
+            "soundId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "loop": {
+              "type": "boolean"
+            },
+            "delayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "fadeInMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "after": {
+              "$ref": "#/definitions/ActionTrigger"
+            },
+            "unwired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "soundId"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "delay"
+            },
+            "ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            }
+          },
+          "required": [
+            "op",
+            "ms"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "stopSelf"
+            },
+            "fadeMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "delayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "after": {
+              "$ref": "#/definitions/ActionTrigger"
+            },
+            "unwired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "fadeMs"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "setGain"
+            },
+            "target": {
+              "type": "string",
+              "enum": [
+                "bus",
+                "instance"
+              ]
+            },
+            "busId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "gainDb": {
+              "type": "number",
+              "minimum": -120,
+              "maximum": 24
+            },
+            "fadeMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "delayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "after": {
+              "$ref": "#/definitions/ActionTrigger"
+            },
+            "unwired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "target",
+            "gainDb",
+            "fadeMs"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "setState"
+            },
+            "parameterId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "delayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "after": {
+              "$ref": "#/definitions/ActionTrigger"
+            },
+            "unwired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "parameterId",
+            "value"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "const": "setRTPC"
+            },
+            "parameterId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "value": {
+              "type": "number"
+            },
+            "delayMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3600000
+            },
+            "after": {
+              "$ref": "#/definitions/ActionTrigger"
+            },
+            "unwired": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "parameterId",
+            "value"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "RuntimeEvent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "uniqueName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RuntimeAction"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "busId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "maxInstances": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "cooldownMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600000
+        },
+        "gainDb": {
+          "type": "number",
+          "minimum": -120,
+          "maximum": 24
+        },
+        "pitchSemitones": {
+          "type": "number",
+          "minimum": -48,
+          "maximum": 48
+        },
+        "bindings": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/definitions/RuntimeBinding"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "uniqueName",
+        "actions",
+        "busId",
+        "priority",
+        "maxInstances",
+        "cooldownMs"
+      ],
+      "additionalProperties": true
+    },
+    "RuntimeBus": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gainDb": {
+          "type": "number",
+          "minimum": -120,
+          "maximum": 24
+        },
+        "mute": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "parentId",
+        "gainDb",
+        "mute"
+      ],
+      "additionalProperties": true
+    },
+    "RuntimeParameter": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "type": {
+              "type": "string",
+              "const": "state"
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "global",
+                "emitter",
+                "instance"
+              ]
+            },
+            "smoothingMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "default": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "type",
+            "scope",
+            "smoothingMs",
+            "default",
+            "values"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "type": {
+              "type": "string",
+              "const": "switch"
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "global",
+                "emitter",
+                "instance"
+              ]
+            },
+            "smoothingMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "default": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "type",
+            "scope",
+            "smoothingMs",
+            "default",
+            "values"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "type": {
+              "type": "string",
+              "const": "rtpc"
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "global",
+                "emitter",
+                "instance"
+              ]
+            },
+            "smoothingMs": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60000
+            },
+            "default": {
+              "type": "number"
+            },
+            "range": {
+              "$ref": "#/definitions/Range"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            },
+            "curve": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CurvePoint"
+              },
+              "minItems": 2,
+              "maxItems": 10000
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "type",
+            "scope",
+            "smoothingMs",
+            "default",
+            "range",
+            "unit",
+            "curve"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "AuthoringBank": {
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "entryEvents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "dynamicKeep": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "budgetBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "unloadPolicy": {
+          "type": "string",
+          "enum": [
+            "stop"
+          ]
+        }
+      },
+      "required": [
+        "uuid",
+        "name",
+        "entryEvents",
+        "dynamicKeep",
+        "dependencies",
+        "budgetBytes",
+        "unloadPolicy"
+      ],
+      "additionalProperties": true
+    },
+    "AuthoringProject": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "type": "integer"
+        },
+        "projectId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "settings": {
+          "$ref": "#/definitions/Settings"
+        },
+        "registry": {
+          "$ref": "#/definitions/IdRegistry"
+        },
+        "workUnits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/WorkUnit"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AuthoringAsset"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "sounds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AuthoringSound"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AuthoringEvent"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AuthoringParameter"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "buses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AuthoringBus"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "banks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AuthoringBank"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "licenses": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {
+            "$ref": "#/definitions/LicenseRecord"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "projectId",
+        "settings",
+        "registry",
+        "workUnits",
+        "assets",
+        "sounds",
+        "events",
+        "params",
+        "buses",
+        "banks"
+      ],
+      "additionalProperties": true
+    },
+    "BankReference": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "buildId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "buildId"
+      ],
+      "additionalProperties": true
+    },
+    "RuntimeManifest": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "type": "integer"
+        },
+        "runtimeRange": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "buildId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "requiredFeatures": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "idMapVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "mediaVariants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RuntimeAsset"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "sounds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RuntimeSound"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RuntimeEvent"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RuntimeParameter"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "buses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RuntimeBus"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "banks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/BankReference"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "runtimeRange",
+        "buildId",
+        "requiredFeatures",
+        "idMapVersion",
+        "mediaVariants",
+        "assets",
+        "sounds",
+        "events",
+        "params",
+        "buses",
+        "banks"
+      ],
+      "additionalProperties": true
+    },
+    "RuntimeBank": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 1,
+          "type": "integer"
+        },
+        "buildId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "budgetBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "unloadPolicy": {
+          "type": "string",
+          "enum": [
+            "stop"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "buildId",
+        "id",
+        "events",
+        "assets",
+        "dependencies",
+        "budgetBytes",
+        "unloadPolicy"
+      ],
+      "additionalProperties": true
+    },
+    "LicenseRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "rights",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "rights": {
+          "type": "string",
+          "enum": [
+            "redistributable",
+            "unreviewed",
+            "prohibited"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "additionalProperties": true
+    },
+    "AuthoringBinding": {
+      "type": "object",
+      "required": [
+        "parameterId",
+        "target"
+      ],
+      "properties": {
+        "parameterId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "target": {
+          "type": "string",
+          "enum": [
+            "gain",
+            "pitch",
+            "filter"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "RuntimeBinding": {
+      "type": "object",
+      "required": [
+        "parameterId",
+        "target"
+      ],
+      "properties": {
+        "parameterId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "target": {
+          "type": "string",
+          "enum": [
+            "gain",
+            "pitch",
+            "filter"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "AuthoringStateOffset": {
+      "type": "object",
+      "properties": {
+        "parameterId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "gainDb": {
+          "type": "number",
+          "minimum": -120,
+          "maximum": 24
+        }
+      },
+      "required": [
+        "parameterId",
+        "value",
+        "gainDb"
+      ],
+      "additionalProperties": true
+    },
+    "RuntimeStateOffset": {
+      "type": "object",
+      "properties": {
+        "parameterId": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "gainDb": {
+          "type": "number",
+          "minimum": -120,
+          "maximum": 24
+        }
+      },
+      "required": [
+        "parameterId",
+        "value",
+        "gainDb"
+      ],
+      "additionalProperties": true
+    },
+    "ActionTrigger": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        },
+        "on": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end"
+          ]
+        }
+      },
+      "required": [
+        "index",
+        "on"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

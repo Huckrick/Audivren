@@ -1,0 +1,19 @@
+{
+  "title": "Goldberg Variations BWV 988 — Aria",
+  "composer": "Johann Sebastian Bach",
+  "performer": "Kimiko Ishizaka",
+  "producer": "Anne-Marie Sylvestre",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "authorPage": "https://opengoldbergvariations.org/",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_BWV_988_01_Aria.flac",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Goldberg_Variations_BWV_988_01_Aria.flac",
+  "bytes": 81737255,
+  "upstreamSha1": "d7714c9de3ac6f091741fb097a7981aeec63ec49",
+  "sha256": "9f09f3add96b887b890d896c188b336db0aad30a3c7820de8913f1ce2aaf644d",
+  "durationSec": 299.52,
+  "verifiedLosslessPcm": { "sampleRateHz": 96000, "channels": 2, "frames": 28753920, "float32PcmBytes": 230031360 },
+  "cachePath": ".tools/goldberg-aria.flac",
+  "checkedAt": "2026-11-30",
+  "usage": "Local lossless master; selected audition excerpts/encoded legal targets only in M0 deployment. Full master excluded from Git and Web deployment."
+}

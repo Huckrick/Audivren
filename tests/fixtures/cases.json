@@ -1,0 +1,121 @@
+[
+  {
+    "name": "id-zero",
+    "kind": "manifest",
+    "file": "id-zero.json",
+    "expected": "INVALID_ARGUMENT",
+    "level": "schema"
+  },
+  {
+    "name": "missing-required",
+    "kind": "project",
+    "file": "missing-required.json",
+    "expected": "INVALID_ARGUMENT",
+    "level": "schema"
+  },
+  {
+    "name": "bad-uuid",
+    "kind": "project",
+    "file": "bad-uuid.json",
+    "expected": "INVALID_ARGUMENT",
+    "level": "schema"
+  },
+  {
+    "name": "bad-version",
+    "kind": "manifest",
+    "file": "bad-version.json",
+    "expected": "INCOMPATIBLE_BUILD",
+    "level": "schema"
+  },
+  {
+    "name": "missing-reference",
+    "kind": "project",
+    "file": "missing-reference.json",
+    "expected": "UNKNOWN_ID",
+    "level": "semantic"
+  },
+  {
+    "name": "duplicate-name",
+    "kind": "project",
+    "file": "duplicate-name.json",
+    "expected": "INVALID_ARGUMENT",
+    "level": "semantic"
+  },
+  {
+    "name": "invalid-loop",
+    "kind": "project",
+    "file": "invalid-loop.json",
+    "expected": "INVALID_ARGUMENT",
+    "level": "semantic"
+  },
+  {
+    "name": "invalid-path",
+    "kind": "project",
+    "file": "invalid-path.json",
+    "expected": "INVALID_ARGUMENT",
+    "level": "semantic"
+  },
+  {
+    "name": "encoded-traversal",
+    "kind": "manifest",
+    "file": "encoded-traversal.json",
+    "expected": "INVALID_ARGUMENT",
+    "level": "semantic"
+  },
+  {
+    "name": "unknown-feature",
+    "kind": "manifest",
+    "file": "unknown-feature.json",
+    "expected": "UNSUPPORTED_FEATURE",
+    "level": "semantic"
+  },
+  {
+    "name": "incompatible-range",
+    "kind": "manifest",
+    "file": "incompatible-range.json",
+    "expected": "INCOMPATIBLE_BUILD",
+    "level": "semantic"
+  },
+  {
+    "name": "mixed-build",
+    "kind": "manifest",
+    "file": "mixed-build.json",
+    "expected": "INCOMPATIBLE_BUILD",
+    "level": "semantic"
+  },
+  {
+    "name": "bus-cycle",
+    "kind": "project",
+    "file": "bus-cycle.json",
+    "expected": "INVALID_ARGUMENT",
+    "level": "semantic"
+  },
+  {
+    "name": "bank-cycle",
+    "kind": "project",
+    "file": "bank-cycle.json",
+    "expected": "INVALID_ARGUMENT",
+    "level": "semantic"
+  },
+  {
+    "name": "registry-reused",
+    "kind": "project",
+    "file": "registry-reused.json",
+    "expected": "INVALID_ARGUMENT",
+    "level": "semantic"
+  },
+  {
+    "name": "invalid-media-policy",
+    "kind": "project",
+    "file": "invalid-media-policy.json",
+    "expected": "INVALID_ARGUMENT",
+    "level": "semantic"
+  },
+  {
+    "name": "compatible-extension",
+    "kind": "project",
+    "file": "compatible-extension.json",
+    "expected": null,
+    "level": "semantic"
+  }
+]

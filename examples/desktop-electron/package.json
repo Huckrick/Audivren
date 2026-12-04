@@ -1,0 +1,15 @@
+{
+  "license": "MIT",
+  "name": "audivren-desktop-electron-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline Electron wrapper template for compiled Audivren static Web/HTML5 games",
+  "main": "main.mjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

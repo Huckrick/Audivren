@@ -1,0 +1,1314 @@
+{
+  "date": "2026-12-02",
+  "baseline": "45de87106ff4d014868d12edd20ae125244de220",
+  "firstPartyLicense": "MIT",
+  "host": {
+    "os": "macOS",
+    "arch": "arm64",
+    "node": "24.22.3",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "godot": "4.7.2.stable.official.ed1daf0bf, Dummy"
+  },
+  "commands": [
+    {
+      "command": "npm run lint",
+      "exit": 0
+    },
+    {
+      "command": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "command": "npm run test",
+      "exit": 0
+    },
+    {
+      "command": "npm run generate:check",
+      "exit": 0
+    },
+    {
+      "command": "npm run build",
+      "exit": 0
+    },
+    {
+      "command": "npm run size",
+      "exit": 0
+    },
+    {
+      "command": "npm run build:showcase",
+      "exit": 0
+    },
+    {
+      "command": "npm run build:static",
+      "exit": 0
+    },
+    {
+      "command": "npm run package:static",
+      "exit": 0
+    },
+    {
+      "command": "npm run test:godot",
+      "exit": 0
+    },
+    {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --locked --offline -- -D warnings",
+      "exit": 0
+    },
+    {
+      "command": "cargo test --workspace --locked --offline",
+      "exit": 0
+    },
+    {
+      "command": "node scripts/media-check.mjs --repro",
+      "exit": 0
+    },
+    {
+      "command": "node scripts/stress-wp07.mjs",
+      "exit": 0
+    },
+    {
+      "command": "node scripts/dependencies.mjs",
+      "exit": 0
+    },
+    {
+      "command": "python3 scripts/package-studio-macos.py",
+      "exit": 0
+    },
+    {
+      "command": "node scripts/browser-test.mjs --config playwright.compat.config.mjs",
+      "exit": 1,
+      "stage": "web server before suite, listen 127.0.0.1:4173 EPERM; no cases executed"
+    }
+  ],
+  "tests": {
+    "jsFiles": 19,
+    "jsPassed": 133,
+    "jsFailed": 0,
+    "rustPassed": 24,
+    "godotHeadless": {
+      "active_handle": true,
+      "final_unload": true,
+      "finished_cleanup": true,
+      "id": true,
+      "initialize": true,
+      "missing_dependency_rollback": true,
+      "name": true,
+      "no_refs": true,
+      "on_demand_refused": true,
+      "pool_reuse": true,
+      "prepare": true,
+      "prepared_play": true,
+      "ref_held": true,
+      "release": true,
+      "scene_load": true,
+      "stop": true,
+      "unknown_refused": true,
+      "unloaded_refused": true
+    },
+    "godotWarning": "System CA certificates unavailable under sandbox; local PCM fixture only.",
+    "mediaCases": 14,
+    "qcCodecs": {
+      "opus": 13,
+      "pcm": 1
+    },
+    "qcSource": "reports/WP03/golden-qc.json",
+    "showcase": "Real compiler, 200-only in-memory fetch, Web Audio simulation; both Switch branches.",
+    "stress": {
+      "phase": "WP07",
+      "scope": "Deterministic Portable Runtime Core 10,000 post/stop soak and 200-round Bank load/unload contention test on Node.js; separate from browser/device endurance testing",
+      "runtime": {
+        "node": "v24.22.3",
+        "platform": "darwin",
+        "arch": "arm64"
+      },
+      "tenThousandPostStopSoak": {
+        "cycles": 10000,
+        "posted": 10000,
+        "pausedResumed": 400,
+        "elapsedMs": 32.28,
+        "cyclesPerSec": 309811,
+        "leakedVoices": 0,
+        "leakedRefs": 0,
+        "leakedTimers": 0,
+        "heapDeltaBytes": 2162968,
+        "passed": true
+      },
+      "bankContentionStress": {
+        "rounds": 200,
+        "elapsedMs": 9.55,
+        "finalSteadyPcm": 0,
+        "finalBankPins": 0,
+        "finalDecodedAssets": 0,
+        "leakedTimers": 0,
+        "passed": true
+      }
+    }
+  },
+  "compilerCliComparison": {
+    "sceneBudgetBytes": 40000,
+    "preflightResidentBytes": 36048,
+    "builtResidentBytes": 36048,
+    "preflightExit": 0,
+    "buildExit": 0,
+    "prohibitedPreflightExit": 2,
+    "prohibitedBuildExit": 1,
+    "compilerCode": "LICENSE_NOT_REDISTRIBUTABLE"
+  },
+  "sourceAuditionPreparation": {
+    "inputs": 64,
+    "framesPerMonoSource": 4800,
+    "bytesPerSample": 4,
+    "coldSourceReads": 1,
+    "studioColdPcmBytes": 19200,
+    "wholeEventPrepares": 64,
+    "wholeEventSteadyPcmBytes": 1228800,
+    "test": "tests/conformance/preview-preparation.test.mjs"
+  },
+  "pairedBenchmarks": {
+    "protocol": "Five paired runs of each baseline and final build, order alternated. Median of five per-run quantiles in microseconds. Control thread with fake audio device.",
+    "median": {
+      "actions": {
+        "before": {
+          "1": {
+            "p50Us": 1.54,
+            "p95Us": 3.33
+          },
+          "16": {
+            "p50Us": 4.75,
+            "p95Us": 10.62
+          },
+          "64": {
+            "p50Us": 50.17,
+            "p95Us": 59.42
+          },
+          "10000": {
+            "error": "INVALID_ARGUMENT"
+          }
+        },
+        "after": {
+          "1": {
+            "p50Us": 1.54,
+            "p95Us": 3.12
+          },
+          "16": {
+            "p50Us": 3.62,
+            "p95Us": 6
+          },
+          "64": {
+            "p50Us": 5.21,
+            "p95Us": 8.33
+          },
+          "10000": {
+            "p50Us": 909.71,
+            "p95Us": 992.58
+          }
+        }
+      },
+      "preview": {
+        "before": {
+          "cold": {
+            "p50Us": 16.25,
+            "p95Us": 28.25
+          },
+          "hot": {
+            "p50Us": 4.75,
+            "p95Us": 9.42
+          },
+          "newRevisionHotPcm": {
+            "p50Us": 4.38,
+            "p95Us": 8.67
+          }
+        },
+        "after": {
+          "cold": {
+            "p50Us": 23.13,
+            "p95Us": 37.79
+          },
+          "hot": {
+            "p50Us": 5.71,
+            "p95Us": 9.58
+          },
+          "newRevisionHotPcm": {
+            "p50Us": 9.25,
+            "p95Us": 18.5
+          }
+        }
+      },
+      "runtime": {
+        "before": {
+          "rtpc_60hz_32_voices": {
+            "p50Us": 6.583,
+            "p95Us": 17.167
+          },
+          "lru_retain_release_200_assets": {
+            "p50Us": 4.083,
+            "p95Us": 4.542
+          },
+          "spatial_32_emitters_1000_frames": {
+            "p50Us": 6.959,
+            "p95Us": 10.084
+          }
+        },
+        "after": {
+          "rtpc_60hz_32_voices": {
+            "p50Us": 9.5,
+            "p95Us": 20.417
+          },
+          "lru_retain_release_200_assets": {
+            "p50Us": 4.292,
+            "p95Us": 4.916
+          },
+          "spatial_32_emitters_1000_frames": {
+            "p50Us": 6.958,
+            "p95Us": 10.125
+          }
+        }
+      }
+    },
+    "runs": {
+      "actions": {
+        "before": [
+          {
+            "1": {
+              "actions": 1,
+              "samples": 500,
+              "p50Us": 1.58,
+              "p95Us": 2.92
+            },
+            "16": {
+              "actions": 16,
+              "samples": 500,
+              "p50Us": 4.87,
+              "p95Us": 10.62
+            },
+            "64": {
+              "actions": 64,
+              "samples": 500,
+              "p50Us": 50.37,
+              "p95Us": 62.08
+            },
+            "10000": {
+              "actions": 10000,
+              "samples": 0,
+              "error": "INVALID_ARGUMENT"
+            }
+          },
+          {
+            "1": {
+              "actions": 1,
+              "samples": 500,
+              "p50Us": 1.5,
+              "p95Us": 3.71
+            },
+            "16": {
+              "actions": 16,
+              "samples": 500,
+              "p50Us": 4.75,
+              "p95Us": 11.29
+            },
+            "64": {
+              "actions": 64,
+              "samples": 500,
+              "p50Us": 50.17,
+              "p95Us": 59.92
+            },
+            "10000": {
+              "actions": 10000,
+              "samples": 0,
+              "error": "INVALID_ARGUMENT"
+            }
+          },
+          {
+            "1": {
+              "actions": 1,
+              "samples": 500,
+              "p50Us": 1.58,
+              "p95Us": 3.25
+            },
+            "16": {
+              "actions": 16,
+              "samples": 500,
+              "p50Us": 4.75,
+              "p95Us": 10.71
+            },
+            "64": {
+              "actions": 64,
+              "samples": 500,
+              "p50Us": 49.88,
+              "p95Us": 56.5
+            },
+            "10000": {
+              "actions": 10000,
+              "samples": 0,
+              "error": "INVALID_ARGUMENT"
+            }
+          },
+          {
+            "1": {
+              "actions": 1,
+              "samples": 500,
+              "p50Us": 1.54,
+              "p95Us": 3.33
+            },
+            "16": {
+              "actions": 16,
+              "samples": 500,
+              "p50Us": 4.79,
+              "p95Us": 10.21
+            },
+            "64": {
+              "actions": 64,
+              "samples": 500,
+              "p50Us": 50.75,
+              "p95Us": 59.42
+            },
+            "10000": {
+              "actions": 10000,
+              "samples": 0,
+              "error": "INVALID_ARGUMENT"
+            }
+          },
+          {
+            "1": {
+              "actions": 1,
+              "samples": 500,
+              "p50Us": 1.54,
+              "p95Us": 3.71
+            },
+            "16": {
+              "actions": 16,
+              "samples": 500,
+              "p50Us": 4.75,
+              "p95Us": 10.17
+            },
+            "64": {
+              "actions": 64,
+              "samples": 500,
+              "p50Us": 49.71,
+              "p95Us": 58.25
+            },
+            "10000": {
+              "actions": 10000,
+              "samples": 0,
+              "error": "INVALID_ARGUMENT"
+            }
+          }
+        ],
+        "after": [
+          {
+            "1": {
+              "actions": 1,
+              "samples": 500,
+              "p50Us": 1.54,
+              "p95Us": 3.42
+            },
+            "16": {
+              "actions": 16,
+              "samples": 500,
+              "p50Us": 3.62,
+              "p95Us": 6
+            },
+            "64": {
+              "actions": 64,
+              "samples": 500,
+              "p50Us": 5.21,
+              "p95Us": 9.37
+            },
+            "10000": {
+              "actions": 10000,
+              "samples": 8,
+              "p50Us": 859.25,
+              "p95Us": 992.58
+            }
+          },
+          {
+            "1": {
+              "actions": 1,
+              "samples": 500,
+              "p50Us": 1.54,
+              "p95Us": 3.08
+            },
+            "16": {
+              "actions": 16,
+              "samples": 500,
+              "p50Us": 3.62,
+              "p95Us": 6.17
+            },
+            "64": {
+              "actions": 64,
+              "samples": 500,
+              "p50Us": 5.12,
+              "p95Us": 14.75
+            },
+            "10000": {
+              "actions": 10000,
+              "samples": 8,
+              "p50Us": 932.25,
+              "p95Us": 977.58
+            }
+          },
+          {
+            "1": {
+              "actions": 1,
+              "samples": 500,
+              "p50Us": 1.58,
+              "p95Us": 3.29
+            },
+            "16": {
+              "actions": 16,
+              "samples": 500,
+              "p50Us": 3.62,
+              "p95Us": 5.75
+            },
+            "64": {
+              "actions": 64,
+              "samples": 500,
+              "p50Us": 5.29,
+              "p95Us": 8.33
+            },
+            "10000": {
+              "actions": 10000,
+              "samples": 8,
+              "p50Us": 919.04,
+              "p95Us": 1094.67
+            }
+          },
+          {
+            "1": {
+              "actions": 1,
+              "samples": 500,
+              "p50Us": 1.54,
+              "p95Us": 3.12
+            },
+            "16": {
+              "actions": 16,
+              "samples": 500,
+              "p50Us": 3.67,
+              "p95Us": 4.87
+            },
+            "64": {
+              "actions": 64,
+              "samples": 500,
+              "p50Us": 5.21,
+              "p95Us": 7.75
+            },
+            "10000": {
+              "actions": 10000,
+              "samples": 8,
+              "p50Us": 909.71,
+              "p95Us": 1010.63
+            }
+          },
+          {
+            "1": {
+              "actions": 1,
+              "samples": 500,
+              "p50Us": 1.54,
+              "p95Us": 3
+            },
+            "16": {
+              "actions": 16,
+              "samples": 500,
+              "p50Us": 3.71,
+              "p95Us": 6.21
+            },
+            "64": {
+              "actions": 64,
+              "samples": 500,
+              "p50Us": 5.21,
+              "p95Us": 7.58
+            },
+            "10000": {
+              "actions": 10000,
+              "samples": 8,
+              "p50Us": 896.12,
+              "p95Us": 959.92
+            }
+          }
+        ]
+      },
+      "preview": {
+        "before": [
+          {
+            "cold": {
+              "samples": 200,
+              "p50Us": 16.87,
+              "p95Us": 28.25
+            },
+            "hot": {
+              "samples": 200,
+              "p50Us": 5,
+              "p95Us": 9.42
+            },
+            "newRevisionHotPcm": {
+              "samples": 200,
+              "p50Us": 4.62,
+              "p95Us": 8.67
+            }
+          },
+          {
+            "cold": {
+              "samples": 200,
+              "p50Us": 16,
+              "p95Us": 28.04
+            },
+            "hot": {
+              "samples": 200,
+              "p50Us": 4.75,
+              "p95Us": 9.42
+            },
+            "newRevisionHotPcm": {
+              "samples": 200,
+              "p50Us": 4.38,
+              "p95Us": 9.21
+            }
+          },
+          {
+            "cold": {
+              "samples": 200,
+              "p50Us": 16,
+              "p95Us": 32.46
+            },
+            "hot": {
+              "samples": 200,
+              "p50Us": 4.67,
+              "p95Us": 10.5
+            },
+            "newRevisionHotPcm": {
+              "samples": 200,
+              "p50Us": 4.29,
+              "p95Us": 9
+            }
+          },
+          {
+            "cold": {
+              "samples": 200,
+              "p50Us": 16.71,
+              "p95Us": 30.92
+            },
+            "hot": {
+              "samples": 200,
+              "p50Us": 4.87,
+              "p95Us": 9.46
+            },
+            "newRevisionHotPcm": {
+              "samples": 200,
+              "p50Us": 4.46,
+              "p95Us": 8.33
+            }
+          },
+          {
+            "cold": {
+              "samples": 200,
+              "p50Us": 16.25,
+              "p95Us": 26.08
+            },
+            "hot": {
+              "samples": 200,
+              "p50Us": 4.71,
+              "p95Us": 8.21
+            },
+            "newRevisionHotPcm": {
+              "samples": 200,
+              "p50Us": 4.38,
+              "p95Us": 8.12
+            }
+          }
+        ],
+        "after": [
+          {
+            "cold": {
+              "samples": 200,
+              "p50Us": 22.92,
+              "p95Us": 36.67
+            },
+            "hot": {
+              "samples": 200,
+              "p50Us": 5.71,
+              "p95Us": 11.54
+            },
+            "newRevisionHotPcm": {
+              "samples": 200,
+              "p50Us": 9.25,
+              "p95Us": 17.96
+            }
+          },
+          {
+            "cold": {
+              "samples": 200,
+              "p50Us": 22.04,
+              "p95Us": 37.79
+            },
+            "hot": {
+              "samples": 200,
+              "p50Us": 5.42,
+              "p95Us": 9.58
+            },
+            "newRevisionHotPcm": {
+              "samples": 200,
+              "p50Us": 9,
+              "p95Us": 18.79
+            }
+          },
+          {
+            "cold": {
+              "samples": 200,
+              "p50Us": 23.13,
+              "p95Us": 37.46
+            },
+            "hot": {
+              "samples": 200,
+              "p50Us": 5.88,
+              "p95Us": 9.08
+            },
+            "newRevisionHotPcm": {
+              "samples": 200,
+              "p50Us": 9.25,
+              "p95Us": 16.79
+            }
+          },
+          {
+            "cold": {
+              "samples": 200,
+              "p50Us": 23.58,
+              "p95Us": 44.08
+            },
+            "hot": {
+              "samples": 200,
+              "p50Us": 5.96,
+              "p95Us": 10.54
+            },
+            "newRevisionHotPcm": {
+              "samples": 200,
+              "p50Us": 9.25,
+              "p95Us": 18.5
+            }
+          },
+          {
+            "cold": {
+              "samples": 200,
+              "p50Us": 23.29,
+              "p95Us": 38.38
+            },
+            "hot": {
+              "samples": 200,
+              "p50Us": 5.71,
+              "p95Us": 8.83
+            },
+            "newRevisionHotPcm": {
+              "samples": 200,
+              "p50Us": 9.17,
+              "p95Us": 20.04
+            }
+          }
+        ]
+      },
+      "runtime": {
+        "before": [
+          {
+            "rtpc_60hz_32_voices": {
+              "voices": 32,
+              "frames": 1000,
+              "backendGainUpdates": 16000,
+              "backendRateUpdates": 16000,
+              "heapDeltaBytes": 1802624,
+              "samples": 1000,
+              "totalMs": 9.127,
+              "ops": 1000,
+              "opsPerSec": 109568,
+              "p50Us": 6.542,
+              "p95Us": 17.959,
+              "p99Us": 55.209,
+              "maxUs": 90.708
+            },
+            "lru_retain_release_200_assets": {
+              "registeredAssets": 200,
+              "ticks": 10000,
+              "samples": 10000,
+              "totalMs": 42.109,
+              "ops": 10000,
+              "opsPerSec": 237476,
+              "p50Us": 4.083,
+              "p95Us": 4.542,
+              "p99Us": 5.5,
+              "maxUs": 45.834
+            },
+            "spatial_32_emitters_1000_frames": {
+              "emitters": 32,
+              "frames": 1000,
+              "totalPoseAndAttenuationOps": 33000,
+              "attenuationChecksum": 1843.8316,
+              "samples": 1000,
+              "totalMs": 8.031,
+              "ops": 33000,
+              "opsPerSec": 4109269,
+              "p50Us": 6.959,
+              "p95Us": 10.166,
+              "p99Us": 32.458,
+              "maxUs": 93.5
+            }
+          },
+          {
+            "rtpc_60hz_32_voices": {
+              "voices": 32,
+              "frames": 1000,
+              "backendGainUpdates": 16000,
+              "backendRateUpdates": 16000,
+              "heapDeltaBytes": 1862960,
+              "samples": 1000,
+              "totalMs": 9.104,
+              "ops": 1000,
+              "opsPerSec": 109844,
+              "p50Us": 6.583,
+              "p95Us": 16.958,
+              "p99Us": 61.375,
+              "maxUs": 116.75
+            },
+            "lru_retain_release_200_assets": {
+              "registeredAssets": 200,
+              "ticks": 10000,
+              "samples": 10000,
+              "totalMs": 43.266,
+              "ops": 10000,
+              "opsPerSec": 231130,
+              "p50Us": 4.167,
+              "p95Us": 4.625,
+              "p99Us": 6.042,
+              "maxUs": 45.125
+            },
+            "spatial_32_emitters_1000_frames": {
+              "emitters": 32,
+              "frames": 1000,
+              "totalPoseAndAttenuationOps": 33000,
+              "attenuationChecksum": 1843.8316,
+              "samples": 1000,
+              "totalMs": 7.924,
+              "ops": 33000,
+              "opsPerSec": 4164410,
+              "p50Us": 7,
+              "p95Us": 10.084,
+              "p99Us": 27.75,
+              "maxUs": 62.833
+            }
+          },
+          {
+            "rtpc_60hz_32_voices": {
+              "voices": 32,
+              "frames": 1000,
+              "backendGainUpdates": 16000,
+              "backendRateUpdates": 16000,
+              "heapDeltaBytes": 1863672,
+              "samples": 1000,
+              "totalMs": 9.288,
+              "ops": 1000,
+              "opsPerSec": 107661,
+              "p50Us": 6.5,
+              "p95Us": 18.375,
+              "p99Us": 57.792,
+              "maxUs": 97.667
+            },
+            "lru_retain_release_200_assets": {
+              "registeredAssets": 200,
+              "ticks": 10000,
+              "samples": 10000,
+              "totalMs": 45.592,
+              "ops": 10000,
+              "opsPerSec": 219336,
+              "p50Us": 4.417,
+              "p95Us": 4.791,
+              "p99Us": 5.834,
+              "maxUs": 43.75
+            },
+            "spatial_32_emitters_1000_frames": {
+              "emitters": 32,
+              "frames": 1000,
+              "totalPoseAndAttenuationOps": 33000,
+              "attenuationChecksum": 1843.8316,
+              "samples": 1000,
+              "totalMs": 8.096,
+              "ops": 33000,
+              "opsPerSec": 4076066,
+              "p50Us": 6.959,
+              "p95Us": 10.208,
+              "p99Us": 28.667,
+              "maxUs": 66.5
+            }
+          },
+          {
+            "rtpc_60hz_32_voices": {
+              "voices": 32,
+              "frames": 1000,
+              "backendGainUpdates": 16000,
+              "backendRateUpdates": 16000,
+              "heapDeltaBytes": 488552,
+              "samples": 1000,
+              "totalMs": 9.225,
+              "ops": 1000,
+              "opsPerSec": 108407,
+              "p50Us": 6.667,
+              "p95Us": 17.167,
+              "p99Us": 55.833,
+              "maxUs": 136.125
+            },
+            "lru_retain_release_200_assets": {
+              "registeredAssets": 200,
+              "ticks": 10000,
+              "samples": 10000,
+              "totalMs": 41.889,
+              "ops": 10000,
+              "opsPerSec": 238729,
+              "p50Us": 4.083,
+              "p95Us": 4.25,
+              "p99Us": 5.541,
+              "maxUs": 42.917
+            },
+            "spatial_32_emitters_1000_frames": {
+              "emitters": 32,
+              "frames": 1000,
+              "totalPoseAndAttenuationOps": 33000,
+              "attenuationChecksum": 1843.8316,
+              "samples": 1000,
+              "totalMs": 7.925,
+              "ops": 33000,
+              "opsPerSec": 4164235,
+              "p50Us": 7,
+              "p95Us": 10.083,
+              "p99Us": 28.334,
+              "maxUs": 73.5
+            }
+          },
+          {
+            "rtpc_60hz_32_voices": {
+              "voices": 32,
+              "frames": 1000,
+              "backendGainUpdates": 16000,
+              "backendRateUpdates": 16000,
+              "heapDeltaBytes": 759664,
+              "samples": 1000,
+              "totalMs": 9.126,
+              "ops": 1000,
+              "opsPerSec": 109579,
+              "p50Us": 6.625,
+              "p95Us": 16.791,
+              "p99Us": 56.583,
+              "maxUs": 108.208
+            },
+            "lru_retain_release_200_assets": {
+              "registeredAssets": 200,
+              "ticks": 10000,
+              "samples": 10000,
+              "totalMs": 40.539,
+              "ops": 10000,
+              "opsPerSec": 246677,
+              "p50Us": 3.834,
+              "p95Us": 4.417,
+              "p99Us": 5.166,
+              "maxUs": 47.667
+            },
+            "spatial_32_emitters_1000_frames": {
+              "emitters": 32,
+              "frames": 1000,
+              "totalPoseAndAttenuationOps": 33000,
+              "attenuationChecksum": 1843.8316,
+              "samples": 1000,
+              "totalMs": 8.019,
+              "ops": 33000,
+              "opsPerSec": 4115184,
+              "p50Us": 6.958,
+              "p95Us": 10.042,
+              "p99Us": 30.041,
+              "maxUs": 72.125
+            }
+          }
+        ],
+        "after": [
+          {
+            "rtpc_60hz_32_voices": {
+              "voices": 32,
+              "frames": 1000,
+              "backendGainUpdates": 16000,
+              "backendRateUpdates": 16000,
+              "heapDeltaBytes": 627080,
+              "samples": 1000,
+              "totalMs": 11.352,
+              "ops": 1000,
+              "opsPerSec": 88091,
+              "p50Us": 9.5,
+              "p95Us": 21,
+              "p99Us": 64.083,
+              "maxUs": 150.041
+            },
+            "lru_retain_release_200_assets": {
+              "registeredAssets": 200,
+              "ticks": 10000,
+              "samples": 10000,
+              "totalMs": 46.118,
+              "ops": 10000,
+              "opsPerSec": 216834,
+              "p50Us": 4.458,
+              "p95Us": 5.25,
+              "p99Us": 5.917,
+              "maxUs": 163.792
+            },
+            "spatial_32_emitters_1000_frames": {
+              "emitters": 32,
+              "frames": 1000,
+              "totalPoseAndAttenuationOps": 33000,
+              "attenuationChecksum": 1843.8316,
+              "samples": 1000,
+              "totalMs": 7.884,
+              "ops": 33000,
+              "opsPerSec": 4185759,
+              "p50Us": 6.792,
+              "p95Us": 10.125,
+              "p99Us": 28.042,
+              "maxUs": 81.917
+            }
+          },
+          {
+            "rtpc_60hz_32_voices": {
+              "voices": 32,
+              "frames": 1000,
+              "backendGainUpdates": 16000,
+              "backendRateUpdates": 16000,
+              "heapDeltaBytes": 2124224,
+              "samples": 1000,
+              "totalMs": 11.227,
+              "ops": 1000,
+              "opsPerSec": 89070,
+              "p50Us": 9.375,
+              "p95Us": 21.333,
+              "p99Us": 58.584,
+              "maxUs": 160.5
+            },
+            "lru_retain_release_200_assets": {
+              "registeredAssets": 200,
+              "ticks": 10000,
+              "samples": 10000,
+              "totalMs": 45.303,
+              "ops": 10000,
+              "opsPerSec": 220737,
+              "p50Us": 4.292,
+              "p95Us": 4.958,
+              "p99Us": 5.75,
+              "maxUs": 44.5
+            },
+            "spatial_32_emitters_1000_frames": {
+              "emitters": 32,
+              "frames": 1000,
+              "totalPoseAndAttenuationOps": 33000,
+              "attenuationChecksum": 1843.8316,
+              "samples": 1000,
+              "totalMs": 8.092,
+              "ops": 33000,
+              "opsPerSec": 4078270,
+              "p50Us": 6.958,
+              "p95Us": 9.958,
+              "p99Us": 24.042,
+              "maxUs": 204.084
+            }
+          },
+          {
+            "rtpc_60hz_32_voices": {
+              "voices": 32,
+              "frames": 1000,
+              "backendGainUpdates": 16000,
+              "backendRateUpdates": 16000,
+              "heapDeltaBytes": 1111488,
+              "samples": 1000,
+              "totalMs": 11.408,
+              "ops": 1000,
+              "opsPerSec": 87661,
+              "p50Us": 9.75,
+              "p95Us": 19.833,
+              "p99Us": 60.291,
+              "maxUs": 159.625
+            },
+            "lru_retain_release_200_assets": {
+              "registeredAssets": 200,
+              "ticks": 10000,
+              "samples": 10000,
+              "totalMs": 43.855,
+              "ops": 10000,
+              "opsPerSec": 228023,
+              "p50Us": 4.292,
+              "p95Us": 4.5,
+              "p99Us": 5.584,
+              "maxUs": 51.625
+            },
+            "spatial_32_emitters_1000_frames": {
+              "emitters": 32,
+              "frames": 1000,
+              "totalPoseAndAttenuationOps": 33000,
+              "attenuationChecksum": 1843.8316,
+              "samples": 1000,
+              "totalMs": 7.902,
+              "ops": 33000,
+              "opsPerSec": 4176026,
+              "p50Us": 6.917,
+              "p95Us": 10.084,
+              "p99Us": 30.042,
+              "maxUs": 70.5
+            }
+          },
+          {
+            "rtpc_60hz_32_voices": {
+              "voices": 32,
+              "frames": 1000,
+              "backendGainUpdates": 16000,
+              "backendRateUpdates": 16000,
+              "heapDeltaBytes": 750632,
+              "samples": 1000,
+              "totalMs": 11.154,
+              "ops": 1000,
+              "opsPerSec": 89652,
+              "p50Us": 9.583,
+              "p95Us": 20.208,
+              "p99Us": 55.041,
+              "maxUs": 111.209
+            },
+            "lru_retain_release_200_assets": {
+              "registeredAssets": 200,
+              "ticks": 10000,
+              "samples": 10000,
+              "totalMs": 43.804,
+              "ops": 10000,
+              "opsPerSec": 228287,
+              "p50Us": 4.167,
+              "p95Us": 4.916,
+              "p99Us": 5.667,
+              "maxUs": 44.25
+            },
+            "spatial_32_emitters_1000_frames": {
+              "emitters": 32,
+              "frames": 1000,
+              "totalPoseAndAttenuationOps": 33000,
+              "attenuationChecksum": 1843.8316,
+              "samples": 1000,
+              "totalMs": 8.046,
+              "ops": 33000,
+              "opsPerSec": 4101205,
+              "p50Us": 7,
+              "p95Us": 10.75,
+              "p99Us": 31.125,
+              "maxUs": 88.5
+            }
+          },
+          {
+            "rtpc_60hz_32_voices": {
+              "voices": 32,
+              "frames": 1000,
+              "backendGainUpdates": 16000,
+              "backendRateUpdates": 16000,
+              "heapDeltaBytes": 1059608,
+              "samples": 1000,
+              "totalMs": 11.064,
+              "ops": 1000,
+              "opsPerSec": 90383,
+              "p50Us": 9.375,
+              "p95Us": 20.417,
+              "p99Us": 57.25,
+              "maxUs": 118.125
+            },
+            "lru_retain_release_200_assets": {
+              "registeredAssets": 200,
+              "ticks": 10000,
+              "samples": 10000,
+              "totalMs": 43.465,
+              "ops": 10000,
+              "opsPerSec": 230068,
+              "p50Us": 4.167,
+              "p95Us": 4.709,
+              "p99Us": 5.625,
+              "maxUs": 49.625
+            },
+            "spatial_32_emitters_1000_frames": {
+              "emitters": 32,
+              "frames": 1000,
+              "totalPoseAndAttenuationOps": 33000,
+              "attenuationChecksum": 1843.8316,
+              "samples": 1000,
+              "totalMs": 8.044,
+              "ops": 33000,
+              "opsPerSec": 4102586,
+              "p50Us": 7.084,
+              "p95Us": 10.333,
+              "p99Us": 25.333,
+              "maxUs": 76.5
+            }
+          }
+        ]
+      }
+    }
+  },
+  "webGzipBytesBefore": {
+    "micro": 6765,
+    "standard": 20468,
+    "standardSpatialWithAdapter": 23747,
+    "standardSpatialMedia": 30113
+  },
+  "webGzipAfter": {
+    "entries": [
+      {
+        "name": "contracts",
+        "raw": 0,
+        "minified": 0,
+        "gzip": 20,
+        "brotli": 1
+      },
+      {
+        "name": "runtime-core",
+        "raw": 116061,
+        "minified": 69676,
+        "gzip": 21645,
+        "brotli": 19329
+      },
+      {
+        "name": "backend-web",
+        "raw": 18731,
+        "minified": 10270,
+        "gzip": 3578,
+        "brotli": 3262
+      },
+      {
+        "name": "host-web",
+        "raw": 8213,
+        "minified": 4342,
+        "gzip": 1982,
+        "brotli": 1754
+      },
+      {
+        "name": "runtime-web",
+        "raw": 37411,
+        "minified": 20548,
+        "gzip": 6793,
+        "brotli": 6200
+      },
+      {
+        "name": "spatial",
+        "raw": 53627,
+        "minified": 29829,
+        "gzip": 9379,
+        "brotli": 8554
+      },
+      {
+        "name": "managed",
+        "raw": 66998,
+        "minified": 38304,
+        "gzip": 12342,
+        "brotli": 11245
+      },
+      {
+        "name": "standard",
+        "raw": 109924,
+        "minified": 62048,
+        "gzip": 20451,
+        "brotli": 18507
+      },
+      {
+        "name": "standard-spatial",
+        "raw": 124429,
+        "minified": 70324,
+        "gzip": 22864,
+        "brotli": 20517
+      },
+      {
+        "name": "standard-media",
+        "raw": 150852,
+        "minified": 87737,
+        "gzip": 27362,
+        "brotli": 24284
+      },
+      {
+        "name": "standard-spatial-media",
+        "raw": 167221,
+        "minified": 97056,
+        "gzip": 30086,
+        "brotli": 26561
+      },
+      {
+        "name": "music",
+        "raw": 47141,
+        "minified": 26912,
+        "gzip": 8681,
+        "brotli": 7907
+      },
+      {
+        "name": "adapter-three",
+        "raw": 3234,
+        "minified": 1634,
+        "gzip": 841,
+        "brotli": 775
+      }
+    ],
+    "budgets": {
+      "microGzipBytes": 8192,
+      "standardGzipBytes": 20480,
+      "standardSpatialWithAdapterGzipBytes": 25600,
+      "spatialIncrementGzipBytes": 4096,
+      "adapterGzipBytes": 1024,
+      "originalStandardGzipBytes": 16384,
+      "originalStandardSpatialWithAdapterGzipBytes": 21504,
+      "scope": "Owner-approved temporary engineering allowance through WP06; release goals retained",
+      "ownerDecision": "允许临时预算，继续 WP06",
+      "approvedOn": "2026-11-30",
+      "microMeasured": 6793,
+      "managedMeasured": 12342,
+      "standardMeasured": 20451,
+      "standardSpatialWithAdapterMeasured": 23705,
+      "spatialIncrementMeasured": 2413,
+      "adapterMeasured": 841,
+      "passed": true
+    },
+    "originalReleaseGoals": {
+      "standardExcessBytes": 4067,
+      "standardSpatialWithAdapterExcessBytes": 2201,
+      "passed": false
+    }
+  },
+  "staticSite": {
+    "buildId": "m0-468eca63d00166ac2172",
+    "fileCount": 275,
+    "totalBytes": 61597185,
+    "passed": true,
+    "requiresRange": false,
+    "requiresDynamicServer": false
+  },
+  "largestStaticFileBytes": 15360068,
+  "macOSLocalArchive": {
+    "scope": "Extracted macOS arm64 ZIP, host CLI compiler, external temporary working directory, packaged tools and WAV fixtures",
+    "signed": "verified ad hoc",
+    "bytes": 9332216,
+    "sha256": "730182afdb381618f93ae979c003f30dadaf4191a496c9bc3ff875e8c5bbfc3b",
+    "toolsVerified": 2,
+    "encodedAssets": 3,
+    "codecs": [
+      "opus",
+      "opus",
+      "pcm"
+    ],
+    "noticesVerified": true,
+    "packagedResourcesComparedByteForByte": 1022,
+    "debugSourceMapOmitted": true,
+    "withDebugMapZipBytes": 10283917
+  },
+  "licenseInventory": {
+    "packages": 692,
+    "unknownMetadata": 0,
+    "missingFullText": 40,
+    "upstreamSupplements": 36,
+    "fullInventory": "reports/dependencies.json"
+  },
+  "openChecks": [
+    "Current-revision Playwright and GUI/gesture validation (port refused; direct Chromium, Firefox and WebKit launches also failed)",
+    "Godot HTML5 export templates unavailable, no HTML5 or complete native export run",
+    "Desktop app GUI, Windows/Linux installers and macOS notarization",
+    "Human listening, mobile devices and one-hour soak per owner",
+    "Live Cloudflare deployment deferred",
+    "Original 16/21 KiB targets, dependency full-text/source obligations before public release"
+  ]
+}

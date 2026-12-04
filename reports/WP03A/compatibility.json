@@ -1,0 +1,2698 @@
+{
+  "checkedAtUtc": "2026-11-30T14:12:53.838Z",
+  "scope": "Firefox and Playwright WebKit desktop automation on this macOS host; WebKit is not Safari/iOS; no physical-device or human soundcard quality approval",
+  "stats": {
+    "startTime": "2026-11-30T14:10:02.338Z",
+    "duration": 14724.074,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": [
+    {
+      "name": "real OfflineAudioContext renders gain × bus × independent user volume once and then silence",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 735,
+      "evidence": [
+        {
+          "browser": "159.0",
+          "offlineGain": {
+            "rmsEarly": 0.04427282964190121,
+            "rmsLate": 0.04427282964190121,
+            "rmsSilence": 0,
+            "state": "Ended",
+            "beforeDispose": {
+              "engine": {
+                "instances": 0,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0
+            },
+            "afterDispose": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0
+            }
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "real OfflineAudioContext renders gain × bus × independent user volume once and then silence",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 298,
+      "evidence": [
+        {
+          "browser": "27.2",
+          "offlineGain": {
+            "rmsEarly": 0.04427213244221108,
+            "rmsLate": 0.04427213244221108,
+            "rmsSilence": 0,
+            "state": "Ended",
+            "beforeDispose": {
+              "engine": {
+                "instances": 0,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0
+            },
+            "afterDispose": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0
+            }
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "real fade scheduling stops before the source tail and preserves overlapping linear automation",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 178,
+      "evidence": [
+        {
+          "fade": {
+            "rmsEarly": 0.02695687586566149,
+            "rmsLate": 0,
+            "rmsSilence": 0,
+            "state": "Ended",
+            "beforeDispose": {
+              "engine": {
+                "instances": 0,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0
+            },
+            "afterDispose": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0
+            }
+          },
+          "ramp": {
+            "at25ms": 0.375,
+            "at75ms": 0.25
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "real fade scheduling stops before the source tail and preserves overlapping linear automation",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 200,
+      "evidence": [
+        {
+          "fade": {
+            "rmsEarly": 0.02695645523326385,
+            "rmsLate": 0,
+            "rmsSilence": 0,
+            "state": "Ended",
+            "beforeDispose": {
+              "engine": {
+                "instances": 0,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0
+            },
+            "afterDispose": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0
+            }
+          },
+          "ramp": {
+            "at25ms": 0.375,
+            "at75ms": 0.25
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "real user gesture unlocks live audio; analyser sees signal; stop completes and external context remains owned by host",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 603,
+      "evidence": [
+        {
+          "beforeGesture": {
+            "state": "suspended",
+            "beforeGesture": {
+              "ok": false,
+              "error": {
+                "code": "AUDIO_LOCKED"
+              }
+            }
+          },
+          "signal": {
+            "rms": 0.08883701015907099,
+            "handleState": "Playing",
+            "inspect": {
+              "engine": {
+                "instances": 1,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 1,
+                "voiceGains": 1,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0
+            }
+          },
+          "stopped": {
+            "state": "Ended",
+            "inspect": {
+              "engine": {
+                "instances": 0,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0
+            }
+          },
+          "disposed": {
+            "contextState": "running",
+            "inspect": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0
+            }
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "real user gesture unlocks live audio; analyser sees signal; stop completes and external context remains owned by host",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 539,
+      "evidence": [
+        {
+          "beforeGesture": {
+            "state": "interrupted",
+            "beforeGesture": {
+              "ok": false,
+              "error": {
+                "code": "AUDIO_LOCKED"
+              }
+            }
+          },
+          "signal": {
+            "rms": 0.08876279964762641,
+            "handleState": "Playing",
+            "inspect": {
+              "engine": {
+                "instances": 1,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 1,
+                "voiceGains": 1,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0
+            }
+          },
+          "stopped": {
+            "state": "Ended",
+            "inspect": {
+              "engine": {
+                "instances": 0,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0
+            }
+          },
+          "disposed": {
+            "contextState": "running",
+            "inspect": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0
+            }
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "closing the host Context ends live events, disconnects nodes and rejects later starts",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 485,
+      "evidence": [],
+      "failures": []
+    },
+    {
+      "name": "closing the host Context ends live events, disconnects nodes and rejects later starts",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 508,
+      "evidence": [],
+      "failures": []
+    },
+    {
+      "name": "M0 HTML demo is usable and release closes its owned AudioContext",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 663,
+      "evidence": [],
+      "failures": []
+    },
+    {
+      "name": "M0 HTML demo is usable and release closes its owned AudioContext",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 474,
+      "evidence": [],
+      "failures": []
+    },
+    {
+      "name": "actual browser decodes all real encoded golden cases with matching effective duration and channels",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 199,
+      "evidence": [
+        {
+          "results": [
+            {
+              "source": "3abfb6907f82895e521fea7632e0cc03618198f969ae7b8db2c0d6b375f6e797.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 4504,
+                  "channels": 2,
+                  "pcmBytes": 36032
+                }
+              },
+              "expectedFrames": 4504,
+              "expectedChannels": 2
+            },
+            {
+              "source": "df9f4002300b6e07a83423eb622955c085aaf69b2ef93c44269f498943636c2d.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 2676,
+                  "channels": 2,
+                  "pcmBytes": 21408
+                }
+              },
+              "expectedFrames": 2675,
+              "expectedChannels": 2
+            },
+            {
+              "source": "c638c526a85b8b8ee180d578d7ee5f2f1e10431a2b427a37cf93060c6d80584b.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 4135,
+                  "channels": 2,
+                  "pcmBytes": 33080
+                }
+              },
+              "expectedFrames": 4135,
+              "expectedChannels": 2
+            },
+            {
+              "source": "6e82eed74405f14625dddb370015442e705af796dd75ef90b2ccbea73d75625f.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 1754,
+                  "channels": 2,
+                  "pcmBytes": 14032
+                }
+              },
+              "expectedFrames": 1753,
+              "expectedChannels": 2
+            },
+            {
+              "source": "27a3b42e912baa69a55acbfddc8cd97bd407c28d432e4ac301eb042c437d8e18.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 1537,
+                  "channels": 2,
+                  "pcmBytes": 12296
+                }
+              },
+              "expectedFrames": 1537,
+              "expectedChannels": 2
+            },
+            {
+              "source": "db2b10de5c161e45754f0c17b1623de664288d769c18919384f874dcd80a7e4b.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 2850,
+                  "channels": 2,
+                  "pcmBytes": 22800
+                }
+              },
+              "expectedFrames": 2850,
+              "expectedChannels": 2
+            },
+            {
+              "source": "e6995a2a5f201bb6f184d52fbffa16588ee2bbf645b5115c2a64c7525c7db6dc.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 10910,
+                  "channels": 2,
+                  "pcmBytes": 87280
+                }
+              },
+              "expectedFrames": 10909,
+              "expectedChannels": 2
+            },
+            {
+              "source": "7d328688673378d83e9e597c3baa9c740bf8ae8957f8139d0c79c662050a02cf.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 2752,
+                  "channels": 2,
+                  "pcmBytes": 22016
+                }
+              },
+              "expectedFrames": 2752,
+              "expectedChannels": 2
+            },
+            {
+              "source": "5e56bb512638a621f7abd009b064d358209cf20c63bffc5244aa37a35fe337b1.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 3327,
+                  "channels": 2,
+                  "pcmBytes": 26616
+                }
+              },
+              "expectedFrames": 3326,
+              "expectedChannels": 2
+            },
+            {
+              "source": "093924fdd3e7663209a0876a6348f12822d886d1bf74569aa359cda6ecdc5c61.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 15106,
+                  "channels": 2,
+                  "pcmBytes": 120848
+                }
+              },
+              "expectedFrames": 15105,
+              "expectedChannels": 2
+            },
+            {
+              "source": "59e4db49d1539b44db3b692e248b4f119eddae16934c0657da61563282b2c194.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 14267,
+                  "channels": 2,
+                  "pcmBytes": 114136
+                }
+              },
+              "expectedFrames": 14266,
+              "expectedChannels": 2
+            },
+            {
+              "source": "7e12bfb4445f5bdd82479b709b9601d2395db1d7b2ebac67280dd7864e241d3b.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 17623,
+                  "channels": 2,
+                  "pcmBytes": 140984
+                }
+              },
+              "expectedFrames": 17623,
+              "expectedChannels": 2
+            },
+            {
+              "source": "2b2dfa4fd3e2683e4f6d27e1446f9d2149696e895095609daa90ceff9635a8d6.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 9600,
+                  "channels": 2,
+                  "pcmBytes": 76800
+                }
+              },
+              "expectedFrames": 9600,
+              "expectedChannels": 2
+            },
+            {
+              "source": "354ed876c2ad0a50221fb18ae681cc6d31ece2bd1cb79c97baf6d4c78bafbb95.wav",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 4800,
+                  "channels": 1,
+                  "pcmBytes": 19200
+                }
+              },
+              "expectedFrames": 4800,
+              "expectedChannels": 1
+            }
+          ],
+          "disposed": {
+            "engine": {
+              "instances": 0,
+              "assets": 0,
+              "pendingNotifications": 0
+            },
+            "backend": {
+              "voices": 0,
+              "voiceGains": 0,
+              "buses": 0,
+              "userGains": 0,
+              "assets": 0,
+              "pcmBytes": 0,
+              "pendingDecodes": 0,
+              "listeners": 0,
+              "pendingNotifications": 0,
+              "ownsContext": false,
+              "contextState": "suspended"
+            },
+            "pendingPreparations": 0
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "actual browser decodes all real encoded golden cases with matching effective duration and channels",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 214,
+      "evidence": [
+        {
+          "results": [
+            {
+              "source": "3abfb6907f82895e521fea7632e0cc03618198f969ae7b8db2c0d6b375f6e797.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 4504,
+                  "channels": 2,
+                  "pcmBytes": 36032
+                }
+              },
+              "expectedFrames": 4504,
+              "expectedChannels": 2
+            },
+            {
+              "source": "df9f4002300b6e07a83423eb622955c085aaf69b2ef93c44269f498943636c2d.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 2676,
+                  "channels": 2,
+                  "pcmBytes": 21408
+                }
+              },
+              "expectedFrames": 2675,
+              "expectedChannels": 2
+            },
+            {
+              "source": "c638c526a85b8b8ee180d578d7ee5f2f1e10431a2b427a37cf93060c6d80584b.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 4135,
+                  "channels": 2,
+                  "pcmBytes": 33080
+                }
+              },
+              "expectedFrames": 4135,
+              "expectedChannels": 2
+            },
+            {
+              "source": "6e82eed74405f14625dddb370015442e705af796dd75ef90b2ccbea73d75625f.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 1754,
+                  "channels": 2,
+                  "pcmBytes": 14032
+                }
+              },
+              "expectedFrames": 1753,
+              "expectedChannels": 2
+            },
+            {
+              "source": "27a3b42e912baa69a55acbfddc8cd97bd407c28d432e4ac301eb042c437d8e18.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 1537,
+                  "channels": 2,
+                  "pcmBytes": 12296
+                }
+              },
+              "expectedFrames": 1537,
+              "expectedChannels": 2
+            },
+            {
+              "source": "db2b10de5c161e45754f0c17b1623de664288d769c18919384f874dcd80a7e4b.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 2850,
+                  "channels": 2,
+                  "pcmBytes": 22800
+                }
+              },
+              "expectedFrames": 2850,
+              "expectedChannels": 2
+            },
+            {
+              "source": "e6995a2a5f201bb6f184d52fbffa16588ee2bbf645b5115c2a64c7525c7db6dc.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 10910,
+                  "channels": 2,
+                  "pcmBytes": 87280
+                }
+              },
+              "expectedFrames": 10909,
+              "expectedChannels": 2
+            },
+            {
+              "source": "7d328688673378d83e9e597c3baa9c740bf8ae8957f8139d0c79c662050a02cf.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 2752,
+                  "channels": 2,
+                  "pcmBytes": 22016
+                }
+              },
+              "expectedFrames": 2752,
+              "expectedChannels": 2
+            },
+            {
+              "source": "5e56bb512638a621f7abd009b064d358209cf20c63bffc5244aa37a35fe337b1.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 3327,
+                  "channels": 2,
+                  "pcmBytes": 26616
+                }
+              },
+              "expectedFrames": 3326,
+              "expectedChannels": 2
+            },
+            {
+              "source": "093924fdd3e7663209a0876a6348f12822d886d1bf74569aa359cda6ecdc5c61.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 15106,
+                  "channels": 2,
+                  "pcmBytes": 120848
+                }
+              },
+              "expectedFrames": 15105,
+              "expectedChannels": 2
+            },
+            {
+              "source": "59e4db49d1539b44db3b692e248b4f119eddae16934c0657da61563282b2c194.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 14267,
+                  "channels": 2,
+                  "pcmBytes": 114136
+                }
+              },
+              "expectedFrames": 14266,
+              "expectedChannels": 2
+            },
+            {
+              "source": "7e12bfb4445f5bdd82479b709b9601d2395db1d7b2ebac67280dd7864e241d3b.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 17623,
+                  "channels": 2,
+                  "pcmBytes": 140984
+                }
+              },
+              "expectedFrames": 17623,
+              "expectedChannels": 2
+            },
+            {
+              "source": "2b2dfa4fd3e2683e4f6d27e1446f9d2149696e895095609daa90ceff9635a8d6.opus",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 9600,
+                  "channels": 2,
+                  "pcmBytes": 76800
+                }
+              },
+              "expectedFrames": 9600,
+              "expectedChannels": 2
+            },
+            {
+              "source": "354ed876c2ad0a50221fb18ae681cc6d31ece2bd1cb79c97baf6d4c78bafbb95.wav",
+              "result": {
+                "ok": true,
+                "value": {
+                  "sampleRateHz": 48000,
+                  "frames": 4800,
+                  "channels": 1,
+                  "pcmBytes": 19200
+                }
+              },
+              "expectedFrames": 4800,
+              "expectedChannels": 1
+            }
+          ],
+          "disposed": {
+            "engine": {
+              "instances": 0,
+              "assets": 0,
+              "pendingNotifications": 0
+            },
+            "backend": {
+              "voices": 0,
+              "voiceGains": 0,
+              "buses": 0,
+              "userGains": 0,
+              "assets": 0,
+              "pcmBytes": 0,
+              "pendingDecodes": 0,
+              "listeners": 0,
+              "pendingNotifications": 0,
+              "ownsContext": false,
+              "contextState": "suspended"
+            },
+            "pendingPreparations": 0
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "PCM loop produces 100 exact wraparounds without extra silence or cumulative frame drift",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 156,
+      "evidence": [
+        {
+          "cycles": 100,
+          "sourceRate": 48000,
+          "start": 480,
+          "end": 4320,
+          "renderedFrames": 388320,
+          "maxError": 0,
+          "worstFrame": 0,
+          "disposed": {
+            "engine": {
+              "instances": 0,
+              "assets": 0,
+              "pendingNotifications": 0
+            },
+            "backend": {
+              "voices": 0,
+              "voiceGains": 0,
+              "buses": 0,
+              "userGains": 0,
+              "assets": 0,
+              "pcmBytes": 0,
+              "pendingDecodes": 0,
+              "listeners": 0,
+              "pendingNotifications": 0,
+              "ownsContext": false,
+              "contextState": "closed"
+            },
+            "pendingPreparations": 0
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "PCM loop produces 100 exact wraparounds without extra silence or cumulative frame drift",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 183,
+      "evidence": [
+        {
+          "cycles": 100,
+          "sourceRate": 48000,
+          "start": 480,
+          "end": 4320,
+          "renderedFrames": 388320,
+          "maxError": 0,
+          "worstFrame": 0,
+          "disposed": {
+            "engine": {
+              "instances": 0,
+              "assets": 0,
+              "pendingNotifications": 0
+            },
+            "backend": {
+              "voices": 0,
+              "voiceGains": 0,
+              "buses": 0,
+              "userGains": 0,
+              "assets": 0,
+              "pcmBytes": 0,
+              "pendingDecodes": 0,
+              "listeners": 0,
+              "pendingNotifications": 0,
+              "ownsContext": false,
+              "contextState": "closed"
+            },
+            "pendingPreparations": 0
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "level-matched A/B audition page prepares originals and targets, and disposes on release",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 410,
+      "evidence": [],
+      "failures": []
+    },
+    {
+      "name": "level-matched A/B audition page prepares originals and targets, and disposes on release",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 251,
+      "evidence": [],
+      "failures": []
+    },
+    {
+      "name": "Loose and temporary whole-file Pack decode the same 200 unique assets without Range; first-load tradeoff is recorded",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 1583,
+      "evidence": [
+        {
+          "loose": {
+            "mode": "loose",
+            "firstBank": {
+              "elapsedMs": 22,
+              "bodyBytes": 81613,
+              "requests": 15
+            },
+            "wholeDataset": {
+              "elapsedMs": 866,
+              "bodyBytes": 5499540,
+              "mediaRequests": 200
+            },
+            "externalEncodedCacheBytesDuring": 0,
+            "externalEncodedCacheBytesAfter": 0,
+            "combinedEncodedPeakBytes": 341562,
+            "prepared": {
+              "buildId": "m0-pressure-a10108d19131",
+              "engine": {
+                "instances": 0,
+                "assets": 49,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 49,
+                "pcmBytes": 5905744,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "resources": {
+                "assets": 201,
+                "uniqueAssets": 200,
+                "decoded": 49,
+                "steadyPcm": 5905744,
+                "reservedPcm": 0,
+                "peakManagedPcm": 7441760,
+                "inflightEncoded": 0,
+                "copyBytes": 0,
+                "encodedCache": 0,
+                "peakEncodedWithCopies": 341562,
+                "observedDecodeOvershootBytes": 0,
+                "bankPins": 159,
+                "preparePins": 0,
+                "activeVoices": 0,
+                "pendingCount": 0,
+                "pendingTasks": 0,
+                "download": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "decode": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "browserInternalOverhead": "UNOBSERVABLE"
+              },
+              "banks": [
+                {
+                  "id": 3001,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 10,
+                  "residentPins": 11
+                },
+                {
+                  "id": 3002,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3003,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3004,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3005,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3006,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 14
+                },
+                {
+                  "id": 3007,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3008,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3009,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3010,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3011,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 14
+                }
+              ]
+            },
+            "disposed": {
+              "buildId": "m0-pressure-a10108d19131",
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "resources": {
+                "assets": 0,
+                "uniqueAssets": 0,
+                "decoded": 0,
+                "steadyPcm": 0,
+                "reservedPcm": 0,
+                "peakManagedPcm": 7441760,
+                "inflightEncoded": 0,
+                "copyBytes": 0,
+                "encodedCache": 0,
+                "peakEncodedWithCopies": 341562,
+                "observedDecodeOvershootBytes": 0,
+                "bankPins": 0,
+                "preparePins": 0,
+                "activeVoices": 0,
+                "pendingCount": 0,
+                "pendingTasks": 0,
+                "download": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "decode": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "browserInternalOverhead": "UNOBSERVABLE"
+              },
+              "banks": []
+            },
+            "caveats": "Test-only pack. Index/HTTP headers excluded from bodyBytes; bootstrap peak is conservative owned-byte reservation, not measured RSS. Full cache counts against encoded budget. Native decode/hash validation is real."
+          },
+          "pack": {
+            "mode": "pack",
+            "firstBank": {
+              "elapsedMs": 28,
+              "bodyBytes": 5499540,
+              "requests": 1
+            },
+            "wholeDataset": {
+              "elapsedMs": 544,
+              "bodyBytes": 5499540,
+              "mediaRequests": 1
+            },
+            "externalEncodedCacheBytesDuring": 5499540,
+            "externalEncodedCacheBytesAfter": 0,
+            "combinedEncodedPeakBytes": 16498620,
+            "prepared": {
+              "buildId": "m0-pressure-a10108d19131",
+              "engine": {
+                "instances": 0,
+                "assets": 49,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 49,
+                "pcmBytes": 5905744,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "resources": {
+                "assets": 201,
+                "uniqueAssets": 200,
+                "decoded": 49,
+                "steadyPcm": 5905744,
+                "reservedPcm": 0,
+                "peakManagedPcm": 7441760,
+                "inflightEncoded": 0,
+                "copyBytes": 0,
+                "encodedCache": 0,
+                "peakEncodedWithCopies": 341562,
+                "observedDecodeOvershootBytes": 0,
+                "bankPins": 159,
+                "preparePins": 0,
+                "activeVoices": 0,
+                "pendingCount": 0,
+                "pendingTasks": 0,
+                "download": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "decode": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "browserInternalOverhead": "UNOBSERVABLE"
+              },
+              "banks": [
+                {
+                  "id": 3001,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 10,
+                  "residentPins": 11
+                },
+                {
+                  "id": 3002,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3003,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3004,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3005,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3006,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 14
+                },
+                {
+                  "id": 3007,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3008,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3009,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3010,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3011,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 14
+                }
+              ]
+            },
+            "disposed": {
+              "buildId": "m0-pressure-a10108d19131",
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "resources": {
+                "assets": 0,
+                "uniqueAssets": 0,
+                "decoded": 0,
+                "steadyPcm": 0,
+                "reservedPcm": 0,
+                "peakManagedPcm": 7441760,
+                "inflightEncoded": 0,
+                "copyBytes": 0,
+                "encodedCache": 0,
+                "peakEncodedWithCopies": 341562,
+                "observedDecodeOvershootBytes": 0,
+                "bankPins": 0,
+                "preparePins": 0,
+                "activeVoices": 0,
+                "pendingCount": 0,
+                "pendingTasks": 0,
+                "download": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "decode": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "browserInternalOverhead": "UNOBSERVABLE"
+              },
+              "banks": []
+            },
+            "caveats": "Test-only pack. Index/HTTP headers excluded from bodyBytes; bootstrap peak is conservative owned-byte reservation, not measured RSS. Full cache counts against encoded budget. Native decode/hash validation is real."
+          },
+          "ranges": [],
+          "defaultFormat": "loose"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "Loose and temporary whole-file Pack decode the same 200 unique assets without Range; first-load tradeoff is recorded",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 1801,
+      "evidence": [
+        {
+          "loose": {
+            "mode": "loose",
+            "firstBank": {
+              "elapsedMs": 40,
+              "bodyBytes": 81613,
+              "requests": 15
+            },
+            "wholeDataset": {
+              "elapsedMs": 934,
+              "bodyBytes": 5499540,
+              "mediaRequests": 200
+            },
+            "externalEncodedCacheBytesDuring": 0,
+            "externalEncodedCacheBytesAfter": 0,
+            "combinedEncodedPeakBytes": 341562,
+            "prepared": {
+              "buildId": "m0-pressure-a10108d19131",
+              "engine": {
+                "instances": 0,
+                "assets": 49,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 49,
+                "pcmBytes": 5905744,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "resources": {
+                "assets": 201,
+                "uniqueAssets": 200,
+                "decoded": 49,
+                "steadyPcm": 5905744,
+                "reservedPcm": 0,
+                "peakManagedPcm": 7441760,
+                "inflightEncoded": 0,
+                "copyBytes": 0,
+                "encodedCache": 0,
+                "peakEncodedWithCopies": 341562,
+                "observedDecodeOvershootBytes": 0,
+                "bankPins": 159,
+                "preparePins": 0,
+                "activeVoices": 0,
+                "pendingCount": 0,
+                "pendingTasks": 0,
+                "download": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "decode": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "browserInternalOverhead": "UNOBSERVABLE"
+              },
+              "banks": [
+                {
+                  "id": 3001,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 10,
+                  "residentPins": 11
+                },
+                {
+                  "id": 3002,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3003,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3004,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3005,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3006,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 14
+                },
+                {
+                  "id": 3007,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3008,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3009,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3010,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3011,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 14
+                }
+              ]
+            },
+            "disposed": {
+              "buildId": "m0-pressure-a10108d19131",
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "resources": {
+                "assets": 0,
+                "uniqueAssets": 0,
+                "decoded": 0,
+                "steadyPcm": 0,
+                "reservedPcm": 0,
+                "peakManagedPcm": 7441760,
+                "inflightEncoded": 0,
+                "copyBytes": 0,
+                "encodedCache": 0,
+                "peakEncodedWithCopies": 341562,
+                "observedDecodeOvershootBytes": 0,
+                "bankPins": 0,
+                "preparePins": 0,
+                "activeVoices": 0,
+                "pendingCount": 0,
+                "pendingTasks": 0,
+                "download": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "decode": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "browserInternalOverhead": "UNOBSERVABLE"
+              },
+              "banks": []
+            },
+            "caveats": "Test-only pack. Index/HTTP headers excluded from bodyBytes; bootstrap peak is conservative owned-byte reservation, not measured RSS. Full cache counts against encoded budget. Native decode/hash validation is real."
+          },
+          "pack": {
+            "mode": "pack",
+            "firstBank": {
+              "elapsedMs": 35,
+              "bodyBytes": 5499540,
+              "requests": 1
+            },
+            "wholeDataset": {
+              "elapsedMs": 689,
+              "bodyBytes": 5499540,
+              "mediaRequests": 1
+            },
+            "externalEncodedCacheBytesDuring": 5499540,
+            "externalEncodedCacheBytesAfter": 0,
+            "combinedEncodedPeakBytes": 16498620,
+            "prepared": {
+              "buildId": "m0-pressure-a10108d19131",
+              "engine": {
+                "instances": 0,
+                "assets": 49,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 49,
+                "pcmBytes": 5905744,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "resources": {
+                "assets": 201,
+                "uniqueAssets": 200,
+                "decoded": 49,
+                "steadyPcm": 5905744,
+                "reservedPcm": 0,
+                "peakManagedPcm": 7441760,
+                "inflightEncoded": 0,
+                "copyBytes": 0,
+                "encodedCache": 0,
+                "peakEncodedWithCopies": 341562,
+                "observedDecodeOvershootBytes": 0,
+                "bankPins": 159,
+                "preparePins": 0,
+                "activeVoices": 0,
+                "pendingCount": 0,
+                "pendingTasks": 0,
+                "download": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "decode": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "browserInternalOverhead": "UNOBSERVABLE"
+              },
+              "banks": [
+                {
+                  "id": 3001,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 10,
+                  "residentPins": 11
+                },
+                {
+                  "id": 3002,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3003,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3004,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3005,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3006,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 14
+                },
+                {
+                  "id": 3007,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3008,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3009,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3010,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 15
+                },
+                {
+                  "id": 3011,
+                  "state": "Ready",
+                  "generation": 1,
+                  "explicit": true,
+                  "parentReferences": 0,
+                  "residentPins": 14
+                }
+              ]
+            },
+            "disposed": {
+              "buildId": "m0-pressure-a10108d19131",
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "resources": {
+                "assets": 0,
+                "uniqueAssets": 0,
+                "decoded": 0,
+                "steadyPcm": 0,
+                "reservedPcm": 0,
+                "peakManagedPcm": 7441760,
+                "inflightEncoded": 0,
+                "copyBytes": 0,
+                "encodedCache": 0,
+                "peakEncodedWithCopies": 341562,
+                "observedDecodeOvershootBytes": 0,
+                "bankPins": 0,
+                "preparePins": 0,
+                "activeVoices": 0,
+                "pendingCount": 0,
+                "pendingTasks": 0,
+                "download": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "decode": {
+                  "active": 0,
+                  "queued": 0
+                },
+                "browserInternalOverhead": "UNOBSERVABLE"
+              },
+              "banks": []
+            },
+            "caveats": "Test-only pack. Index/HTTP headers excluded from bodyBytes; bootstrap peak is conservative owned-byte reservation, not measured RSS. Full cache counts against encoded budget. Native decode/hash validation is real."
+          },
+          "ranges": [],
+          "defaultFormat": "loose"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "native equalpower flips channels with world position and listener rotation; distance gain is applied exactly once",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 522,
+      "evidence": [
+        {
+          "browser": "159.0",
+          "left": {
+            "left": 0.3535484706345539,
+            "right": 0,
+            "during": {
+              "engine": {
+                "instances": 1,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 1,
+                "voiceGains": 1,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 1,
+                "distanceGains": 1,
+                "emitters": 1,
+                "hrtfVoices": 0
+              }
+            },
+            "after": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            }
+          },
+          "right": {
+            "left": 2.164860106829048e-17,
+            "right": 0.3535484706345539,
+            "during": {
+              "engine": {
+                "instances": 1,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 1,
+                "voiceGains": 1,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 1,
+                "distanceGains": 1,
+                "emitters": 1,
+                "hrtfVoices": 0
+              }
+            },
+            "after": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            }
+          },
+          "rotated": {
+            "left": 2.164860106829048e-17,
+            "right": 0.3535484706345539,
+            "during": {
+              "engine": {
+                "instances": 1,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 1,
+                "voiceGains": 1,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 1,
+                "distanceGains": 1,
+                "emitters": 1,
+                "hrtfVoices": 0
+              }
+            },
+            "after": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            }
+          },
+          "far": {
+            "left": 0.17677423531727696,
+            "right": 0,
+            "during": {
+              "engine": {
+                "instances": 1,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 1,
+                "voiceGains": 1,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 1,
+                "distanceGains": 1,
+                "emitters": 1,
+                "hrtfVoices": 0
+              }
+            },
+            "after": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            }
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "native equalpower flips channels with world position and listener rotation; distance gain is applied exactly once",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 326,
+      "evidence": [
+        {
+          "browser": "27.2",
+          "left": {
+            "left": 0.35354307647679495,
+            "right": 4.7077108164935956e-8,
+            "during": {
+              "engine": {
+                "instances": 1,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 1,
+                "voiceGains": 1,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 1,
+                "distanceGains": 1,
+                "emitters": 1,
+                "hrtfVoices": 0
+              }
+            },
+            "after": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            }
+          },
+          "right": {
+            "left": 2.164827089493026e-17,
+            "right": 0.35354307647679495,
+            "during": {
+              "engine": {
+                "instances": 1,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 1,
+                "voiceGains": 1,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 1,
+                "distanceGains": 1,
+                "emitters": 1,
+                "hrtfVoices": 0
+              }
+            },
+            "after": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            }
+          },
+          "rotated": {
+            "left": 2.164827089493026e-17,
+            "right": 0.35354307647679495,
+            "during": {
+              "engine": {
+                "instances": 1,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 1,
+                "voiceGains": 1,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 1,
+                "distanceGains": 1,
+                "emitters": 1,
+                "hrtfVoices": 0
+              }
+            },
+            "after": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            }
+          },
+          "far": {
+            "left": 0.17677153823839747,
+            "right": 2.3538554082467978e-8,
+            "during": {
+              "engine": {
+                "instances": 1,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 1,
+                "voiceGains": 1,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 1,
+                "distanceGains": 1,
+                "emitters": 1,
+                "hrtfVoices": 0
+              }
+            },
+            "after": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            }
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "live HRTF produces signal, enforces 8 physical voices, and adapter detach releases every spatial voice",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 998,
+      "evidence": [
+        {
+          "started": {
+            "posted": [
+              {
+                "ok": true,
+                "value": {
+                  "id": 1
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 2
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 3
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 4
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 5
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 6
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 7
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 8
+                }
+              },
+              {
+                "ok": false,
+                "error": {
+                  "code": "VOICE_LIMIT"
+                }
+              }
+            ],
+            "inspect": {
+              "engine": {
+                "instances": 8,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 8,
+                "voiceGains": 8,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 8,
+                "distanceGains": 8,
+                "emitters": 9,
+                "hrtfVoices": 8
+              }
+            }
+          },
+          "signal": 0.10466019144766851,
+          "afterDetach": {
+            "runtime": {
+              "engine": {
+                "instances": 0,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            },
+            "adapter": {
+              "listener": 0,
+              "emitters": 0
+            }
+          },
+          "disposed": {
+            "engine": {
+              "instances": 0,
+              "assets": 0,
+              "pendingNotifications": 0
+            },
+            "backend": {
+              "voices": 0,
+              "voiceGains": 0,
+              "buses": 0,
+              "userGains": 0,
+              "assets": 0,
+              "pcmBytes": 0,
+              "pendingDecodes": 0,
+              "listeners": 0,
+              "pendingNotifications": 0,
+              "ownsContext": false,
+              "contextState": "running"
+            },
+            "pendingPreparations": 0,
+            "spatial": {
+              "panners": 0,
+              "distanceGains": 0,
+              "emitters": 0,
+              "hrtfVoices": 0
+            }
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "live HRTF produces signal, enforces 8 physical voices, and adapter detach releases every spatial voice",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 987,
+      "evidence": [
+        {
+          "started": {
+            "posted": [
+              {
+                "ok": true,
+                "value": {
+                  "id": 1
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 2
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 3
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 4
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 5
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 6
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 7
+                }
+              },
+              {
+                "ok": true,
+                "value": {
+                  "id": 8
+                }
+              },
+              {
+                "ok": false,
+                "error": {
+                  "code": "VOICE_LIMIT"
+                }
+              }
+            ],
+            "inspect": {
+              "engine": {
+                "instances": 8,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 8,
+                "voiceGains": 8,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 8,
+                "distanceGains": 8,
+                "emitters": 9,
+                "hrtfVoices": 8
+              }
+            }
+          },
+          "signal": 0.0647466480183685,
+          "afterDetach": {
+            "runtime": {
+              "engine": {
+                "instances": 0,
+                "assets": 1,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 4,
+                "userGains": 1,
+                "assets": 1,
+                "pcmBytes": 19200,
+                "pendingDecodes": 0,
+                "listeners": 1,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            },
+            "adapter": {
+              "listener": 0,
+              "emitters": 0
+            }
+          },
+          "disposed": {
+            "engine": {
+              "instances": 0,
+              "assets": 0,
+              "pendingNotifications": 0
+            },
+            "backend": {
+              "voices": 0,
+              "voiceGains": 0,
+              "buses": 0,
+              "userGains": 0,
+              "assets": 0,
+              "pcmBytes": 0,
+              "pendingDecodes": 0,
+              "listeners": 0,
+              "pendingNotifications": 0,
+              "ownsContext": false,
+              "contextState": "running"
+            },
+            "pendingPreparations": 0,
+            "spatial": {
+              "panners": 0,
+              "distanceGains": 0,
+              "emitters": 0,
+              "hrtfVoices": 0
+            }
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "real three WebGL scene renders and cleans up the audio instance",
+      "browserProject": "Firefox desktop automation",
+      "status": "expected",
+      "durationMs": 470,
+      "evidence": [],
+      "failures": []
+    },
+    {
+      "name": "real three WebGL scene renders and cleans up the audio instance",
+      "browserProject": "WebKit desktop automation (not Safari/iOS)",
+      "status": "expected",
+      "durationMs": 305,
+      "evidence": [],
+      "failures": []
+    }
+  ],
+  "physicalDevices": {
+    "androidChrome": "NOT RUN",
+    "iOSSafari": "NOT RUN",
+    "realSafariBrowser": "NOT RUN"
+  },
+  "ownerLongRun": "PENDING OWNER — one-hour automatic soak cancelled by explicit request"
+}

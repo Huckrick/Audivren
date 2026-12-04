@@ -1,0 +1,786 @@
+{
+  "scope": "short matched-audition format check, not human quality or full-song approval",
+  "cases": [
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "id": 6101,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6101,
+              "state": "Playing",
+              "currentTimeSec": 0.022667,
+              "durationSec": 20,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": true,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 76.69999998807907,
+        "maxSignal": 0.0009597130119800568,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "id": 6201,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6201,
+              "state": "Playing",
+              "currentTimeSec": 0.016,
+              "durationSec": null,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": false,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 64.19999998807907,
+        "maxSignal": 0.0010661832056939602,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "id": 6202,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6202,
+              "state": "Playing",
+              "currentTimeSec": 0.010667,
+              "durationSec": null,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": false,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 64.20000004768372,
+        "maxSignal": 0.0008487428422085941,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    },
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "id": 6203,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6203,
+              "state": "Playing",
+              "currentTimeSec": 0.008264,
+              "durationSec": null,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": false,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 46.69999998807907,
+        "maxSignal": 0.0003586009843274951,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "id": 6101,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6101,
+              "state": "Playing",
+              "currentTimeSec": 0,
+              "durationSec": 20,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": true,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 40,
+        "maxSignal": 0.002421868033707142,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "id": 6201,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6201,
+              "state": "Playing",
+              "currentTimeSec": 0,
+              "durationSec": 20,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": true,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 6,
+        "maxSignal": 0.0003109631361439824,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "id": 6202,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6202,
+              "state": "Playing",
+              "currentTimeSec": 0,
+              "durationSec": 20,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": true,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 9,
+        "maxSignal": 0.0005034785717725754,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "id": 6203,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6203,
+              "state": "Playing",
+              "currentTimeSec": 0,
+              "durationSec": 20,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": true,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 15,
+        "maxSignal": 0.000503421004395932,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "id": 6101,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6101,
+              "state": "Playing",
+              "currentTimeSec": 0.3558105416595936,
+              "durationSec": 20,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": true,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 455,
+        "maxSignal": 0.002618938684463501,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "id": 6201,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6201,
+              "state": "Playing",
+              "currentTimeSec": 0.5239228749996983,
+              "durationSec": 20.34,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": false,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 553,
+        "maxSignal": 0.002647031331434846,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "id": 6202,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6202,
+              "state": "Playing",
+              "currentTimeSec": 0.3518427083035931,
+              "durationSec": 20.68,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": false,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 566,
+        "maxSignal": 0.002632022136822343,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "id": 6203,
+      "played": true,
+      "status": "已就绪：点击播放",
+      "inspection": {
+        "backend": {
+          "voices": 0,
+          "voiceGains": 0,
+          "externalInputs": 1,
+          "buses": 4,
+          "userGains": 1,
+          "assets": 0,
+          "pcmBytes": 0,
+          "pendingDecodes": 0,
+          "listeners": 0,
+          "pendingNotifications": 0,
+          "ownsContext": false,
+          "contextState": "running"
+        },
+        "media": {
+          "mode": "direct",
+          "mediaElements": 1,
+          "mediaSourceNodes": 1,
+          "mediaGains": 1,
+          "objectUrls": 0,
+          "blobBytes": 0,
+          "inflightEncoded": 0,
+          "copyBytes": 0,
+          "peakManagedEncodedBytes": 0,
+          "pendingPreparations": 0,
+          "pendingPlays": 0,
+          "listeners": 3,
+          "capabilities": {
+            "direct": true,
+            "blob": false,
+            "ordinaryLoop": false,
+            "seek": false
+          },
+          "tracks": [
+            {
+              "id": 1,
+              "generation": 1,
+              "assetId": 6203,
+              "state": "Playing",
+              "currentTimeSec": 0.5136093333712779,
+              "durationSec": 20.64,
+              "declaredDurationSec": 20,
+              "nativeDurationMatchesManifest": false,
+              "paused": false,
+              "loop": false,
+              "readyState": 4
+            }
+          ],
+          "decodedPcmInAudioBuffers": 0,
+          "browserInternalMediaBuffers": "UNOBSERVABLE"
+        },
+        "firstSignalMs": 539,
+        "maxSignal": 0.0026373162399977446,
+        "automatedMutedOutput": true,
+        "humanListening": "PENDING OWNER",
+        "gapless": false
+      }
+    }
+  ],
+  "allPassed": true
+}

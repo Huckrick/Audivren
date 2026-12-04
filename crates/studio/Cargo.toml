@@ -1,0 +1,15 @@
+[package]
+license.workspace = true
+name = "audivren-studio"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+audivren-project = { path = "../project" }
+audivren-media = { path = "../media" }
+audivren-compiler = { path = "../compiler" }
+serde.workspace = true
+serde_json.workspace = true
+tiny_http = "=0.12.0"
+getrandom = "=0.4.3"

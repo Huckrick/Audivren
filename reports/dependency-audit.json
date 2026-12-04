@@ -1,0 +1,24 @@
+{
+  "tool": "pnpm audit 11.25.0",
+  "npm": {
+    "advisories": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "dependencies": 0,
+      "devDependencies": 269,
+      "optionalDependencies": 58,
+      "totalDependencies": 269
+    }
+  },
+  "exitCode": 0,
+  "rust": {
+    "status": "NOT RUN",
+    "reason": "cargo-audit not installed in WP00; required before release dependency approval"
+  }
+}

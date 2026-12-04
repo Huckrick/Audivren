@@ -1,0 +1,14 @@
+[package]
+license.workspace = true
+name = "audivren-project"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+uuid = { version = "=1.29.3", features = ["serde"] }
+jsonschema = { version = "=0.33.0", default-features = false }
+semver = "=1.0.28"
+regress = "=0.11.1"

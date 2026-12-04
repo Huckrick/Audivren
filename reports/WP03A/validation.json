@@ -1,0 +1,3044 @@
+{
+  "workPackage": "WP03A",
+  "checkedAtUtc": "2026-11-30T14:10:47.710Z",
+  "host": {
+    "os": "darwin",
+    "arch": "arm64"
+  },
+  "bundleSha256": "0151dcb147ebc8b37896b4facdffe76e19922a7cbf801b6d04d6487194f983d3",
+  "allPassed": true,
+  "results": [
+    {
+      "command": "pnpm run doctor",
+      "exitCode": 0,
+      "durationMs": 617,
+      "log": "reports/local/01-doctor.log"
+    },
+    {
+      "command": "pnpm run archive:verify",
+      "exitCode": 0,
+      "durationMs": 315,
+      "log": "reports/local/02-archive:verify.log"
+    },
+    {
+      "command": "pnpm run generate:check",
+      "exitCode": 0,
+      "durationMs": 1297,
+      "log": "reports/local/03-generate:check.log"
+    },
+    {
+      "command": "pnpm run lint",
+      "exitCode": 0,
+      "durationMs": 950,
+      "log": "reports/local/04-lint.log"
+    },
+    {
+      "command": "pnpm run typecheck",
+      "exitCode": 0,
+      "durationMs": 1900,
+      "log": "reports/local/05-typecheck.log"
+    },
+    {
+      "command": "pnpm run test",
+      "exitCode": 0,
+      "durationMs": 732,
+      "log": "reports/local/06-test.log"
+    },
+    {
+      "command": "pnpm run build",
+      "exitCode": 0,
+      "durationMs": 843,
+      "log": "reports/local/07-build.log"
+    },
+    {
+      "command": "pnpm run media:verify",
+      "exitCode": 0,
+      "durationMs": 1370,
+      "log": "reports/local/08-media:verify.log"
+    },
+    {
+      "command": "pnpm run stress:fixtures",
+      "exitCode": 0,
+      "durationMs": 219,
+      "log": "reports/local/09-stress:fixtures.log"
+    },
+    {
+      "command": "pnpm run stress:pack",
+      "exitCode": 0,
+      "durationMs": 223,
+      "log": "reports/local/10-stress:pack.log"
+    },
+    {
+      "command": "pnpm run test:browser",
+      "exitCode": 0,
+      "durationMs": 6125,
+      "log": "reports/local/11-test:browser.log"
+    },
+    {
+      "command": "pnpm run rust fmt --all -- --check",
+      "exitCode": 0,
+      "durationMs": 290,
+      "log": "reports/local/12-rust.log"
+    },
+    {
+      "command": "pnpm run rust clippy --workspace --all-targets -- -D warnings",
+      "exitCode": 0,
+      "durationMs": 696,
+      "log": "reports/local/13-rust.log"
+    },
+    {
+      "command": "pnpm run rust test --workspace --locked",
+      "exitCode": 0,
+      "durationMs": 1547,
+      "log": "reports/local/14-rust.log"
+    },
+    {
+      "command": "pnpm run size",
+      "exitCode": 0,
+      "durationMs": 290,
+      "log": "reports/local/15-size.log"
+    },
+    {
+      "command": "pnpm run dependencies:report",
+      "exitCode": 0,
+      "durationMs": 635,
+      "log": "reports/local/16-dependencies:report.log"
+    },
+    {
+      "command": "pnpm run repository:check",
+      "exitCode": 0,
+      "durationMs": 237,
+      "log": "reports/local/17-repository:check.log"
+    }
+  ],
+  "unitTests": {
+    "passed": 73,
+    "failed": 0
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-11-30T14:10:38.338Z",
+      "duration": 5663.779,
+      "expected": 17,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "name": "real OfflineAudioContext renders gain × bus × independent user volume once and then silence",
+        "passed": true,
+        "evidence": [
+          {
+            "browser": "159.0.8154.6",
+            "offlineGain": {
+              "rmsEarly": 0.04427282955747992,
+              "rmsLate": 0.04427282955747992,
+              "rmsSilence": 0,
+              "state": "Ended",
+              "beforeDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              },
+              "afterDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "real fade scheduling stops before the source tail and preserves overlapping linear automation",
+        "passed": true,
+        "evidence": [
+          {
+            "fade": {
+              "rmsEarly": 0.02695687577832005,
+              "rmsLate": 0,
+              "rmsSilence": 0,
+              "state": "Ended",
+              "beforeDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              },
+              "afterDispose": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0
+              }
+            },
+            "ramp": {
+              "at25ms": 0.375,
+              "at75ms": 0.25
+            }
+          }
+        ]
+      },
+      {
+        "name": "real user gesture unlocks live audio; analyser sees signal; stop completes and external context remains owned by host",
+        "passed": true,
+        "evidence": [
+          {
+            "beforeGesture": {
+              "state": "suspended",
+              "beforeGesture": {
+                "ok": false,
+                "error": {
+                  "code": "AUDIO_LOCKED"
+                }
+              }
+            },
+            "signal": {
+              "rms": 0.08877079547949278,
+              "handleState": "Playing",
+              "inspect": {
+                "engine": {
+                  "instances": 1,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 1,
+                  "voiceGains": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0
+              }
+            },
+            "stopped": {
+              "state": "Ended",
+              "inspect": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0
+              }
+            },
+            "disposed": {
+              "contextState": "running",
+              "inspect": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "closing the host Context ends live events, disconnects nodes and rejects later starts",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "M0 HTML demo is usable and release closes its owned AudioContext",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "WP00 browser module/schema/lifecycle harness",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "missing assets stay 404 and fixtures work without Service Worker or Range",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "actual browser decodes all real encoded golden cases with matching effective duration and channels",
+        "passed": true,
+        "evidence": [
+          {
+            "results": [
+              {
+                "source": "3abfb6907f82895e521fea7632e0cc03618198f969ae7b8db2c0d6b375f6e797.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 4504,
+                    "channels": 2,
+                    "pcmBytes": 36032
+                  }
+                },
+                "expectedFrames": 4504,
+                "expectedChannels": 2
+              },
+              {
+                "source": "df9f4002300b6e07a83423eb622955c085aaf69b2ef93c44269f498943636c2d.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 2676,
+                    "channels": 2,
+                    "pcmBytes": 21408
+                  }
+                },
+                "expectedFrames": 2675,
+                "expectedChannels": 2
+              },
+              {
+                "source": "c638c526a85b8b8ee180d578d7ee5f2f1e10431a2b427a37cf93060c6d80584b.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 4135,
+                    "channels": 2,
+                    "pcmBytes": 33080
+                  }
+                },
+                "expectedFrames": 4135,
+                "expectedChannels": 2
+              },
+              {
+                "source": "6e82eed74405f14625dddb370015442e705af796dd75ef90b2ccbea73d75625f.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 1754,
+                    "channels": 2,
+                    "pcmBytes": 14032
+                  }
+                },
+                "expectedFrames": 1753,
+                "expectedChannels": 2
+              },
+              {
+                "source": "27a3b42e912baa69a55acbfddc8cd97bd407c28d432e4ac301eb042c437d8e18.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 1537,
+                    "channels": 2,
+                    "pcmBytes": 12296
+                  }
+                },
+                "expectedFrames": 1537,
+                "expectedChannels": 2
+              },
+              {
+                "source": "db2b10de5c161e45754f0c17b1623de664288d769c18919384f874dcd80a7e4b.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 2850,
+                    "channels": 2,
+                    "pcmBytes": 22800
+                  }
+                },
+                "expectedFrames": 2850,
+                "expectedChannels": 2
+              },
+              {
+                "source": "e6995a2a5f201bb6f184d52fbffa16588ee2bbf645b5115c2a64c7525c7db6dc.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 10910,
+                    "channels": 2,
+                    "pcmBytes": 87280
+                  }
+                },
+                "expectedFrames": 10909,
+                "expectedChannels": 2
+              },
+              {
+                "source": "7d328688673378d83e9e597c3baa9c740bf8ae8957f8139d0c79c662050a02cf.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 2752,
+                    "channels": 2,
+                    "pcmBytes": 22016
+                  }
+                },
+                "expectedFrames": 2752,
+                "expectedChannels": 2
+              },
+              {
+                "source": "5e56bb512638a621f7abd009b064d358209cf20c63bffc5244aa37a35fe337b1.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 3327,
+                    "channels": 2,
+                    "pcmBytes": 26616
+                  }
+                },
+                "expectedFrames": 3326,
+                "expectedChannels": 2
+              },
+              {
+                "source": "093924fdd3e7663209a0876a6348f12822d886d1bf74569aa359cda6ecdc5c61.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 15106,
+                    "channels": 2,
+                    "pcmBytes": 120848
+                  }
+                },
+                "expectedFrames": 15105,
+                "expectedChannels": 2
+              },
+              {
+                "source": "59e4db49d1539b44db3b692e248b4f119eddae16934c0657da61563282b2c194.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 14267,
+                    "channels": 2,
+                    "pcmBytes": 114136
+                  }
+                },
+                "expectedFrames": 14266,
+                "expectedChannels": 2
+              },
+              {
+                "source": "7e12bfb4445f5bdd82479b709b9601d2395db1d7b2ebac67280dd7864e241d3b.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 17623,
+                    "channels": 2,
+                    "pcmBytes": 140984
+                  }
+                },
+                "expectedFrames": 17623,
+                "expectedChannels": 2
+              },
+              {
+                "source": "2b2dfa4fd3e2683e4f6d27e1446f9d2149696e895095609daa90ceff9635a8d6.opus",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 9600,
+                    "channels": 2,
+                    "pcmBytes": 76800
+                  }
+                },
+                "expectedFrames": 9600,
+                "expectedChannels": 2
+              },
+              {
+                "source": "354ed876c2ad0a50221fb18ae681cc6d31ece2bd1cb79c97baf6d4c78bafbb95.wav",
+                "result": {
+                  "ok": true,
+                  "value": {
+                    "sampleRateHz": 48000,
+                    "frames": 4800,
+                    "channels": 1,
+                    "pcmBytes": 19200
+                  }
+                },
+                "expectedFrames": 4800,
+                "expectedChannels": 1
+              }
+            ],
+            "disposed": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "suspended"
+              },
+              "pendingPreparations": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "PCM loop produces 100 exact wraparounds without extra silence or cumulative frame drift",
+        "passed": true,
+        "evidence": [
+          {
+            "cycles": 100,
+            "sourceRate": 48000,
+            "start": 480,
+            "end": 4320,
+            "renderedFrames": 388320,
+            "maxError": 0,
+            "worstFrame": 0,
+            "disposed": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "closed"
+              },
+              "pendingPreparations": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "level-matched A/B audition page prepares originals and targets, and disposes on release",
+        "passed": true,
+        "evidence": []
+      },
+      {
+        "name": "Loose and temporary whole-file Pack decode the same 200 unique assets without Range; first-load tradeoff is recorded",
+        "passed": true,
+        "evidence": [
+          {
+            "loose": {
+              "mode": "loose",
+              "firstBank": {
+                "elapsedMs": 18.899999976158142,
+                "bodyBytes": 81613,
+                "requests": 15
+              },
+              "wholeDataset": {
+                "elapsedMs": 1007.5,
+                "bodyBytes": 5499540,
+                "mediaRequests": 200
+              },
+              "externalEncodedCacheBytesDuring": 0,
+              "externalEncodedCacheBytesAfter": 0,
+              "combinedEncodedPeakBytes": 341562,
+              "prepared": {
+                "buildId": "m0-pressure-a10108d19131",
+                "engine": {
+                  "instances": 0,
+                  "assets": 49,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 49,
+                  "pcmBytes": 5905744,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "resources": {
+                  "assets": 201,
+                  "uniqueAssets": 200,
+                  "decoded": 49,
+                  "steadyPcm": 5905744,
+                  "reservedPcm": 0,
+                  "peakManagedPcm": 7441760,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "encodedCache": 0,
+                  "peakEncodedWithCopies": 341562,
+                  "observedDecodeOvershootBytes": 0,
+                  "bankPins": 159,
+                  "preparePins": 0,
+                  "activeVoices": 0,
+                  "pendingCount": 0,
+                  "pendingTasks": 0,
+                  "download": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "decode": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "browserInternalOverhead": "UNOBSERVABLE"
+                },
+                "banks": [
+                  {
+                    "id": 3001,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 10,
+                    "residentPins": 11
+                  },
+                  {
+                    "id": 3002,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3003,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3004,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3005,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3006,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 14
+                  },
+                  {
+                    "id": 3007,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3008,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3009,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3010,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3011,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 14
+                  }
+                ]
+              },
+              "disposed": {
+                "buildId": "m0-pressure-a10108d19131",
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "resources": {
+                  "assets": 0,
+                  "uniqueAssets": 0,
+                  "decoded": 0,
+                  "steadyPcm": 0,
+                  "reservedPcm": 0,
+                  "peakManagedPcm": 7441760,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "encodedCache": 0,
+                  "peakEncodedWithCopies": 341562,
+                  "observedDecodeOvershootBytes": 0,
+                  "bankPins": 0,
+                  "preparePins": 0,
+                  "activeVoices": 0,
+                  "pendingCount": 0,
+                  "pendingTasks": 0,
+                  "download": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "decode": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "browserInternalOverhead": "UNOBSERVABLE"
+                },
+                "banks": []
+              },
+              "caveats": "Test-only pack. Index/HTTP headers excluded from bodyBytes; bootstrap peak is conservative owned-byte reservation, not measured RSS. Full cache counts against encoded budget. Native decode/hash validation is real."
+            },
+            "pack": {
+              "mode": "pack",
+              "firstBank": {
+                "elapsedMs": 26,
+                "bodyBytes": 5499540,
+                "requests": 1
+              },
+              "wholeDataset": {
+                "elapsedMs": 393.4000000357628,
+                "bodyBytes": 5499540,
+                "mediaRequests": 1
+              },
+              "externalEncodedCacheBytesDuring": 5499540,
+              "externalEncodedCacheBytesAfter": 0,
+              "combinedEncodedPeakBytes": 16498620,
+              "prepared": {
+                "buildId": "m0-pressure-a10108d19131",
+                "engine": {
+                  "instances": 0,
+                  "assets": 49,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 49,
+                  "pcmBytes": 5905744,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "resources": {
+                  "assets": 201,
+                  "uniqueAssets": 200,
+                  "decoded": 49,
+                  "steadyPcm": 5905744,
+                  "reservedPcm": 0,
+                  "peakManagedPcm": 7441760,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "encodedCache": 0,
+                  "peakEncodedWithCopies": 341562,
+                  "observedDecodeOvershootBytes": 0,
+                  "bankPins": 159,
+                  "preparePins": 0,
+                  "activeVoices": 0,
+                  "pendingCount": 0,
+                  "pendingTasks": 0,
+                  "download": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "decode": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "browserInternalOverhead": "UNOBSERVABLE"
+                },
+                "banks": [
+                  {
+                    "id": 3001,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 10,
+                    "residentPins": 11
+                  },
+                  {
+                    "id": 3002,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3003,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3004,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3005,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3006,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 14
+                  },
+                  {
+                    "id": 3007,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3008,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3009,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3010,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 15
+                  },
+                  {
+                    "id": 3011,
+                    "state": "Ready",
+                    "generation": 1,
+                    "explicit": true,
+                    "parentReferences": 0,
+                    "residentPins": 14
+                  }
+                ]
+              },
+              "disposed": {
+                "buildId": "m0-pressure-a10108d19131",
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "resources": {
+                  "assets": 0,
+                  "uniqueAssets": 0,
+                  "decoded": 0,
+                  "steadyPcm": 0,
+                  "reservedPcm": 0,
+                  "peakManagedPcm": 7441760,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "encodedCache": 0,
+                  "peakEncodedWithCopies": 341562,
+                  "observedDecodeOvershootBytes": 0,
+                  "bankPins": 0,
+                  "preparePins": 0,
+                  "activeVoices": 0,
+                  "pendingCount": 0,
+                  "pendingTasks": 0,
+                  "download": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "decode": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "browserInternalOverhead": "UNOBSERVABLE"
+                },
+                "banks": []
+              },
+              "caveats": "Test-only pack. Index/HTTP headers excluded from bodyBytes; bootstrap peak is conservative owned-byte reservation, not measured RSS. Full cache counts against encoded budget. Native decode/hash validation is real."
+            },
+            "ranges": [],
+            "defaultFormat": "loose"
+          }
+        ]
+      },
+      {
+        "name": "100 actual scene switches preserve 8 common HRTF loops and release scene ownership and nodes",
+        "passed": true,
+        "evidence": [
+          {
+            "browser": "159.0.8154.6",
+            "result": {
+              "count": 100,
+              "elapsedMs": 576.1000000238419,
+              "snapshot": {
+                "runtime": {
+                  "buildId": "m0-pressure-a10108d19131",
+                  "engine": {
+                    "instances": 8,
+                    "assets": 15,
+                    "pendingNotifications": 0
+                  },
+                  "backend": {
+                    "voices": 8,
+                    "voiceGains": 8,
+                    "buses": 4,
+                    "userGains": 1,
+                    "assets": 15,
+                    "pcmBytes": 1009744,
+                    "pendingDecodes": 0,
+                    "listeners": 1,
+                    "pendingNotifications": 0,
+                    "ownsContext": false,
+                    "contextState": "running"
+                  },
+                  "resources": {
+                    "assets": 201,
+                    "uniqueAssets": 200,
+                    "decoded": 15,
+                    "steadyPcm": 1009744,
+                    "reservedPcm": 0,
+                    "peakManagedPcm": 1009800,
+                    "inflightEncoded": 0,
+                    "copyBytes": 0,
+                    "encodedCache": 0,
+                    "peakEncodedWithCopies": 128991,
+                    "observedDecodeOvershootBytes": 0,
+                    "bankPins": 26,
+                    "preparePins": 0,
+                    "activeVoices": 8,
+                    "pendingCount": 0,
+                    "pendingTasks": 0,
+                    "download": {
+                      "active": 0,
+                      "queued": 0
+                    },
+                    "decode": {
+                      "active": 0,
+                      "queued": 0
+                    },
+                    "browserInternalOverhead": "UNOBSERVABLE"
+                  },
+                  "banks": [
+                    {
+                      "id": 3001,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 1,
+                      "residentPins": 11
+                    },
+                    {
+                      "id": 3002,
+                      "state": "Ready",
+                      "generation": 21,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3003,
+                      "state": "Unloaded",
+                      "generation": 20,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3004,
+                      "state": "Unloaded",
+                      "generation": 20,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3005,
+                      "state": "Unloaded",
+                      "generation": 20,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3006,
+                      "state": "Unloaded",
+                      "generation": 20,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3007,
+                      "state": "Unloaded",
+                      "generation": 20,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3008,
+                      "state": "Unloaded",
+                      "generation": 20,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3009,
+                      "state": "Unloaded",
+                      "generation": 20,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3010,
+                      "state": "Unloaded",
+                      "generation": 20,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3011,
+                      "state": "Unloaded",
+                      "generation": 20,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    }
+                  ]
+                },
+                "spatial": {
+                  "panners": 8,
+                  "distanceGains": 8,
+                  "emitters": 64,
+                  "hrtfVoices": 8
+                },
+                "audioTime": 0.5493333333333333,
+                "signalRms": 0.0023760961272383772,
+                "sceneSwitches": 100
+              }
+            },
+            "disposed": {
+              "runtime": {
+                "buildId": "m0-pressure-a10108d19131",
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "resources": {
+                  "assets": 0,
+                  "uniqueAssets": 0,
+                  "decoded": 0,
+                  "steadyPcm": 0,
+                  "reservedPcm": 0,
+                  "peakManagedPcm": 1009800,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "encodedCache": 0,
+                  "peakEncodedWithCopies": 128991,
+                  "observedDecodeOvershootBytes": 0,
+                  "bankPins": 0,
+                  "preparePins": 0,
+                  "activeVoices": 0,
+                  "pendingCount": 0,
+                  "pendingTasks": 0,
+                  "download": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "decode": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "browserInternalOverhead": "UNOBSERVABLE"
+                },
+                "banks": []
+              },
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              },
+              "contextState": "closed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "10k real post/stop performs no network, then 8/16/32/64 native voice stairs return to baseline",
+        "passed": true,
+        "evidence": [
+          {
+            "burst": {
+              "count": 10000,
+              "warmup": 64,
+              "p50Ms": 0,
+              "p95Ms": 0.10000002384185791,
+              "maxMs": 0.30000001192092896,
+              "snapshot": {
+                "runtime": {
+                  "buildId": "m0-pressure-a10108d19131",
+                  "engine": {
+                    "instances": 0,
+                    "assets": 15,
+                    "pendingNotifications": 0
+                  },
+                  "backend": {
+                    "voices": 0,
+                    "voiceGains": 0,
+                    "buses": 4,
+                    "userGains": 1,
+                    "assets": 15,
+                    "pcmBytes": 1009744,
+                    "pendingDecodes": 0,
+                    "listeners": 1,
+                    "pendingNotifications": 0,
+                    "ownsContext": false,
+                    "contextState": "running"
+                  },
+                  "resources": {
+                    "assets": 201,
+                    "uniqueAssets": 200,
+                    "decoded": 15,
+                    "steadyPcm": 1009744,
+                    "reservedPcm": 0,
+                    "peakManagedPcm": 1009800,
+                    "inflightEncoded": 0,
+                    "copyBytes": 0,
+                    "encodedCache": 0,
+                    "peakEncodedWithCopies": 114885,
+                    "observedDecodeOvershootBytes": 0,
+                    "bankPins": 26,
+                    "preparePins": 0,
+                    "activeVoices": 0,
+                    "pendingCount": 0,
+                    "pendingTasks": 0,
+                    "download": {
+                      "active": 0,
+                      "queued": 0
+                    },
+                    "decode": {
+                      "active": 0,
+                      "queued": 0
+                    },
+                    "browserInternalOverhead": "UNOBSERVABLE"
+                  },
+                  "banks": [
+                    {
+                      "id": 3001,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 1,
+                      "residentPins": 11
+                    },
+                    {
+                      "id": 3002,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3003,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3004,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3005,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3006,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3007,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3008,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3009,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3010,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3011,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    }
+                  ]
+                },
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 64,
+                  "hrtfVoices": 0
+                },
+                "audioTime": 2.2826666666666666,
+                "signalRms": 0,
+                "sceneSwitches": 0
+              }
+            },
+            "mediaRequests": [],
+            "stairs": {
+              "stages": [
+                {
+                  "voices": 8,
+                  "controlWarmup": 100,
+                  "controlSamples": 1000,
+                  "controlP50Ms": 0,
+                  "controlP95Ms": 0.10000002384185791,
+                  "snapshot": {
+                    "runtime": {
+                      "buildId": "m0-pressure-a10108d19131",
+                      "engine": {
+                        "instances": 8,
+                        "assets": 15,
+                        "pendingNotifications": 0
+                      },
+                      "backend": {
+                        "voices": 8,
+                        "voiceGains": 8,
+                        "buses": 4,
+                        "userGains": 1,
+                        "assets": 15,
+                        "pcmBytes": 1009744,
+                        "pendingDecodes": 0,
+                        "listeners": 1,
+                        "pendingNotifications": 0,
+                        "ownsContext": false,
+                        "contextState": "running"
+                      },
+                      "resources": {
+                        "assets": 201,
+                        "uniqueAssets": 200,
+                        "decoded": 15,
+                        "steadyPcm": 1009744,
+                        "reservedPcm": 0,
+                        "peakManagedPcm": 1009800,
+                        "inflightEncoded": 0,
+                        "copyBytes": 0,
+                        "encodedCache": 0,
+                        "peakEncodedWithCopies": 114885,
+                        "observedDecodeOvershootBytes": 0,
+                        "bankPins": 26,
+                        "preparePins": 0,
+                        "activeVoices": 8,
+                        "pendingCount": 0,
+                        "pendingTasks": 0,
+                        "download": {
+                          "active": 0,
+                          "queued": 0
+                        },
+                        "decode": {
+                          "active": 0,
+                          "queued": 0
+                        },
+                        "browserInternalOverhead": "UNOBSERVABLE"
+                      },
+                      "banks": [
+                        {
+                          "id": 3001,
+                          "state": "Ready",
+                          "generation": 1,
+                          "explicit": true,
+                          "parentReferences": 1,
+                          "residentPins": 11
+                        },
+                        {
+                          "id": 3002,
+                          "state": "Ready",
+                          "generation": 1,
+                          "explicit": true,
+                          "parentReferences": 0,
+                          "residentPins": 15
+                        },
+                        {
+                          "id": 3003,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3004,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3005,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3006,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3007,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3008,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3009,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3010,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3011,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        }
+                      ]
+                    },
+                    "spatial": {
+                      "panners": 8,
+                      "distanceGains": 8,
+                      "emitters": 64,
+                      "hrtfVoices": 8
+                    },
+                    "audioTime": 2.3946666666666667,
+                    "signalRms": 0.0065438930483800485,
+                    "sceneSwitches": 0
+                  }
+                },
+                {
+                  "voices": 16,
+                  "controlWarmup": 100,
+                  "controlSamples": 1000,
+                  "controlP50Ms": 0,
+                  "controlP95Ms": 0.10000002384185791,
+                  "snapshot": {
+                    "runtime": {
+                      "buildId": "m0-pressure-a10108d19131",
+                      "engine": {
+                        "instances": 16,
+                        "assets": 15,
+                        "pendingNotifications": 0
+                      },
+                      "backend": {
+                        "voices": 16,
+                        "voiceGains": 16,
+                        "buses": 4,
+                        "userGains": 1,
+                        "assets": 15,
+                        "pcmBytes": 1009744,
+                        "pendingDecodes": 0,
+                        "listeners": 1,
+                        "pendingNotifications": 0,
+                        "ownsContext": false,
+                        "contextState": "running"
+                      },
+                      "resources": {
+                        "assets": 201,
+                        "uniqueAssets": 200,
+                        "decoded": 15,
+                        "steadyPcm": 1009744,
+                        "reservedPcm": 0,
+                        "peakManagedPcm": 1009800,
+                        "inflightEncoded": 0,
+                        "copyBytes": 0,
+                        "encodedCache": 0,
+                        "peakEncodedWithCopies": 114885,
+                        "observedDecodeOvershootBytes": 0,
+                        "bankPins": 26,
+                        "preparePins": 0,
+                        "activeVoices": 16,
+                        "pendingCount": 0,
+                        "pendingTasks": 0,
+                        "download": {
+                          "active": 0,
+                          "queued": 0
+                        },
+                        "decode": {
+                          "active": 0,
+                          "queued": 0
+                        },
+                        "browserInternalOverhead": "UNOBSERVABLE"
+                      },
+                      "banks": [
+                        {
+                          "id": 3001,
+                          "state": "Ready",
+                          "generation": 1,
+                          "explicit": true,
+                          "parentReferences": 1,
+                          "residentPins": 11
+                        },
+                        {
+                          "id": 3002,
+                          "state": "Ready",
+                          "generation": 1,
+                          "explicit": true,
+                          "parentReferences": 0,
+                          "residentPins": 15
+                        },
+                        {
+                          "id": 3003,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3004,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3005,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3006,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3007,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3008,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3009,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3010,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3011,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        }
+                      ]
+                    },
+                    "spatial": {
+                      "panners": 16,
+                      "distanceGains": 16,
+                      "emitters": 64,
+                      "hrtfVoices": 8
+                    },
+                    "audioTime": 2.528,
+                    "signalRms": 0.0005527163378462011,
+                    "sceneSwitches": 0
+                  }
+                },
+                {
+                  "voices": 32,
+                  "controlWarmup": 100,
+                  "controlSamples": 1000,
+                  "controlP50Ms": 0.09999996423721313,
+                  "controlP95Ms": 0.19999998807907104,
+                  "snapshot": {
+                    "runtime": {
+                      "buildId": "m0-pressure-a10108d19131",
+                      "engine": {
+                        "instances": 32,
+                        "assets": 15,
+                        "pendingNotifications": 0
+                      },
+                      "backend": {
+                        "voices": 32,
+                        "voiceGains": 32,
+                        "buses": 4,
+                        "userGains": 1,
+                        "assets": 15,
+                        "pcmBytes": 1009744,
+                        "pendingDecodes": 0,
+                        "listeners": 1,
+                        "pendingNotifications": 0,
+                        "ownsContext": false,
+                        "contextState": "running"
+                      },
+                      "resources": {
+                        "assets": 201,
+                        "uniqueAssets": 200,
+                        "decoded": 15,
+                        "steadyPcm": 1009744,
+                        "reservedPcm": 0,
+                        "peakManagedPcm": 1009800,
+                        "inflightEncoded": 0,
+                        "copyBytes": 0,
+                        "encodedCache": 0,
+                        "peakEncodedWithCopies": 114885,
+                        "observedDecodeOvershootBytes": 0,
+                        "bankPins": 26,
+                        "preparePins": 0,
+                        "activeVoices": 32,
+                        "pendingCount": 0,
+                        "pendingTasks": 0,
+                        "download": {
+                          "active": 0,
+                          "queued": 0
+                        },
+                        "decode": {
+                          "active": 0,
+                          "queued": 0
+                        },
+                        "browserInternalOverhead": "UNOBSERVABLE"
+                      },
+                      "banks": [
+                        {
+                          "id": 3001,
+                          "state": "Ready",
+                          "generation": 1,
+                          "explicit": true,
+                          "parentReferences": 1,
+                          "residentPins": 11
+                        },
+                        {
+                          "id": 3002,
+                          "state": "Ready",
+                          "generation": 1,
+                          "explicit": true,
+                          "parentReferences": 0,
+                          "residentPins": 15
+                        },
+                        {
+                          "id": 3003,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3004,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3005,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3006,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3007,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3008,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3009,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3010,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3011,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        }
+                      ]
+                    },
+                    "spatial": {
+                      "panners": 32,
+                      "distanceGains": 32,
+                      "emitters": 64,
+                      "hrtfVoices": 8
+                    },
+                    "audioTime": 2.672,
+                    "signalRms": 0.016108119873062134,
+                    "sceneSwitches": 0
+                  }
+                },
+                {
+                  "voices": 64,
+                  "controlWarmup": 100,
+                  "controlSamples": 1000,
+                  "controlP50Ms": 0.09999996423721313,
+                  "controlP95Ms": 0.19999998807907104,
+                  "snapshot": {
+                    "runtime": {
+                      "buildId": "m0-pressure-a10108d19131",
+                      "engine": {
+                        "instances": 64,
+                        "assets": 15,
+                        "pendingNotifications": 0
+                      },
+                      "backend": {
+                        "voices": 64,
+                        "voiceGains": 64,
+                        "buses": 4,
+                        "userGains": 1,
+                        "assets": 15,
+                        "pcmBytes": 1009744,
+                        "pendingDecodes": 0,
+                        "listeners": 1,
+                        "pendingNotifications": 0,
+                        "ownsContext": false,
+                        "contextState": "running"
+                      },
+                      "resources": {
+                        "assets": 201,
+                        "uniqueAssets": 200,
+                        "decoded": 15,
+                        "steadyPcm": 1009744,
+                        "reservedPcm": 0,
+                        "peakManagedPcm": 1009800,
+                        "inflightEncoded": 0,
+                        "copyBytes": 0,
+                        "encodedCache": 0,
+                        "peakEncodedWithCopies": 114885,
+                        "observedDecodeOvershootBytes": 0,
+                        "bankPins": 26,
+                        "preparePins": 0,
+                        "activeVoices": 64,
+                        "pendingCount": 0,
+                        "pendingTasks": 0,
+                        "download": {
+                          "active": 0,
+                          "queued": 0
+                        },
+                        "decode": {
+                          "active": 0,
+                          "queued": 0
+                        },
+                        "browserInternalOverhead": "UNOBSERVABLE"
+                      },
+                      "banks": [
+                        {
+                          "id": 3001,
+                          "state": "Ready",
+                          "generation": 1,
+                          "explicit": true,
+                          "parentReferences": 1,
+                          "residentPins": 11
+                        },
+                        {
+                          "id": 3002,
+                          "state": "Ready",
+                          "generation": 1,
+                          "explicit": true,
+                          "parentReferences": 0,
+                          "residentPins": 15
+                        },
+                        {
+                          "id": 3003,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3004,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3005,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3006,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3007,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3008,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3009,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3010,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        },
+                        {
+                          "id": 3011,
+                          "state": "Unloaded",
+                          "generation": 0,
+                          "explicit": false,
+                          "parentReferences": 0,
+                          "residentPins": 0
+                        }
+                      ]
+                    },
+                    "spatial": {
+                      "panners": 64,
+                      "distanceGains": 64,
+                      "emitters": 64,
+                      "hrtfVoices": 8
+                    },
+                    "audioTime": 2.8533333333333335,
+                    "signalRms": 0.03530394139683046,
+                    "sceneSwitches": 0
+                  }
+                }
+              ],
+              "after": {
+                "runtime": {
+                  "buildId": "m0-pressure-a10108d19131",
+                  "engine": {
+                    "instances": 0,
+                    "assets": 15,
+                    "pendingNotifications": 0
+                  },
+                  "backend": {
+                    "voices": 0,
+                    "voiceGains": 0,
+                    "buses": 4,
+                    "userGains": 1,
+                    "assets": 15,
+                    "pcmBytes": 1009744,
+                    "pendingDecodes": 0,
+                    "listeners": 1,
+                    "pendingNotifications": 0,
+                    "ownsContext": false,
+                    "contextState": "running"
+                  },
+                  "resources": {
+                    "assets": 201,
+                    "uniqueAssets": 200,
+                    "decoded": 15,
+                    "steadyPcm": 1009744,
+                    "reservedPcm": 0,
+                    "peakManagedPcm": 1009800,
+                    "inflightEncoded": 0,
+                    "copyBytes": 0,
+                    "encodedCache": 0,
+                    "peakEncodedWithCopies": 114885,
+                    "observedDecodeOvershootBytes": 0,
+                    "bankPins": 26,
+                    "preparePins": 0,
+                    "activeVoices": 0,
+                    "pendingCount": 0,
+                    "pendingTasks": 0,
+                    "download": {
+                      "active": 0,
+                      "queued": 0
+                    },
+                    "decode": {
+                      "active": 0,
+                      "queued": 0
+                    },
+                    "browserInternalOverhead": "UNOBSERVABLE"
+                  },
+                  "banks": [
+                    {
+                      "id": 3001,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 1,
+                      "residentPins": 11
+                    },
+                    {
+                      "id": 3002,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3003,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3004,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3005,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3006,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3007,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3008,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3009,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3010,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3011,
+                      "state": "Unloaded",
+                      "generation": 0,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    }
+                  ]
+                },
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 64,
+                  "hrtfVoices": 0
+                },
+                "audioTime": 2.928,
+                "signalRms": 0.0334378461790075,
+                "sceneSwitches": 0
+              },
+              "meaning": "Measured main-thread control calls + actual native live graph; not device output latency or DSP callback CPU"
+            },
+            "disposed": {
+              "runtime": {
+                "buildId": "m0-pressure-a10108d19131",
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "resources": {
+                  "assets": 0,
+                  "uniqueAssets": 0,
+                  "decoded": 0,
+                  "steadyPcm": 0,
+                  "reservedPcm": 0,
+                  "peakManagedPcm": 1009800,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "encodedCache": 0,
+                  "peakEncodedWithCopies": 114885,
+                  "observedDecodeOvershootBytes": 0,
+                  "bankPins": 0,
+                  "preparePins": 0,
+                  "activeVoices": 0,
+                  "pendingCount": 0,
+                  "pendingTasks": 0,
+                  "download": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "decode": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "browserInternalOverhead": "UNOBSERVABLE"
+                },
+                "banks": []
+              },
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              },
+              "contextState": "closed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "200 unique resources exceed the steady budget explicitly; releasing leases and banks recovers PCM",
+        "passed": true,
+        "evidence": [
+          {
+            "result": {
+              "outcomes": {
+                "ready": 172,
+                "BUDGET_EXCEEDED": 29
+              },
+              "heldSnapshot": {
+                "runtime": {
+                  "buildId": "m0-pressure-a10108d19131",
+                  "engine": {
+                    "instances": 0,
+                    "assets": 171,
+                    "pendingNotifications": 0
+                  },
+                  "backend": {
+                    "voices": 0,
+                    "voiceGains": 0,
+                    "buses": 4,
+                    "userGains": 1,
+                    "assets": 171,
+                    "pcmBytes": 67083528,
+                    "pendingDecodes": 0,
+                    "listeners": 1,
+                    "pendingNotifications": 0,
+                    "ownsContext": false,
+                    "contextState": "running"
+                  },
+                  "resources": {
+                    "assets": 201,
+                    "uniqueAssets": 200,
+                    "decoded": 171,
+                    "steadyPcm": 67083528,
+                    "reservedPcm": 0,
+                    "peakManagedPcm": 68619544,
+                    "inflightEncoded": 0,
+                    "copyBytes": 0,
+                    "encodedCache": 0,
+                    "peakEncodedWithCopies": 341562,
+                    "observedDecodeOvershootBytes": 0,
+                    "bankPins": 159,
+                    "preparePins": 172,
+                    "activeVoices": 0,
+                    "pendingCount": 0,
+                    "pendingTasks": 0,
+                    "download": {
+                      "active": 0,
+                      "queued": 0
+                    },
+                    "decode": {
+                      "active": 0,
+                      "queued": 0
+                    },
+                    "browserInternalOverhead": "UNOBSERVABLE"
+                  },
+                  "banks": [
+                    {
+                      "id": 3001,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 10,
+                      "residentPins": 11
+                    },
+                    {
+                      "id": 3002,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3003,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3004,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3005,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3006,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 14
+                    },
+                    {
+                      "id": 3007,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3008,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3009,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3010,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3011,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 14
+                    }
+                  ]
+                },
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 64,
+                  "hrtfVoices": 0
+                },
+                "audioTime": 0.4106666666666667,
+                "signalRms": 0,
+                "sceneSwitches": 0
+              },
+              "after": {
+                "runtime": {
+                  "buildId": "m0-pressure-a10108d19131",
+                  "engine": {
+                    "instances": 0,
+                    "assets": 15,
+                    "pendingNotifications": 0
+                  },
+                  "backend": {
+                    "voices": 0,
+                    "voiceGains": 0,
+                    "buses": 4,
+                    "userGains": 1,
+                    "assets": 15,
+                    "pcmBytes": 1009744,
+                    "pendingDecodes": 0,
+                    "listeners": 1,
+                    "pendingNotifications": 0,
+                    "ownsContext": false,
+                    "contextState": "running"
+                  },
+                  "resources": {
+                    "assets": 201,
+                    "uniqueAssets": 200,
+                    "decoded": 15,
+                    "steadyPcm": 1009744,
+                    "reservedPcm": 0,
+                    "peakManagedPcm": 68619544,
+                    "inflightEncoded": 0,
+                    "copyBytes": 0,
+                    "encodedCache": 0,
+                    "peakEncodedWithCopies": 341562,
+                    "observedDecodeOvershootBytes": 0,
+                    "bankPins": 26,
+                    "preparePins": 0,
+                    "activeVoices": 0,
+                    "pendingCount": 0,
+                    "pendingTasks": 0,
+                    "download": {
+                      "active": 0,
+                      "queued": 0
+                    },
+                    "decode": {
+                      "active": 0,
+                      "queued": 0
+                    },
+                    "browserInternalOverhead": "UNOBSERVABLE"
+                  },
+                  "banks": [
+                    {
+                      "id": 3001,
+                      "state": "Ready",
+                      "generation": 1,
+                      "explicit": true,
+                      "parentReferences": 1,
+                      "residentPins": 11
+                    },
+                    {
+                      "id": 3002,
+                      "state": "Ready",
+                      "generation": 3,
+                      "explicit": true,
+                      "parentReferences": 0,
+                      "residentPins": 15
+                    },
+                    {
+                      "id": 3003,
+                      "state": "Unloaded",
+                      "generation": 2,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3004,
+                      "state": "Unloaded",
+                      "generation": 2,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3005,
+                      "state": "Unloaded",
+                      "generation": 2,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3006,
+                      "state": "Unloaded",
+                      "generation": 2,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3007,
+                      "state": "Unloaded",
+                      "generation": 2,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3008,
+                      "state": "Unloaded",
+                      "generation": 2,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3009,
+                      "state": "Unloaded",
+                      "generation": 2,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3010,
+                      "state": "Unloaded",
+                      "generation": 2,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    },
+                    {
+                      "id": 3011,
+                      "state": "Unloaded",
+                      "generation": 2,
+                      "explicit": false,
+                      "parentReferences": 0,
+                      "residentPins": 0
+                    }
+                  ]
+                },
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 64,
+                  "hrtfVoices": 0
+                },
+                "audioTime": 0.416,
+                "signalRms": 0,
+                "sceneSwitches": 0
+              }
+            },
+            "disposed": {
+              "runtime": {
+                "buildId": "m0-pressure-a10108d19131",
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "resources": {
+                  "assets": 0,
+                  "uniqueAssets": 0,
+                  "decoded": 0,
+                  "steadyPcm": 0,
+                  "reservedPcm": 0,
+                  "peakManagedPcm": 68619544,
+                  "inflightEncoded": 0,
+                  "copyBytes": 0,
+                  "encodedCache": 0,
+                  "peakEncodedWithCopies": 341562,
+                  "observedDecodeOvershootBytes": 0,
+                  "bankPins": 0,
+                  "preparePins": 0,
+                  "activeVoices": 0,
+                  "pendingCount": 0,
+                  "pendingTasks": 0,
+                  "download": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "decode": {
+                    "active": 0,
+                    "queued": 0
+                  },
+                  "browserInternalOverhead": "UNOBSERVABLE"
+                },
+                "banks": []
+              },
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              },
+              "contextState": "closed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "native equalpower flips channels with world position and listener rotation; distance gain is applied exactly once",
+        "passed": true,
+        "evidence": [
+          {
+            "browser": "159.0.8154.6",
+            "left": {
+              "left": 0.35354846998503553,
+              "right": 4.707782663288901e-8,
+              "during": {
+                "engine": {
+                  "instances": 1,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 1,
+                  "voiceGains": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 1,
+                  "distanceGains": 1,
+                  "emitters": 1,
+                  "hrtfVoices": 0
+                }
+              },
+              "after": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 0,
+                  "hrtfVoices": 0
+                }
+              }
+            },
+            "right": {
+              "left": 2.164860012492667e-17,
+              "right": 0.35354846998503553,
+              "during": {
+                "engine": {
+                  "instances": 1,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 1,
+                  "voiceGains": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 1,
+                  "distanceGains": 1,
+                  "emitters": 1,
+                  "hrtfVoices": 0
+                }
+              },
+              "after": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 0,
+                  "hrtfVoices": 0
+                }
+              }
+            },
+            "rotated": {
+              "left": 2.164860012492667e-17,
+              "right": 0.35354846998503553,
+              "during": {
+                "engine": {
+                  "instances": 1,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 1,
+                  "voiceGains": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 1,
+                  "distanceGains": 1,
+                  "emitters": 1,
+                  "hrtfVoices": 0
+                }
+              },
+              "after": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 0,
+                  "hrtfVoices": 0
+                }
+              }
+            },
+            "far": {
+              "left": 0.17677423499251776,
+              "right": 2.3538913316444506e-8,
+              "during": {
+                "engine": {
+                  "instances": 1,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 1,
+                  "voiceGains": 1,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "suspended"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 1,
+                  "distanceGains": 1,
+                  "emitters": 1,
+                  "hrtfVoices": 0
+                }
+              },
+              "after": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 0,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 0,
+                  "userGains": 0,
+                  "assets": 0,
+                  "pcmBytes": 0,
+                  "pendingDecodes": 0,
+                  "listeners": 0,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "closed"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 0,
+                  "hrtfVoices": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "live HRTF produces signal, enforces 8 physical voices, and adapter detach releases every spatial voice",
+        "passed": true,
+        "evidence": [
+          {
+            "started": {
+              "posted": [
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 1
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 2
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 3
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 4
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 5
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 6
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 7
+                  }
+                },
+                {
+                  "ok": true,
+                  "value": {
+                    "id": 8
+                  }
+                },
+                {
+                  "ok": false,
+                  "error": {
+                    "code": "VOICE_LIMIT"
+                  }
+                }
+              ],
+              "inspect": {
+                "engine": {
+                  "instances": 8,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 8,
+                  "voiceGains": 8,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 8,
+                  "distanceGains": 8,
+                  "emitters": 9,
+                  "hrtfVoices": 8
+                }
+              }
+            },
+            "signal": 0.10919386150637923,
+            "afterDetach": {
+              "runtime": {
+                "engine": {
+                  "instances": 0,
+                  "assets": 1,
+                  "pendingNotifications": 0
+                },
+                "backend": {
+                  "voices": 0,
+                  "voiceGains": 0,
+                  "buses": 4,
+                  "userGains": 1,
+                  "assets": 1,
+                  "pcmBytes": 19200,
+                  "pendingDecodes": 0,
+                  "listeners": 1,
+                  "pendingNotifications": 0,
+                  "ownsContext": false,
+                  "contextState": "running"
+                },
+                "pendingPreparations": 0,
+                "spatial": {
+                  "panners": 0,
+                  "distanceGains": 0,
+                  "emitters": 0,
+                  "hrtfVoices": 0
+                }
+              },
+              "adapter": {
+                "listener": 0,
+                "emitters": 0
+              }
+            },
+            "disposed": {
+              "engine": {
+                "instances": 0,
+                "assets": 0,
+                "pendingNotifications": 0
+              },
+              "backend": {
+                "voices": 0,
+                "voiceGains": 0,
+                "buses": 0,
+                "userGains": 0,
+                "assets": 0,
+                "pcmBytes": 0,
+                "pendingDecodes": 0,
+                "listeners": 0,
+                "pendingNotifications": 0,
+                "ownsContext": false,
+                "contextState": "running"
+              },
+              "pendingPreparations": 0,
+              "spatial": {
+                "panners": 0,
+                "distanceGains": 0,
+                "emitters": 0,
+                "hrtfVoices": 0
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "real three WebGL scene renders and cleans up the audio instance",
+        "passed": true,
+        "evidence": []
+      }
+    ]
+  },
+  "notRun": [
+    "Remote GitHub CI",
+    "Human listening/physical soundcard quality approval",
+    "Later work-package production gates",
+    "M0 owner approval",
+    "Safari browser / Android+iOS physical devices"
+  ],
+  "ownerDeferred": [
+    "One-hour stability test: user explicitly stopped agent run; owner will test"
+  ]
+}

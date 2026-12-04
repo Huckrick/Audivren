@@ -1,0 +1,51 @@
+{
+  "scope": "Portable Runtime Core CPU microbenchmark on Node.js; excludes browser Web Audio render-quantum and mobile device hardware overhead",
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "benchmarks": {
+    "rtpc_60hz_32_voices": {
+      "voices": 32,
+      "frames": 1000,
+      "backendGainUpdates": 16000,
+      "backendRateUpdates": 16000,
+      "heapDeltaBytes": 1059608,
+      "samples": 1000,
+      "totalMs": 11.064,
+      "ops": 1000,
+      "opsPerSec": 90383,
+      "p50Us": 9.375,
+      "p95Us": 20.417,
+      "p99Us": 57.25,
+      "maxUs": 118.125
+    },
+    "lru_retain_release_200_assets": {
+      "registeredAssets": 200,
+      "ticks": 10000,
+      "samples": 10000,
+      "totalMs": 43.465,
+      "ops": 10000,
+      "opsPerSec": 230068,
+      "p50Us": 4.167,
+      "p95Us": 4.709,
+      "p99Us": 5.625,
+      "maxUs": 49.625
+    },
+    "spatial_32_emitters_1000_frames": {
+      "emitters": 32,
+      "frames": 1000,
+      "totalPoseAndAttenuationOps": 33000,
+      "attenuationChecksum": 1843.8316,
+      "samples": 1000,
+      "totalMs": 8.044,
+      "ops": 33000,
+      "opsPerSec": 4102586,
+      "p50Us": 7.084,
+      "p95Us": 10.333,
+      "p99Us": 25.333,
+      "maxUs": 76.5
+    }
+  }
+}

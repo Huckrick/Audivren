@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-11-30",
+  "upstreamChecksums": ["https://opus-codec.org/downloads/", "https://downloads.xiph.org/releases/opus/SHA256SUMS.txt", "https://downloads.xiph.org/releases/ogg/SHA256SUMS"],
+  "sources": [
+    {"name":"libogg","version":"1.3.6","archive":"libogg-1.3.6.tar.gz","directory":"libogg-1.3.6","url":"https://ftp.osuosl.org/pub/xiph/releases/ogg/libogg-1.3.6.tar.gz","sha256":"83e6704730683d004d20e21b8f7f55dcb3383cdf84c0daedf30bde175f774638","license":"BSD-3-Clause","upstream":"https://xiph.org/ogg/","configure":[]},
+    {"name":"opus","version":"1.6.1","archive":"opus-1.6.1.tar.gz","directory":"opus-1.6.1","url":"https://ftp.osuosl.org/pub/xiph/releases/opus/opus-1.6.1.tar.gz","sha256":"6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1","license":"BSD-3-Clause","upstream":"https://opus-codec.org/","configure":["--disable-doc","--disable-extra-programs"]},
+    {"name":"libopusenc","version":"0.3","archive":"libopusenc-0.3.tar.gz","directory":"libopusenc-0.3","url":"https://ftp.osuosl.org/pub/xiph/releases/opus/libopusenc-0.3.tar.gz","sha256":"f616d3aff9b2034547894ccb8ab56c36cf1a4acb0d922c5d7119f97bbe58642c","license":"BSD-3-Clause","upstream":"https://opus-codec.org/","configure":["--disable-examples"]},
+    {"name":"opusfile","version":"0.12","archive":"opusfile-0.12.tar.gz","directory":"opusfile-0.12","url":"https://ftp.osuosl.org/pub/xiph/releases/opus/opusfile-0.12.tar.gz","sha256":"118d8601c12dd6a44f52423e68ca9083cc9f2bfe72da7a8c1acb22a80ae3550b","license":"BSD-3-Clause","upstream":"https://opus-codec.org/","configure":["--disable-http","--disable-examples","--disable-doc"]},
+    {"name":"opus-tools","version":"0.2","archive":"opus-tools-0.2.tar.gz","directory":"opus-tools-0.2","url":"https://ftp.osuosl.org/pub/xiph/releases/opus/opus-tools-0.2.tar.gz","sha256":"b4e56cb00d3e509acfba9a9b627ffd8273b876b4e2408642259f6da28fa0ff86","license":"BSD-2-Clause AND BSD-3-Clause","archiveAdditionalLicense":"GPL-2.0-or-later for opusinfo, EXCLUDED","includedTargets":["opusenc","opusdec"],"excludedTargets":["opusinfo (GPL-2.0-or-later)","opusrtp (unneeded)"],"upstream":"https://opus-codec.org/","configure":["--without-flac"]}
+  ]
+}

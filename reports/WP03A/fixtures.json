@@ -1,0 +1,4839 @@
+{
+  "recipeHash": "d7dedf41087bcc750abbe4b340c705bbfab930424806a1321ce0ac2d79d9b747",
+  "distribution": {
+    "totalAliases": 201,
+    "uniqueTargets": 200,
+    "originalRecordingTargets": 12,
+    "syntheticTargets": 188,
+    "codecs": {
+      "pcm": 1,
+      "opus": 199
+    },
+    "channels": {
+      "1": 94,
+      "2": 106
+    },
+    "durationSec": {
+      "min": 0.03201814058956916,
+      "max": 4,
+      "total": 288.99657596371884
+    },
+    "encodedBytes": 5499540,
+    "pcmAt48kHz": 83163528,
+    "humanListening": "PENDING; generated signals are not real music quality evidence"
+  },
+  "sources": [
+    {
+      "source": "tests/audio-golden/kenney/click1.wav",
+      "sourceHash": "359c8c98ecd48368f45b84d3a9b9d7e68cf3ac2fefcdbf32367b8482da76c9c7",
+      "targetHash": "3abfb6907f82895e521fea7632e0cc03618198f969ae7b8db2c0d6b375f6e797",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 2870,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.00012321343106195626,
+        "durationSec": 0.09383219954648526,
+        "firstFrame": [
+          0.0023193359375,
+          0.001251220703125
+        ],
+        "frames": 4138,
+        "lastFrame": [
+          0.000091552734375,
+          0.00048828125
+        ],
+        "pcmBytes": 33104,
+        "rms": 0.012424525990584995,
+        "samplePeak": 0.177520751953125,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/kenney/click2.wav",
+      "sourceHash": "366a86202b215395eb9bb7376da4200453a0fb6751884e338a9e720f036fce0a",
+      "targetHash": "df9f4002300b6e07a83423eb622955c085aaf69b2ef93c44269f498943636c2d",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 2409,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.0001873205695528631,
+        "durationSec": 0.055736961451247166,
+        "firstFrame": [
+          0.00103759765625,
+          0.000946044921875
+        ],
+        "frames": 2458,
+        "lastFrame": [
+          -0.00537109375,
+          -0.007293701171875
+        ],
+        "pcmBytes": 19664,
+        "rms": 0.015651000250825893,
+        "samplePeak": 0.098175048828125,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/kenney/click3.wav",
+      "sourceHash": "9649d0ed86f2129e39568922eda43da25c287ca0d2905328ecddbd70d11fbb34",
+      "targetHash": "c638c526a85b8b8ee180d578d7ee5f2f1e10431a2b427a37cf93060c6d80584b",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 2884,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.00030246864152161753,
+        "durationSec": 0.08614512471655329,
+        "firstFrame": [
+          -0.000030517578125,
+          0.002593994140625
+        ],
+        "frames": 3799,
+        "lastFrame": [
+          0.00030517578125,
+          -0.000274658203125
+        ],
+        "pcmBytes": 30392,
+        "rms": 0.03228530274027228,
+        "samplePeak": 0.7130126953125,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/kenney/click4.wav",
+      "sourceHash": "f8b9acd3bc8cd01f2f3328b8705265ed035d76b008c791d5f4b51d412ce0def4",
+      "targetHash": "6e82eed74405f14625dddb370015442e705af796dd75ef90b2ccbea73d75625f",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 2206,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.9890414047951583e-7,
+        "durationSec": 0.03653061224489796,
+        "firstFrame": [
+          -0.000274658203125,
+          -0.000091552734375
+        ],
+        "frames": 1611,
+        "lastFrame": [
+          0.000701904296875,
+          -0.00079345703125
+        ],
+        "pcmBytes": 12888,
+        "rms": 0.003940299680954215,
+        "samplePeak": 0.03033447265625,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/kenney/click5.wav",
+      "sourceHash": "65f261088ac9902c0c1aa125a26fc6115eb77f015475d7df97cb089e5811fef5",
+      "targetHash": "27a3b42e912baa69a55acbfddc8cd97bd407c28d432e4ac301eb042c437d8e18",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 1844,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -7.672620562588527e-7,
+        "durationSec": 0.03201814058956916,
+        "firstFrame": [
+          -0.0001220703125,
+          0.000213623046875
+        ],
+        "frames": 1412,
+        "lastFrame": [
+          0.000213623046875,
+          0.0001220703125
+        ],
+        "pcmBytes": 11296,
+        "rms": 0.004283941899249315,
+        "samplePeak": 0.0330810546875,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/kenney/mouseclick1.wav",
+      "sourceHash": "d6841333ded83887f69d0cf1ef67e9f7204be6b3489490df5264a652fd00666b",
+      "targetHash": "db2b10de5c161e45754f0c17b1623de664288d769c18919384f874dcd80a7e4b",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 2520,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -5.828414462375859e-9,
+        "durationSec": 0.059365079365079364,
+        "firstFrame": [
+          -0.000091552734375,
+          -0.000457763671875
+        ],
+        "frames": 2618,
+        "lastFrame": [
+          -0.000091552734375,
+          -0.000091552734375
+        ],
+        "pcmBytes": 20944,
+        "rms": 0.0018712206625205753,
+        "samplePeak": 0.027374267578125,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/kenney/rollover1.wav",
+      "sourceHash": "fb081bdae3e97522d4526e7f914bf7755cb2a1f963596c1808f6c2a6964aaf8a",
+      "targetHash": "e6995a2a5f201bb6f184d52fbffa16588ee2bbf645b5115c2a64c7525c7db6dc",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 4268,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 7.444425672515714e-7,
+        "durationSec": 0.22727891156462585,
+        "firstFrame": [
+          0.003204345703125,
+          0.000579833984375
+        ],
+        "frames": 10023,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 80184,
+        "rms": 0.004852382955663552,
+        "samplePeak": 0.087554931640625,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/kenney/rollover2.wav",
+      "sourceHash": "b94d05c654435c46f331a43447ca70dc77647ddcd4a82d66ada5bbc12b766d06",
+      "targetHash": "7d328688673378d83e9e597c3baa9c740bf8ae8957f8139d0c79c662050a02cf",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 2359,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.00003214727474164359,
+        "durationSec": 0.057324263038548755,
+        "firstFrame": [
+          0.00006103515625,
+          0.000274658203125
+        ],
+        "frames": 2528,
+        "lastFrame": [
+          0.00201416015625,
+          0.0009765625
+        ],
+        "pcmBytes": 20224,
+        "rms": 0.009316846386063676,
+        "samplePeak": 0.13677978515625,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/kenney/rollover3.wav",
+      "sourceHash": "807a4e586f1a61e63c8f07d3dc4bc311b00ed824da1ebb810e70819429607ba0",
+      "targetHash": "5e56bb512638a621f7abd009b064d358209cf20c63bffc5244aa37a35fe337b1",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 2395,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.000028145874982104876,
+        "durationSec": 0.06929705215419502,
+        "firstFrame": [
+          0.001373291015625,
+          0.000579833984375
+        ],
+        "frames": 3056,
+        "lastFrame": [
+          0.00054931640625,
+          -0.00048828125
+        ],
+        "pcmBytes": 24448,
+        "rms": 0.006066981478675695,
+        "samplePeak": 0.0360107421875,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/kenney/switch1.wav",
+      "sourceHash": "8524ee5cb3f9d636edad7d82c9fedc0399ec0d4a2b4bead49827d3e06dac01b6",
+      "targetHash": "093924fdd3e7663209a0876a6348f12822d886d1bf74569aa359cda6ecdc5c61",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 5641,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.4183483132025508e-7,
+        "durationSec": 0.3146938775510204,
+        "firstFrame": [
+          0,
+          -0.000030517578125
+        ],
+        "frames": 13878,
+        "lastFrame": [
+          -0.000030517578125,
+          0
+        ],
+        "pcmBytes": 111024,
+        "rms": 0.03207423511902013,
+        "samplePeak": 0.533721923828125,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/kenney/switch2.wav",
+      "sourceHash": "a96e5bbb98f507c2ee7fde867f1ddc10876b1578649a81ceb7e0d003faf6dfd5",
+      "targetHash": "59e4db49d1539b44db3b692e248b4f119eddae16934c0657da61563282b2c194",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 5530,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 4.191015535591669e-8,
+        "durationSec": 0.2972108843537415,
+        "firstFrame": [
+          -0.000030517578125,
+          0.000030517578125
+        ],
+        "frames": 13107,
+        "lastFrame": [
+          -0.000030517578125,
+          -0.000030517578125
+        ],
+        "pcmBytes": 104856,
+        "rms": 0.022471338379997152,
+        "samplePeak": 0.551666259765625,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/kenney/switch3.wav",
+      "sourceHash": "777257d4d750853fc6c9581c69bf07fac2526c542e29238123ad2fcbc1287cb9",
+      "targetHash": "7e12bfb4445f5bdd82479b709b9601d2395db1d7b2ebac67280dd7864e241d3b",
+      "licenseRef": "kenney-ui-cc0",
+      "bytes": 6012,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 8.48181715536409e-9,
+        "durationSec": 0.36714285714285716,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 16191,
+        "lastFrame": [
+          0,
+          -0.000030517578125
+        ],
+        "pcmBytes": 129528,
+        "rms": 0.035450865252744636,
+        "samplePeak": 0.605194091796875,
+        "sampleRateHz": 44100
+      }
+    },
+    {
+      "source": "tests/audio-golden/stereo.wav",
+      "sourceHash": "ae6a3473ac8405f963744536e21b5fb71468927ecae446a654f32d98b6426ef6",
+      "targetHash": "2b2dfa4fd3e2683e4f6d27e1446f9d2149696e895095609daa90ceff9635a8d6",
+      "licenseRef": "internal-synthetic",
+      "bytes": 6041,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0,
+        "durationSec": 0.2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 9600,
+        "lastFrame": [
+          -0.031402587890625,
+          -0.04705810546875
+        ],
+        "pcmBytes": 76800,
+        "rms": 0.35354342263088806,
+        "samplePeak": 0.5,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": "tests/audio-golden/loop.wav",
+      "sourceHash": "4bfa505bffb582de3326fde15f8a1009def533b2359a17160fc4efc19fadf046",
+      "targetHash": "354ed876c2ad0a50221fb18ae681cc6d31ece2bd1cb79c97baf6d4c78bafbb95",
+      "licenseRef": "internal-synthetic",
+      "bytes": 19268,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0,
+        "durationSec": 0.1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 4800,
+        "lastFrame": [
+          -0.062652587890625
+        ],
+        "pcmBytes": 19200,
+        "rms": 0.3535410661131247,
+        "samplePeak": 0.498992919921875,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-000.wav",
+      "sourceHash": "f3186e74d9284f464c182c2cb178921c93856272143a1f8bbe5ac40f01cd1eb4",
+      "targetHash": "295bbe720bee25aee8200169ada1154883463c797d2d96a79697a1ac96ff4720",
+      "licenseRef": "internal-synthetic",
+      "bytes": 3484,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -0.0002787958780924479,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21054287801926283,
+        "samplePeak": 0.359710693359375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-001.wav",
+      "sourceHash": "8a67a3a6318b03c881b77a0e30738c2b14ae37c66ddf6c497f9783040939a3a7",
+      "targetHash": "1f941942021b8c8e0ab0e0c94e876208641a8eea7d04ec1648d23d7cc9f34805",
+      "licenseRef": "internal-synthetic",
+      "bytes": 10758,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.000022127151489257814,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.213438339821402,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-002.wav",
+      "sourceHash": "830cde8dda3d87b09b78d3e42fcb27e8c0fdafbe68afe15c3527e9b9c08abfaf",
+      "targetHash": "6679a534d5aae3b1abef4cf74d6fb0166d2d1e073aa26942012ca414bebb7cad",
+      "licenseRef": "internal-synthetic",
+      "bytes": 10442,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -3.4077962239583334e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.214882506319556,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-003.wav",
+      "sourceHash": "fa880864e4bd95c5829f30f61bf216fe6d862181cf3f1460dfbf9ad607b25447",
+      "targetHash": "551f072b48fea52031650dd74f33a3e99f2311701dc32f7927adeeb5e0b7e811",
+      "licenseRef": "internal-synthetic",
+      "bytes": 37458,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.000008811155954996744,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560538941541713,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-004.wav",
+      "sourceHash": "6c84252d2d426794849ab17f5c3c08fbce168f36e39209fa199421afe3c542ce",
+      "targetHash": "dc63f7757825b7e73b4a4da8cfb9b3e1391f185c4b7a040206e5908884177592",
+      "licenseRef": "internal-synthetic",
+      "bytes": 35327,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.000004996140797932942,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.2159654369892095,
+        "samplePeak": 0.35992431640625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-005.wav",
+      "sourceHash": "421f1feb8f3746fd5c3eb54a07489844b8d40c1a6be52b44be486bdea223fc40",
+      "targetHash": "35f138cbd6c4f3f1ac4dd12282ae4c216fec2915f038a9d19a3875d992ad3985",
+      "licenseRef": "internal-synthetic",
+      "bytes": 6038,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.000057249704996744794,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046466733028366,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-006.wav",
+      "sourceHash": "0088d740ec7c78d6d8be05d67ff80fdd33def05733d1dd51e37bc2b30f1137fe",
+      "targetHash": "94fce4fe0cf92c10c2989f0c97a807338207ec3bda1479829d3a1071e577ddcb",
+      "licenseRef": "internal-synthetic",
+      "bytes": 5226,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.00004561742146809896,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21340897106195542,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-007.wav",
+      "sourceHash": "0ef0e9681a0c1857e1ed8e66de9b5b366687fef8f96e8f53182210feef6bbbad",
+      "targetHash": "05861e5e8b9a03c6b81ffc43741d3c9cd3c78f9e2f54857244ce35b2723f6b66",
+      "licenseRef": "internal-synthetic",
+      "bytes": 19379,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 3.735224405924479e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487390761750938,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-008.wav",
+      "sourceHash": "b686b9ce2896458d1637af777c9a02d20033e088755499c6bfcc638d59e94965",
+      "targetHash": "31e28168a0e941b7c1a2c4401216869556082e489b0fe7ce7611ff38765ec244",
+      "licenseRef": "internal-synthetic",
+      "bytes": 19606,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 2.4859110514322916e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21559858695902911,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-009.wav",
+      "sourceHash": "e7baa419d72819815b1e5d0cfcb19bd511bf97a3f8df73c6f6df4b321ed160e9",
+      "targetHash": "beae70836a01c3222b149bc2f9b5339ec3ceb11ecf1a94935618084cf19e4c60",
+      "licenseRef": "internal-synthetic",
+      "bytes": 88708,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.000001771688461303711,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.215965057987146,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-010.wav",
+      "sourceHash": "748e53fd53fc738857c64651f6734cd74bf39e39be6c25b175ac45868cb978b8",
+      "targetHash": "3491b05527322467c363269b8b8990d1193617f4bd56b6c43945fbb1ce6c404a",
+      "licenseRef": "internal-synthetic",
+      "bytes": 3191,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -0.000048553466796875,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046904306828235,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-011.wav",
+      "sourceHash": "d1ac1c3d0bdad0c567c9cbfc4226dab1dd3b91f365f1727017f2e1c91c8d86d9",
+      "targetHash": "0ec0c9ad91a747b7beae58ee5d507cdfaa64cfb5663f69bdf8f412a323b7d312",
+      "licenseRef": "internal-synthetic",
+      "bytes": 11435,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.000010122934977213541,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21342617031293554,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-012.wav",
+      "sourceHash": "55e7c51528c49d488c8cf52e2fc34266e1dc7483bad5567e65b1aeee45bffcec",
+      "targetHash": "dcf27a8a9cd3e478f7ac47dc5ab446dde8f754716b7e9a651b1cfdb33329c976",
+      "licenseRef": "internal-synthetic",
+      "bytes": 9996,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -0.000011603673299153646,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21488013322515956,
+        "samplePeak": 0.35992431640625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-013.wav",
+      "sourceHash": "dc2829626b6900452735c0ad3aff8baeaaa81e87700481f59b3032623cda0bf9",
+      "targetHash": "7bd2583deb53c8462bfd675ae20cdb1523ed88f686df828f5e813080d7453795",
+      "licenseRef": "internal-synthetic",
+      "bytes": 39945,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.5703837076822916e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560402873452209,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-014.wav",
+      "sourceHash": "198181eddb9aeac13c554bb8bbcde312e23445bb2075656b1452ace902144560",
+      "targetHash": "1fbfc668bbf5aa15e10eb3fdfd1238660bae0b0a6bdd779d2641980fd178d115",
+      "licenseRef": "internal-synthetic",
+      "bytes": 40477,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 4.927317301432292e-9,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596504131548214,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-015.wav",
+      "sourceHash": "7fadec30c26653dd8c777912b213a62e53158e9bb6d1e17c29222fbc38db50cd",
+      "targetHash": "89a0bce4fcabcc7bba5d1f2175204600dd52e0e1a81240a14147b3eed6bc0c9e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 6387,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.00003202565511067708,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046958567448817,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-016.wav",
+      "sourceHash": "08b3cc6e99519de2c73a3b02a2110469de00c61c90e50e04c19ca0eda67b0125",
+      "targetHash": "2b7b65e1f922699080e1ed67dbbfd0aa9c6e47f4fb42522ab9f3f4419f110dff",
+      "licenseRef": "internal-synthetic",
+      "bytes": 5309,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.000014466603597005207,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.2134187140101681,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-017.wav",
+      "sourceHash": "aad9900287c0f5d52d5780b7b8f51e368429902f5fe3022c80526102fdb63553",
+      "targetHash": "419662c512c9d4b5bb6911e03c8e56358b931366e30a5695b38a98465c8a5c1f",
+      "licenseRef": "internal-synthetic",
+      "bytes": 21943,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.000005256334940592448,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487667168554694,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-018.wav",
+      "sourceHash": "823773543a026bd6d866cb6625aa22acb7df3d2756f1c649fa392df78d0674b3",
+      "targetHash": "5224d8f4e9d3b0921bfffdbae47c438aa7967996e96f062b0e978df90282b278",
+      "licenseRef": "internal-synthetic",
+      "bytes": 19894,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.0000029239654541015623,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560210968183127,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-019.wav",
+      "sourceHash": "b50b2fd3bf8750c8dcf3ba5bf3995b60caf7665afc102e6e11fed20d0b8f04e6",
+      "targetHash": "c6399c505e0e7571311eac17cea6ce49cc13c68da0801d761bcea202241e45f6",
+      "licenseRef": "internal-synthetic",
+      "bytes": 81035,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -2.40484873453776e-7,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596466869526038,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-020.wav",
+      "sourceHash": "a1cb7db4fac37233c054c885dd10ed547a89d46a095d799cc3471a8f46b823b3",
+      "targetHash": "e0a34ad64fad074f483aa31426d83766575fc092ab63969fcd0affb36c629e6d",
+      "licenseRef": "internal-synthetic",
+      "bytes": 3536,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.00000124359130859375,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.2104578057712684,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-021.wav",
+      "sourceHash": "9716a61b103e19273029d2611abd8becb259bfb4322e9a3607185059162911db",
+      "targetHash": "afceec7bd5c6d4ff93d80e429dfaa07a2cdfce8daa04a9836c3f6cebb94e1c8f",
+      "licenseRef": "internal-synthetic",
+      "bytes": 11363,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.000009357452392578124,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341872542939672,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-022.wav",
+      "sourceHash": "0e72de46dbc8d90c9f49d72e0014cd5134f91cebd09b1fc66735d22e9abf767e",
+      "targetHash": "809ef22ebeb99a26c846d3492ba1cdcac8e591c0f5e7f4992ecfa0a41aad061a",
+      "licenseRef": "internal-synthetic",
+      "bytes": 10311,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -0.000004751205444335938,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487732815582086,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-023.wav",
+      "sourceHash": "dfc727f9de1644fcb570b0990feb8a73faddcb41646416dcd62f4a7056197301",
+      "targetHash": "974ea45b946b2ca19fd112fd9be7e8e54e7af7d9a588b45f9c2b5fdf0962dc7f",
+      "licenseRef": "internal-synthetic",
+      "bytes": 44280,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.0000017038981119791666,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.2156036356297988,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-024.wav",
+      "sourceHash": "1a78ed2738cd452cf15b865de13e333716f134d8e690d509f1ba51a7d789be56",
+      "targetHash": "e00901b5b33b4ce7dc0245396fcaedf45500ed179bb9213b88087cffdf63b724",
+      "licenseRef": "internal-synthetic",
+      "bytes": 43318,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -9.455680847167969e-7,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596547775005082,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-025.wav",
+      "sourceHash": "19a010439cfaec8abb2a936cb15a0e62c3daf015864258dbdc84006ebf53109c",
+      "targetHash": "6ad57a2f542c13bdeb32f40257d5cd49eb859b05bef695ac13b35d62e039d595",
+      "licenseRef": "internal-synthetic",
+      "bytes": 6632,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.000005170186360677083,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21047025279274498,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-026.wav",
+      "sourceHash": "1e1c1d698a154d4ab9bf37e097922ced5550763c4175f5daa253cdf254fbc26f",
+      "targetHash": "9f82422a1ed52590adcedf6deec4993ed536894e025cddc77d680f7a95db0cf3",
+      "licenseRef": "internal-synthetic",
+      "bytes": 6059,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 3.204345703125e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21341783378159318,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-027.wav",
+      "sourceHash": "d9e0dd5511f8d569c10f2d039a422f4e0bce99f22eaafe3292fb5dbe903a906f",
+      "targetHash": "8799f6fc495680099e11e5853219784f58fad24979226feedec989e52ceca2e9",
+      "licenseRef": "internal-synthetic",
+      "bytes": 22446,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.000002456029256184896,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487681713238704,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-028.wav",
+      "sourceHash": "75f52aa6868768d835bf0eef3dc20a4aee32515d0c9e1715eb15f4cc23e81e4a",
+      "targetHash": "bcd28aea841f549ce59f29fa9fba4547d3a8d757bcf469e61f87f68849d5cc0b",
+      "licenseRef": "internal-synthetic",
+      "bytes": 21678,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.000001968701680501302,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560312977496005,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-029.wav",
+      "sourceHash": "200e8506009e07d3c364c728e85d3703f827ad47b74b53b78605f6694f0cc326",
+      "targetHash": "b38320959338c0a847b255b7d820e7913fccf70836eef3d3e56e13048237ffe7",
+      "licenseRef": "internal-synthetic",
+      "bytes": 89097,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 6.087621053059896e-7,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596496893562153,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-030.wav",
+      "sourceHash": "02a0edf2b10bddcf755523ddc73f06af3c7711aa5779843c3781d8729cc1cac2",
+      "targetHash": "db08809b3564e2e82a66f7293d84baef349fe1bc6f38d672dc3ca91a01bdd346",
+      "licenseRef": "internal-synthetic",
+      "bytes": 3626,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.00001212310791015625,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046574875526908,
+        "samplePeak": 0.35992431640625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-031.wav",
+      "sourceHash": "4d59e660597ccef86ee428a8e81f54af86ff93df354c359bc64c51c4999f7a80",
+      "targetHash": "329c337627cd01213686d560e77bbc7808dc5bca72c6e167e30df75ac624d567",
+      "licenseRef": "internal-synthetic",
+      "bytes": 11857,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -2.7592976888020833e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.2134177037755789,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-032.wav",
+      "sourceHash": "116310d4c679a8e4491d20e5511d7e338c6bcc63c963e4ff0dcc85b5a0bdb879",
+      "targetHash": "cd9622a75834c2cf43cd4c49f5be481fce07c89ceae50bc0d7bcf1dd0d0ece0c",
+      "licenseRef": "internal-synthetic",
+      "bytes": 11268,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 3.681182861328125e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487662611770703,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-033.wav",
+      "sourceHash": "a5c895a989b5e95a9a18487a120d9dea62fb53f2fd940d96f0b50d1528268a07",
+      "targetHash": "2d89126ef31369092b7df6f66549cb738fe9c8e44b64faef43c4aa4420d20564",
+      "licenseRef": "internal-synthetic",
+      "bytes": 46187,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -9.970664978027345e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560325562341617,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-034.wav",
+      "sourceHash": "6daa140934efd3ccf8ce1545f95dd7ee2b34db64a7f762964ddd49e644845211",
+      "targetHash": "e5b8ad3fa1eb9658b5e84b68e888e44547464ac0f20e79546931bf67b35c99ee",
+      "licenseRef": "internal-synthetic",
+      "bytes": 44446,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -7.403691609700521e-7,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596507946079624,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-035.wav",
+      "sourceHash": "b48e34bfd0ec3c49efb33036f00d41eb781398d3f37af121d6fc8aa852988b39",
+      "targetHash": "2c7589fffcb1824cd43c807f4d21d3cd8537e4cf212846243bc46ad26a7a292e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7012,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.000004390716552734375,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21047208357415473,
+        "samplePeak": 0.35986328125,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-036.wav",
+      "sourceHash": "54c0e393d68b39eb54c7f7bf510af78f46c62f5c33af5ead4c37823c5ec7c7eb",
+      "targetHash": "28b45e302d1a36c1b0c7763ad9f902f75f8bdec5139a4a014600c1a6a321fc31",
+      "licenseRef": "internal-synthetic",
+      "bytes": 6554,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -0.0000029780069986979165,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21341908946169527,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-037.wav",
+      "sourceHash": "3ae11acd995c7960fc723ff90a978c3f03b8338ee3d57a6db4650ea2afe4fa20",
+      "targetHash": "dc7b28b5cafd9bf5e377577afa7e63a7bca67f288f7aa07ea4afabb67e4be64f",
+      "licenseRef": "internal-synthetic",
+      "bytes": 24076,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 8.300145467122395e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.2148771113894125,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-038.wav",
+      "sourceHash": "acc9d250a300a43113a2a3d5037b7387d387955b2f5455d7c2f75abfc911499e",
+      "targetHash": "98a325d4a78bf0145b5ecd1967d96383b8fb90a138262ad4cc98a7cd56804923",
+      "licenseRef": "internal-synthetic",
+      "bytes": 23765,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 9.377797444661458e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560284011544828,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-039.wav",
+      "sourceHash": "301087b2df6b08e842589c5e693b21bbd9a6f73ae554476ce54215cc090584c2",
+      "targetHash": "065845e756cd757477c3ddf536ac9df50d78dd6538730e1de9d0936802ea46aa",
+      "licenseRef": "internal-synthetic",
+      "bytes": 88220,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 3.474553426106771e-7,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596497043677826,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-040.wav",
+      "sourceHash": "8875ea5817a81b4f96edc75bdd9f4e65af99b1d0151a28e982880739551245c7",
+      "targetHash": "91411deb69e15bc1e67c2bb2e0acaa45959f69c9454ae129b62383cf4c35ae18",
+      "licenseRef": "internal-synthetic",
+      "bytes": 3788,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.000010126749674479166,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046946719465318,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-041.wav",
+      "sourceHash": "269e0e93d0e9462ba281c67795977c729c26dc8999dc3107b17f741405e8c7d8",
+      "targetHash": "3c59f9c0633dd50c3856b8204a4a8df96458360f16bc8e468c94e5f11b96a393",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13380,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.0000015519460042317708,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.2134176946545439,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-042.wav",
+      "sourceHash": "be9c300be76aabc56cc55906d44c24a199aabf4a93d9317369690c3b1701b25e",
+      "targetHash": "967639ead1c447d28be4ffc2c874b196e269111943d77d93b4f8c81597cd5ea4",
+      "licenseRef": "internal-synthetic",
+      "bytes": 11909,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.0000010395050048828126,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487682992708307,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-043.wav",
+      "sourceHash": "cabfd28f6a5e7ee1edc8156209ac230199ee3e626257dad353d0385615e66a1e",
+      "targetHash": "625255fa2fee35d482f68217876e0bb3814adab394680a29047c4bc0c55c7005",
+      "licenseRef": "internal-synthetic",
+      "bytes": 51684,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -4.0340423583984374e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560312114169128,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-044.wav",
+      "sourceHash": "a5dd2657c8a1114b79c6cad04b8e507f04174e354dd99d4832a02bfba73895ed",
+      "targetHash": "70773f7c82ce4cd1fcf65b9f54b49b28870ba7e0671a240f8f863cd67c92745a",
+      "licenseRef": "internal-synthetic",
+      "bytes": 46726,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 4.482269287109375e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.2159649105749111,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-045.wav",
+      "sourceHash": "bae5d60f536324cb536cf8cda6fc2a91fd15bbbd6b8f6233efa907d31dba9e84",
+      "targetHash": "fa0a276aa64a479aa3b8de638103e2574475d91cf2f36971c50c7f9fe71797e7",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7096,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.0000036595662434895835,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.2104718630225546,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-046.wav",
+      "sourceHash": "915e93f30db772f59f57dbba72fbce7612160b9bd799745d9397f54232b2b5d0",
+      "targetHash": "9f023662b0ef7d774b0d07304266e275d74ffdb9724ffdf5171f243dd00a856e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7228,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -0.000004291534423828125,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.2134193828839585,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-047.wav",
+      "sourceHash": "91eb812f0b23b199d3fab624f3576f1400eaf19817fc11ee5795d5e051464b67",
+      "targetHash": "dfe6651a5853475586b2c896fee0ae8d13a0efe6510afc825517eb2d0437d621",
+      "licenseRef": "internal-synthetic",
+      "bytes": 26651,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -8.999506632486979e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487736027158408,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-048.wav",
+      "sourceHash": "2d49dd69a747fe64dd0f381901fc8dd2ccf5a12c31301211d74f182dd3e7f5ea",
+      "targetHash": "6b0c169c51c82a73097a781aaf077f62ee432c4791b67cecf8ad80dea1b36b72",
+      "licenseRef": "internal-synthetic",
+      "bytes": 24894,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -2.845128377278646e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560318487970023,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-049.wav",
+      "sourceHash": "578ba2107424709ca20e795664477cb99f666ffaf635e5514dd30b449b8370b3",
+      "targetHash": "825e99c827cda96d3fea1a958eb44587000023771b9cc59f8ae90660355e25d2",
+      "licenseRef": "internal-synthetic",
+      "bytes": 94506,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.903374989827474e-7,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596503135018058,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-050.wav",
+      "sourceHash": "9ecda4f32961c0c560830394cfb104ef2daf07d3dca5f1dbe2023e9f54dac967",
+      "targetHash": "10dadefe488d2b4b9768614005f40c1bcbb3f00f79f5289d4bc2236535f96b58",
+      "licenseRef": "internal-synthetic",
+      "bytes": 3997,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.000003397623697916667,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046801145179925,
+        "samplePeak": 0.35992431640625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-051.wav",
+      "sourceHash": "8764e53cb23a4fe82a35c11c9eb2c96cc14acb41521bdab94f55f45b15440783",
+      "targetHash": "2589c310d7ed8ff559a2bbf2c3dfa017c8b6d7f9979fda86ca6105527ccce7de",
+      "licenseRef": "internal-synthetic",
+      "bytes": 12374,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.0000025183359781901042,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341750540124213,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-052.wav",
+      "sourceHash": "15831e20f0f368abc04bb17497c40aac016ef209398dba2e26ae9cc4b230839a",
+      "targetHash": "fc99be14733eb61638efe5ec45569d4f2e5d0647365774583372abe1cc5cccfc",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14177,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.0000017789204915364583,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.2148769705591149,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-053.wav",
+      "sourceHash": "4fcb994b4f590df398dc9e734f37eeda16509148f82784456d6bc753b01d8642",
+      "targetHash": "0dd6604d91a9e5e829118374424d355f30683a59f6f5561afdcc59f079dab837",
+      "licenseRef": "internal-synthetic",
+      "bytes": 47181,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 4.078547159830729e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560294956312234,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-054.wav",
+      "sourceHash": "b5b7104de9b3dc9e76028be968384380ffdf71cb9b17c81e8600cda44f3e3767",
+      "targetHash": "393ab0cf7ce0ef604b9bbaf5998c854bea00f8399aa4f0c363806495d835354e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 52836,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 1.231829325358073e-7,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596503792873925,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-055.wav",
+      "sourceHash": "932ba649305c932057aebbc5b65bdfade5d4f1cafdcd41610df3e62be6deb89d",
+      "targetHash": "f09b3fa4b36c21a81dbd3eb8ed789fa23fc0213578581babdee9b698885c7810",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7180,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.6911824544270834e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.2104696739775116,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-056.wav",
+      "sourceHash": "ffd25c75d5fa684df990cb9c1e87b56fa076a64105cfd079818346f8a0b53ef7",
+      "targetHash": "a1c561adefd868980b9befdd9e2b62d64bf8611950d17b7be36971ea3638fc6a",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7054,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 8.646647135416667e-8,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.2134183510861888,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-057.wav",
+      "sourceHash": "8ebccbf1ee66e7d070e4c45eac083834675abae4f09805645f19bb3d576bac9e",
+      "targetHash": "5dac8714d8460ed5a65937473103d80573685df62fadabeacb2d6fe34ce74900",
+      "licenseRef": "internal-synthetic",
+      "bytes": 24968,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -7.880528767903646e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487737062473594,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-058.wav",
+      "sourceHash": "413481f21445aa9d6b2e6b40d1f7e4a20fc5e82cbefea2a72200462e16d90480",
+      "targetHash": "0db2dab19078655617c18e60ab6c6e2e52283fdad4588f712ea255c6fb30a046",
+      "licenseRef": "internal-synthetic",
+      "bytes": 25916,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -7.645289103190104e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560335618639637,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-059.wav",
+      "sourceHash": "f6aa54120e4d0e8a288966612391bc657c3745d9acbf4297277c72ae96413ddb",
+      "targetHash": "16caf6b0db2ff1d53f5d435fcad0c17d4b72c64cbbfa4c6a9c7ceb2a09e8957a",
+      "licenseRef": "internal-synthetic",
+      "bytes": 102148,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -1.2405713399251302e-7,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.2159651081309452,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-060.wav",
+      "sourceHash": "1cb67ec213191316054be5d0efa43dc42a456e3a03c39e1cef9b5049ee56f875",
+      "targetHash": "8cb8dfafb135eb78a631caf65bdd3c19ea92bce3ef0ee3ada4c51764966cb3fa",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4014,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -8.595784505208333e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.2104691231796891,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-061.wav",
+      "sourceHash": "a7da38b199969050024253ab09ba1c463d509279b875e9fef50852cf1acddc70",
+      "targetHash": "8770efee419ac7bb6804402cc8a5bb3923e4d4a0ae145ad0a2e8855c101b2ef2",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13606,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.0000010833740234375,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341745689860392,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-062.wav",
+      "sourceHash": "e596849b07d285df89044a87c08e85074e0c16668f3478bcbc372a45f59fec31",
+      "targetHash": "cd63db50cfad7f42722f58eb1d51c7c4b7639cece1e8481925b7ff814dce70e8",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13313,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 1.6021728515625e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487705132418053,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-063.wav",
+      "sourceHash": "82b4130c7837eaf9ced535324fb7f3604f647af35284ff10886607a6d7b5e092",
+      "targetHash": "85b0bc6a1f52e72e419d8cc62c5d7b085baec082b083023410a81eb14fa1cd0d",
+      "licenseRef": "internal-synthetic",
+      "bytes": 47200,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 3.2440821329752605e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560293666970076,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-064.wav",
+      "sourceHash": "e6451aee026df6d04dfafb3a08f7dd060ed52ef8af81a02818fd86ec878d921d",
+      "targetHash": "060a33677c34e7cd6888d8802a0eefb8c93014a6cc185b2b296fed36b57c9f91",
+      "licenseRef": "internal-synthetic",
+      "bytes": 52444,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 3.2631556193033855e-7,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.215965051020665,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-065.wav",
+      "sourceHash": "c723b0cdc0932909448e1114a1cd1c13471fa26a84d6bbd2375a58c7105a0418",
+      "targetHash": "df99cd11cf177ca69cf47fb5200eb1073a96a86ebe1d822d6254c47fe9e2f26a",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7001,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.0000017725626627604167,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046976271857007,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-066.wav",
+      "sourceHash": "21ec8abf48aef945c3c313e6907963ac59e2d819e66ac1fd672c6851e4018fdf",
+      "targetHash": "c0bbe786c07a1374bb814505dd00f74995916dc3b3f30e965c834213c91dacf8",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7242,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 4.8828125e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21341811948640416,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-067.wav",
+      "sourceHash": "7f0c51319d9fa954fccaf0e4c0ba20f7063dd62c2466395d37d8ea31d71b5e8f",
+      "targetHash": "bcd4ca4593688f36cfa049a8575b067d04eeebb0ca508112af52553ac5ac319c",
+      "licenseRef": "internal-synthetic",
+      "bytes": 26118,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -3.954569498697917e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487731402843127,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-068.wav",
+      "sourceHash": "7bb22559fcb637222aff1db078156225987ee8333127b271bbda35068d9f7cff",
+      "targetHash": "c05b85a3dcf508c0aec094322b61b9d72a943bf4608f7dd1b670e08eef9b151d",
+      "licenseRef": "internal-synthetic",
+      "bytes": 25974,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -3.751118977864583e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.2156031902744708,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-069.wav",
+      "sourceHash": "653fd29a701629e815f5c82136055bdf7d78890b43eb9dd81042ae90c870b08f",
+      "targetHash": "56d1edc65ed44266ed397429051ed3bf16194ab153ffdcb532a4d57965e5b494",
+      "licenseRef": "internal-synthetic",
+      "bytes": 93843,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -1.3868014017740885e-7,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596510496009164,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-070.wav",
+      "sourceHash": "25188764f7553986a7d0e807074b65282eaf82576452f7c541fd4087ad140687",
+      "targetHash": "5a98abf194b046e4002b5ec374c9512ff24ea5e39f435bddd6423c8da9207e3f",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4173,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -0.0000024998982747395833,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21047136816785017,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-071.wav",
+      "sourceHash": "4c4527b7f841b3b5774dc9152d34610d09f33b87477f316fce601bfedad4c777",
+      "targetHash": "104babfb26844f2692f8c04cf32ac992a30c903b59bb8eddc298dbe85a40f66c",
+      "licenseRef": "internal-synthetic",
+      "bytes": 12881,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -4.1071573893229164e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341799232797137,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-072.wav",
+      "sourceHash": "a9f3857ab927c95302e028a96ad7d2f3a20a95c9969c39bb76185f6ddd2b5797",
+      "targetHash": "4c181d4152f2cfd662b7f47f4a3f597b8da34fd4a3ba9540b8ac9f459204725f",
+      "licenseRef": "internal-synthetic",
+      "bytes": 12947,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -2.6702880859375e-8,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487711320921646,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-073.wav",
+      "sourceHash": "aac9d7d67bdd86bda3f2a88635a220dd6ef5b13baf3b308a01145864382f2e3e",
+      "targetHash": "f8dc5e18b5e857fc5a599c60e7e4bcb2b6c517c80fd796401a5d72ec965923e7",
+      "licenseRef": "internal-synthetic",
+      "bytes": 48954,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 2.4731953938802086e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560298238149192,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-074.wav",
+      "sourceHash": "6ca96e7c157a7ace5e3ede187d6d2f9807d0445e54300a5ba8eb263adef652ef",
+      "targetHash": "d3a9ece166832bed84e1ffc5bff7dc0e907ad690d80b7c523e47659d234b8fb9",
+      "licenseRef": "internal-synthetic",
+      "bytes": 52347,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 5.642573038736979e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596494483439105,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-075.wav",
+      "sourceHash": "6fb794f821e33be023a0d07ee2b3a05d5cc71532176506e7a5ea86ed7e20996a",
+      "targetHash": "84ffd4a100b3b90527d172f5e631173001e3d9497fa1952159071036fa1a483e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 6807,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.0000025965372721354166,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.2104694084589738,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-076.wav",
+      "sourceHash": "b7fcca6946b7666f626754fffcad76b550087479ef794dbc06e154ef6da4810d",
+      "targetHash": "a2ad48c941aef64edd0414e2799365c242bd75119fda5786078eb01eae9040a4",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7316,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.00000193023681640625,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21341802264422172,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-077.wav",
+      "sourceHash": "887f87c1843883b04eb9177ddeb860c97f2d9b5f72a0fddbec50fe9657cbd024",
+      "targetHash": "f474df4f40bd09734f23b279b47e4f89c7640140d01d4b9134979a344a350999",
+      "licenseRef": "internal-synthetic",
+      "bytes": 24114,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 3.1503041585286456e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487729666792585,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-078.wav",
+      "sourceHash": "4a20fb1132709b32af9a9f1d7650c0e45334069155cec57d2349e29598c87b27",
+      "targetHash": "765bac29f94016c2628bd05b12ad4ebd5a91cf66620ee790c800170e56d5f260",
+      "licenseRef": "internal-synthetic",
+      "bytes": 25075,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 8.392333984375e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560304811889458,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-079.wav",
+      "sourceHash": "0847f75d0fdd031c84f21dd755ed28cb35f414f564a4c3fbe818803e2eeea039",
+      "targetHash": "3e1695ff8de2e4a17555f7482be8f46d9e2304ed48749622b54d0ad64b2e33b5",
+      "licenseRef": "internal-synthetic",
+      "bytes": 100422,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -8.527437845865886e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596520964764732,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-080.wav",
+      "sourceHash": "8437bde413f8696407ef78cdc591f1a0feae5e5b97221fc2613ab2527b9ed50a",
+      "targetHash": "9cb3e5becb71f9c4995dfb3538ecc594f3d1f4bdff9a6fc76b35b747f443048f",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4188,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -6.917317708333334e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21047019403055073,
+        "samplePeak": 0.359893798828125,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-081.wav",
+      "sourceHash": "9caea7df24725f3d02ca40d77297df9e591d45cbbf6c18aba48ed8965f43b443",
+      "targetHash": "ed6f68e22cc9765fa837c022919996afb7c33930d6e46ab7ece0ff27aa81d5b5",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13622,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -6.59942626953125e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341833896390805,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-082.wav",
+      "sourceHash": "e6bc27af11da39cbfda73deb17678e4c0b0cf85f5090cbf65d8bedded4309861",
+      "targetHash": "656180871dc86a29822c5c4059be0b04cfb9e6580f512c5f6906ed05d15e878b",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14764,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -7.495880126953125e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487733901824344,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-083.wav",
+      "sourceHash": "23ab57864bc663dd9098b0f552cd74b54a815a9fb24124d49cb86a8ae8028cbc",
+      "targetHash": "e7db94b9144d063d82dd344373271286f40d1dbfedbd2bf0223393bddeb1e024",
+      "licenseRef": "internal-synthetic",
+      "bytes": 50085,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -5.356470743815104e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560285215458064,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-084.wav",
+      "sourceHash": "81861efb66c00629341554cd7f8f6c99df8c19f076a0165fbb3b61d7a2c3c81f",
+      "targetHash": "2e8a8460af3281390742ca6311d1fc1bfede98d7f9ed3e72b70347bf02aa6223",
+      "licenseRef": "internal-synthetic",
+      "bytes": 55967,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 3.1789143880208335e-9,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596489696706353,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-085.wav",
+      "sourceHash": "54b2bc4d5aebc7304a98399f6e0f9f111a0132ef87629671e32c5650f638b8ec",
+      "targetHash": "818c760b85e07c5da1655b28927f48427766e618c6779110d4144c492bf3e991",
+      "licenseRef": "internal-synthetic",
+      "bytes": 8351,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 7.680257161458333e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046919818186974,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-086.wav",
+      "sourceHash": "c15bea1adb6da8ceedab6e2b4c854f0a234fb8a5c7902b82577be8d01ac60f7e",
+      "targetHash": "9908e9102c7d2c86f1dfec213c14b1765ef60c4332778cb0838cdd7d1d8d5dd8",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7602,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 4.793802897135417e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21341778948700546,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-087.wav",
+      "sourceHash": "16eb1b66b278539b7389a287ec7d24cc5147184ff002c8072ed311e878fa7805",
+      "targetHash": "c54f58e44d6696ebda9a3043e02327643618b82315199f5cd466db3e03824a6f",
+      "licenseRef": "internal-synthetic",
+      "bytes": 24323,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 4.215240478515625e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.2148771945434094,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-088.wav",
+      "sourceHash": "d7e4eda51b3f938c1ccb059115d9f1454afd0c3a5df9b61aa4f9fc5ec0626b37",
+      "targetHash": "01a7c26ec252dc42e3db66f9f44f97476a94ed8ccc4c8cda8631cf2f4729df87",
+      "licenseRef": "internal-synthetic",
+      "bytes": 27665,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 3.582636515299479e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560308820041377,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-089.wav",
+      "sourceHash": "2c5fc70058d51bea7e76d78f27dca4bedda7542fc68dd3f5fd431600d0b905b5",
+      "targetHash": "8e4f0662cdf11e3f6a391f8359ff621ee2c6bb112c8c93a7dee1e6dacef04a5c",
+      "licenseRef": "internal-synthetic",
+      "bytes": 94325,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 4.9988428751627604e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596503624771532,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-090.wav",
+      "sourceHash": "d19888d9fb601dc0f595b537e2ec3cfb40624f9a0d5c8e156eb3ad81aba1b752",
+      "targetHash": "726a8919c40fb9ae0ba0ff3daa245b0dca69d6dcf1cf7c1e8ceb690044f37871",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4429,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.00000119781494140625,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.210469320672732,
+        "samplePeak": 0.35992431640625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-091.wav",
+      "sourceHash": "03fa0250be139edda8889d84919bada34f4a40421c2053e5124b4a32f3a49787",
+      "targetHash": "899f31ed0bb48962cfb1a5fbb8489bd21ec4c38ad0f26f6d90bc20b3e7a09064",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13863,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -6.427764892578125e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341828603389235,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-092.wav",
+      "sourceHash": "924983cc4f27bec8fcf1fc75b96e52c52a114d20b6bcd2ad5bdce21ac5eab4b4",
+      "targetHash": "b51e48be22188fa79a86438dba3fc18b77d71c7867e12e721c2604f1e2be8f0d",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14420,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -2.4286905924479165e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487735980685344,
+        "samplePeak": 0.35992431640625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-093.wav",
+      "sourceHash": "333f45c9c732d01cf5ae16e0fdde8abe34fc1a4d316706266de31067156434dc",
+      "targetHash": "775facb50134c34f532168ae39fde6bf162a86be8db49b32be775356f2412538",
+      "licenseRef": "internal-synthetic",
+      "bytes": 46698,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -1.4909108479817707e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560309560536056,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-094.wav",
+      "sourceHash": "61714a3e96a342f96bcd5ce34d9c8db5e5be08ae94542afc4d76881c3bc3d624",
+      "targetHash": "7d5bc887582790a1671550478ec1a6f5e853e39b2115f603818461c2f5e433b4",
+      "licenseRef": "internal-synthetic",
+      "bytes": 54426,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -1.2969970703125e-7,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.2159652310902087,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-095.wav",
+      "sourceHash": "f925f2a54bed60c5e6928d8885f49f9207c0237262b16b200c9ec1cd3fc0d3e5",
+      "targetHash": "074c2c077b8c6e94d97ec7737b7a9fa2ddfd61475f9737951fd174c9d91ef94e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 6826,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 6.510416666666666e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046894170971236,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-096.wav",
+      "sourceHash": "2e541db274163e3cf64fdd0caeb070e6684e857be5e6a8c8f02173922832188e",
+      "targetHash": "c10f29f97dea3feb9736706022e27c504e688db25b6c165d5fa6a50b9f182bad",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7611,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -7.62939453125e-9,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.2134177256936444,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-097.wav",
+      "sourceHash": "a274c34f2bf2f416a6710e5669acdbecf47a8a68e9d41917d18eb02bdd73f6ba",
+      "targetHash": "fc9e57f535083a5407fd075ff1475c9778f490794046774e1cfde0436f84cfbc",
+      "licenseRef": "internal-synthetic",
+      "bytes": 24256,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 3.1566619873046877e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487716862535988,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-098.wav",
+      "sourceHash": "cbaa392b75fbb5de36ba63ad4147a0bc3b0d5fc41bf5296fc830c898db8935e0",
+      "targetHash": "7ff9f1b2f3a8bb17fda2cdea4468f45076478cd272bbe4707d3f803b1822fc79",
+      "licenseRef": "internal-synthetic",
+      "bytes": 28177,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 1.33514404296875e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.2156030792984272,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-099.wav",
+      "sourceHash": "64513e6bd4dbaf99912c7ca2cd4ca389e9937d3650850603df2b7b0a4352912a",
+      "targetHash": "cfe59973c4e84e7320f8c8dbd7d8ecd9076a17a400264343b4dcb0ec2b142e44",
+      "licenseRef": "internal-synthetic",
+      "bytes": 96690,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 9.5367431640625e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596491576415183,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-100.wav",
+      "sourceHash": "e05dcd073f20f74cc7dd5d3b34cd3b22256b5e718c711a8c82627d877d3df21b",
+      "targetHash": "a2b0cef1de3b3b469c2699d24e5e7bcad5ea81d09b03afeaef0eb545db636882",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4287,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.00000186920166015625,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21047002970418224,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-101.wav",
+      "sourceHash": "8664666081899f14e6915409bc4eb87e8fbe530560ae7e64bd57bba4ba0f861a",
+      "targetHash": "b4968224bb2697a10a40500b75c161c2af3afc36ad199a7083163ba88dfcc83b",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13345,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 3.833770751953125e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341823828514817,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-102.wav",
+      "sourceHash": "cb4fe3f03fc0338b098ad6d81130f0ef67b836d27e4cd46b792957a696021218",
+      "targetHash": "456e8a82f44d3f472ab3180a2f4c6fd4a1237baab32d9237d16870efee6faa01",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14378,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 6.930033365885417e-8,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487720322040443,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-103.wav",
+      "sourceHash": "621efebd51e35998fc3b01419fcfcd8ed5cbd01e92727ceac52967c154e0b9a4",
+      "targetHash": "419df000110d6de25d2ca354f466e829829f50e41b0e97c31f41465e3bf3952a",
+      "licenseRef": "internal-synthetic",
+      "bytes": 55227,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -1.201629638671875e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560310870032098,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-104.wav",
+      "sourceHash": "ed33c6ac19f4332555250a3342af9185b88c66a276f50615e7b91c1bc44f4f7f",
+      "targetHash": "3c7846c6a4c9f6adb509f10dba608856ccd772505d9b11ef16d7c60c2611e604",
+      "licenseRef": "internal-synthetic",
+      "bytes": 56200,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -6.389617919921875e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596505583618553,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-105.wav",
+      "sourceHash": "f519afebe4db9259ebcf00b63411972bc4541a8985e70dfdad6db2c6faccd663",
+      "targetHash": "2c7b557cbf3bf55b2af1d6dd1e627c26fd1de562aaec72cf7bc9081357f84b55",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7656,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.000001049041748046875,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.2104693583695958,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-106.wav",
+      "sourceHash": "0db846d7096a7528089a47411d774716f4c79850aafa4f6654128cba3463551f",
+      "targetHash": "8b31b56a0e735b659047eeb42a55bf56db928f9cf04907b6ee9a53c9964863a1",
+      "licenseRef": "internal-synthetic",
+      "bytes": 8036,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -6.612141927083334e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21341787685638602,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-107.wav",
+      "sourceHash": "8b381bccb3ea5e71b1b8fe2376f37eae312c0dd9ba6afb82652b039515893ed3",
+      "targetHash": "86d41e62446fa0329e8d9ed4ed1b3db122b43dc00eaafe3eb82054a11ec20420",
+      "licenseRef": "internal-synthetic",
+      "bytes": 26420,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 7.406870524088541e-8,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487716245746424,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-108.wav",
+      "sourceHash": "10214672ced4814ec939d6e6891e7d0e48e850f916b1161f0c7c2909ab7b1b19",
+      "targetHash": "29cf3242f78efa92e4f7ff3f68d72a3955b17c29fb93f826b7c5a6d8108848a8",
+      "licenseRef": "internal-synthetic",
+      "bytes": 29433,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 4.132588704427083e-9,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560291280597468,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-109.wav",
+      "sourceHash": "4c306a2a5fe7ee7ec1d0ea132b847f61db4908c901a6ead5b75f0e706acc297b",
+      "targetHash": "b8e4503c26c32c60b4eef2923a493774881b8d423fb4a789a3cde7bfe4a8feaa",
+      "licenseRef": "internal-synthetic",
+      "bytes": 97891,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 6.182988484700521e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596503631451786,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-110.wav",
+      "sourceHash": "5bee453002b2210aa31c29b4dc4654bad138344fd9269d18175a2238ca045b04",
+      "targetHash": "bc0a46e4f06e0233e880d522672833735ffc8a35eab9eb7f043c0811f0c0a199",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4709,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0.00000104522705078125,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046948520338735,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-111.wav",
+      "sourceHash": "fad07688ee1fe83535b185e47e35dad144d3f83000d7142ba175327a1c127791",
+      "targetHash": "87446d24f87a51009c844f297e24e58d22f9b552a44a2351561ba22024eeb2bd",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13733,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 3.846486409505208e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341829687620828,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-112.wav",
+      "sourceHash": "09d63db7da11134a518ce11e8128159551ced82528d19939a6a1cdae400d9fbb",
+      "targetHash": "867b31f5e7880b426e15633b1f303b63520010fa7683de83aae4e3c2497ab212",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14522,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 3.8019816080729167e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487726773025564,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-113.wav",
+      "sourceHash": "fac12efeda2baf83cabe1cb4744e24460ee0ad025675a2ba8108a0e17718829d",
+      "targetHash": "94119322c4e23ffd492529cb541c8072e43f07cbcbd01b791dac608e549e0c34",
+      "licenseRef": "internal-synthetic",
+      "bytes": 48428,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 9.377797444661458e-9,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.2156030639500988,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-114.wav",
+      "sourceHash": "54fbcffa74b531f10a8a30b84902df3e0e4208674e0b90100a6508e04a51824f",
+      "targetHash": "1d6f1a8a0d396bfb614071f030877b6d0a402c3b73056b0a2bb2f1e05c0f368d",
+      "licenseRef": "internal-synthetic",
+      "bytes": 56355,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 1.509984334309896e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.2159651474638406,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-115.wav",
+      "sourceHash": "a9733e6d833992502cf0e15d59b3c5a6d3ff86ee004a9bc65b5a3163db7d7dea",
+      "targetHash": "81e2172bd666d37d640e74fd24df16e1cf395eee53b41ca56e411582960cea8e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7268,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.00000112152099609375,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046954893170822,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-116.wav",
+      "sourceHash": "9af8f81ab2f82002f10947626049f1c2f07051eac6bcf969fd2fae3a6c77bd70",
+      "targetHash": "e471773adac935ca16679a943693d78ddbffad0cfeb2b073e6206614f75ff968",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7384,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -6.052652994791667e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.2134180204819379,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-117.wav",
+      "sourceHash": "d08fc165df3cecf6708b827f200e74d3bc0942d85ed68af1e5386bb2018e7489",
+      "targetHash": "22110caf53fc19a2fa72729ba597051c93b8ff248262a0c86bfba9d5e7fc1f17",
+      "licenseRef": "internal-synthetic",
+      "bytes": 26906,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -1.983642578125e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487717703898507,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-118.wav",
+      "sourceHash": "c5867185375acecb44c601aa7c268a6618c9487d89801bd61a0fb67df27fe6c7",
+      "targetHash": "5470d98528106478d7d6d5271ad5c4ad882e5937f64375f2cf6747ca4bb97897",
+      "licenseRef": "internal-synthetic",
+      "bytes": 27977,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -1.0776519775390625e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.2156030637466156,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-119.wav",
+      "sourceHash": "81f28e01eb6e43639db45f7e1d92f1219de7622693532f32fbf478c636b8339d",
+      "targetHash": "09da897558a611916082d2b93144abd20d34b9b7066f3b098773ff8050034f70",
+      "licenseRef": "internal-synthetic",
+      "bytes": 88571,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 2.884864807128906e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596501299927617,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-120.wav",
+      "sourceHash": "439b42ad1bba60c7a0b0f1ee16f2b9b1de137d3284bd7a357920f314a1cf97d1",
+      "targetHash": "40dc8b5692ea62a435188c79684dd59c1fd80c733c317864e6712055ecbc746b",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4564,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 1.0172526041666666e-8,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046907986388166,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-121.wav",
+      "sourceHash": "06bbca499419b76909ea6acc4fafd120ac14573b9d8b5ebb893b9d195d258cbd",
+      "targetHash": "7e54de71cf13baafd18913621f86f8cf729c699acac9e11dcd42a5f1936d8ce3",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13485,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 5.887349446614583e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341814316832733,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-122.wav",
+      "sourceHash": "e3c848e05bb46c67ef43a83f7947b232e995b6a5191821eff5058ab06b1e71b4",
+      "targetHash": "7226c9e2a587189bcb019f59845180dd6b46aa89c857f5476acc873a0979b01e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14124,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 3.3315022786458333e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487721775187596,
+        "samplePeak": 0.35992431640625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-123.wav",
+      "sourceHash": "26977470e1ed29f540b9e9719d7f17da34befc784f7235fb7d9a8eb77dc9f58a",
+      "targetHash": "22c35caa355cca32390c31306668f60a9ee8d294627067752f21fd4ac9241456",
+      "licenseRef": "internal-synthetic",
+      "bytes": 52484,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.2620290120442708e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560305166608748,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-124.wav",
+      "sourceHash": "84d2b1ae58b4f719268ecb4e5ea6e3b9ddfeb8337590508d43d78cd70e1bb578",
+      "targetHash": "057247eb5218435de837942d399f3f78ee0af99774fa155d457672fc9cbd7f65",
+      "licenseRef": "internal-synthetic",
+      "bytes": 56237,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 6.246566772460938e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596506887363276,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-125.wav",
+      "sourceHash": "9a7a402cd8bcaeb12baab533b0f18f18b60e1aa63fa3fb3c01198c150081ecd3",
+      "targetHash": "6b07188596f895294b2994a2f014434ef6a87ea64195ef01d771be7481771c51",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7315,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -5.289713541666666e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046948328645057,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-126.wav",
+      "sourceHash": "c54195a111b04b4f354a5d712d791912697950512bfed80f3f38740dfe317a8b",
+      "targetHash": "d91fe7bdf40928583a5c5603c7639585d2e4318d77e293652990fc7dcd42bab8",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7567,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 1.0808308919270833e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21341802754381642,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-127.wav",
+      "sourceHash": "ab104da22575f24a242319bc87e839a062bd5648ab0cf75f23409eb7959ca9b3",
+      "targetHash": "793e87f80fd1198b617842cbfd60b60f21b7e8e7d9a9d3499c5b32d8073c3dc9",
+      "licenseRef": "internal-synthetic",
+      "bytes": 26018,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -1.3065338134765626e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487713794624566,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-128.wav",
+      "sourceHash": "4356df700dae49f523a8dc97f1db59e6ccbe2b99a057965f2104d327e689a635",
+      "targetHash": "db020b0ec9b3484f7e09ff229d0d3967757b7d72f63f9179a94574306049882e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 29370,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -1.354217529296875e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.2156029550805355,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-129.wav",
+      "sourceHash": "53df61545396edf620dde375607e5f66963d32c12155c0f1f79b387e6c0732e3",
+      "targetHash": "ccb9bf3f724b2c00e5ddfbc97ee88f84192d86f6e7e77f6bdb0832dcef20b08e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 108387,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -3.814697265625e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596510543284136,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-130.wav",
+      "sourceHash": "57d4d7cecd9a9c4801331a4d62d143a2db8ffff8f5f2760c97b393b69424da02",
+      "targetHash": "da80792863ec760eee252ce913237bd229ca5b6fe2a149cd40c0bb8b1d0d4119",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4792,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -0.0000011113484700520833,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046926121795229,
+        "samplePeak": 0.359893798828125,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-131.wav",
+      "sourceHash": "c6b5b20a691482f3cbb35fb180baee783aabf38354608e3af025d4b16a7eec29",
+      "targetHash": "a6751ddc207023d89a849700c68bc17cee3be75f3c4506413da663940c5fe0a3",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13330,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 4.259745279947917e-8,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341807193840487,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-132.wav",
+      "sourceHash": "71843ef085f7748a1846195182b6736e4a679b22acc99b67b6c0689d7c03cdbc",
+      "targetHash": "5c4db536abecfd438ecc2908bd7f0000d5d7d87b87673298f0f441ddab743f9a",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14346,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -1.1444091796875e-8,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.2148770433891422,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-133.wav",
+      "sourceHash": "f56904faa6021f305854e9024d3ac225e7e3aefd5d18d937be66e1a1d2821393",
+      "targetHash": "db24b444aebdfa4065214880557fcd08143a4fb7a56670c87fe268eac3118bfa",
+      "licenseRef": "internal-synthetic",
+      "bytes": 50211,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.0697046915690104e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.2156031325153172,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-134.wav",
+      "sourceHash": "43baa033479fca50790339df11bad32ed8da0f8f2baba622c97890d987528b87",
+      "targetHash": "58a797176cbf9d2fe269b97a17919a484d54e74ac5ed1f347d8c3db44488a9a3",
+      "licenseRef": "internal-synthetic",
+      "bytes": 55251,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 8.31286112467448e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.2159649745312014,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-135.wav",
+      "sourceHash": "83dfd0ece1b1f2d0f12a0639fe46f71ae2426d13cd4c7710bff9fd3ce55e90dc",
+      "targetHash": "f6e97958a544799a0234d7ec8e3ad82d424a6cf24426b8ecf08259f03f7fcb00",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7527,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 8.138020833333334e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046978960930088,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-136.wav",
+      "sourceHash": "462ccd0d87edb09d88236c685699e58234575bb2907b620fd1eff3d93f3f30a9",
+      "targetHash": "eb023bab2cbd440de2f3bfdff95473eb65c9b7146505532740412985d908f3e5",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7817,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 4.069010416666667e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.2134181692458138,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-137.wav",
+      "sourceHash": "5780ac77877909621dfd229714de00eb5f3f36b3ed3b61d9478db1c42914c7b1",
+      "targetHash": "9a06ceb5a686e64d7ddb9cc0b6144202b5ff02aac9c88521d1e1224c7a2213da",
+      "licenseRef": "internal-synthetic",
+      "bytes": 24535,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -6.039937337239584e-8,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487721959730047,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-138.wav",
+      "sourceHash": "8bc08f421fcba5754d27364d9ca0970a949d6936319103b4b9ed2e94eb6ca49a",
+      "targetHash": "1a763b61c5d4e0b4898d9cf289af2b8d03cf0ecfb5b95c85e8272aabce1f9039",
+      "licenseRef": "internal-synthetic",
+      "bytes": 27601,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 1.6530354817708333e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560302176500012,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-139.wav",
+      "sourceHash": "d1cae44d183251fadbb7ad4e2f2cd91fb65383d7c9eb2277cb80890d7627f14c",
+      "targetHash": "729e23269469e749726ef41ad827a3caba60114bf91b359091f106ed48b54bcc",
+      "licenseRef": "internal-synthetic",
+      "bytes": 89850,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -2.6941299438476563e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596508131446088,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-140.wav",
+      "sourceHash": "2a41d629e16b8693fbad5b4e5295557b31c1f77014399e57a3d6e48c70eab838",
+      "targetHash": "78f10563949cf172d7e2e2cbff6e862f583695e0a384e7c12f510bd05079635a",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4314,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -0.00000107574462890625,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046941758456958,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-141.wav",
+      "sourceHash": "aceb4420befbeb58cb3e6c83a20c8e78aeb6d5b79c1be9690a2dd85148fe9d06",
+      "targetHash": "b439dbd1d386e97308b59782614bb8b8eb93b6478ccf6e56e2fd5918465e0ee6",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13807,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -1.9963582356770834e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.2134179947089022,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-142.wav",
+      "sourceHash": "1d2b4f5eba5ae7c0b6bdb6544e03e6860a3b28946418cdcee16a46c1e8a39b03",
+      "targetHash": "a083a847fdac1a4b9fa5a8f8efb19035aa3f64ff6c55d4013b77d912313a538d",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14232,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -7.375081380208334e-8,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.2148771432796938,
+        "samplePeak": 0.35986328125,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-143.wav",
+      "sourceHash": "22c3d7f6ddbb401451765b5a7825ba2bbf2681b17ad1971559f86d6c58c19707",
+      "targetHash": "d79a8adf9c57a5be46cc1fe5a744054f5c0765b2943a5d86218b88cb18db8557",
+      "licenseRef": "internal-synthetic",
+      "bytes": 50976,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 4.8955281575520835e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.2156031108434353,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-144.wav",
+      "sourceHash": "a03b5952a0b6329a8c2eea4a618397c44f8e2c5361092ee8a05f641d54c2a14b",
+      "targetHash": "e4c196c2fb0a40aecccd816f683e92a7c32c064415d1a22e4df516e39066a6e9",
+      "licenseRef": "internal-synthetic",
+      "bytes": 58314,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 4.291534423828125e-9,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596502046628613,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-145.wav",
+      "sourceHash": "7466e5dac4a5f1258a02f1e2ba453f7e40e8a7d3b9a18b43d944f457d5627d06",
+      "targetHash": "4f4ad928042c2536043ef87711446b1074bf815fde34facba43c8322d95e80db",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7328,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 3.5985310872395835e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046977401210956,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-146.wav",
+      "sourceHash": "3bc6529be9037ea81aec9e4d283abaa2a612be31a35bead3f101c6c8a6620ed4",
+      "targetHash": "ee785f142675316f8a44d9365f3ef7d614ef0760f07073d2807a9e0c58f65be0",
+      "licenseRef": "internal-synthetic",
+      "bytes": 8043,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 6.472269694010416e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21341822696039783,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-147.wav",
+      "sourceHash": "f5101e05f5b09bc5929bc533e3fc1f8e9d70fdab35e1c78e9fc8147a9d90ce96",
+      "targetHash": "ad5757adfac0cd17063bd0512d76fbc40648245c88a37d721d9a7826f142ab62",
+      "licenseRef": "internal-synthetic",
+      "bytes": 31769,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.4972686767578125e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487726855770545,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-148.wav",
+      "sourceHash": "83af387e8bb60d2402a803df2dda809840d4f9fa5b955ba29f68bc087e714a41",
+      "targetHash": "962824038a03b3e707c5d24d52249bf2940fab5deb4452e995a6bbc1d5a6b244",
+      "licenseRef": "internal-synthetic",
+      "bytes": 29576,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 5.022684733072917e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560296702243628,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-149.wav",
+      "sourceHash": "3a45e9924e7308cf2040d191948959bea9b96e8923181d968df0fcf5f15a2a37",
+      "targetHash": "4dc200a3950d18af39d373b3669b26f7358a568bf8732b89c16820a17b7338ef",
+      "licenseRef": "internal-synthetic",
+      "bytes": 104941,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -1.5576680501302082e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596500677024388,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-150.wav",
+      "sourceHash": "5a64b82078aa7dcb92e05fb4ed0169c8b803f9b49f422e48164ee36735df1655",
+      "targetHash": "a99e8b11f7272b5b5a6d700268fb99e37d4fa7229905f8a9ae03def1f276f72b",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4501,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -7.171630859375e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046926458960372,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-151.wav",
+      "sourceHash": "6449ce039a1681019f702c18d78c09d90f918ea874510e8bc71d1a50be7cc454",
+      "targetHash": "eb4f10907710e652bfcd276a7e162b4644608348d5095da6d2ada181f4fa1e4e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14083,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -2.78472900390625e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341801805891447,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-152.wav",
+      "sourceHash": "4d8ae21e29b9306b204cc27324d4902ea880aa095f86f9c9d967f98a8f6f2312",
+      "targetHash": "d1993f0a903375542e80dd80de12caf078cc8f0aed0f275ad7fb49a8a875b51c",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14480,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -2.2188822428385416e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487718588591795,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-153.wav",
+      "sourceHash": "7326664c7ea569a9cb21dcecab23b0686884422c6259df760292638c647a60f9",
+      "targetHash": "664e3e57e7c348b059a9902ff7006dd3c0cb2cb5778ffbf464f022f852fdd784",
+      "licenseRef": "internal-synthetic",
+      "bytes": 51055,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -3.62396240234375e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560303884008727,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-154.wav",
+      "sourceHash": "aaafca1fcf535cb35ba175563bda4a93aa2785c2e9e5b40060c8db890762e9cc",
+      "targetHash": "b6bd761c0fc419b5d84326509c8460d1af87e6d1758bf508d0900a3a671fabca",
+      "licenseRef": "internal-synthetic",
+      "bytes": 57309,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -1.1126200358072917e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596497527451386,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-155.wav",
+      "sourceHash": "2a6ffbcce513c857eae9016bbb89b031710900d012ab6cc4ca063cbaa79297ed",
+      "targetHash": "2f239d241a3faf3dae2a00ed6617e5fbf3125013a4c10c049340fa9c69d19b35",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7391,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 5.0862630208333337e-8,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046947447687475,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-156.wav",
+      "sourceHash": "82a3c94fa946a90cfff3f9c341c052d3f4af53d13ba5b1fe9c1eb2ab1d4725dc",
+      "targetHash": "4aac380c0bb75d551867c4dc50f4a3fb05220f568f5f770a9f625debf416ba71",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7622,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 3.178914388020833e-8,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21341814497077496,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-157.wav",
+      "sourceHash": "012451c0e44453dd70b7b3899729b218569b939bda5c0fc20a575fdcdc6d2356",
+      "targetHash": "eb51e2c809b9d39760e65c6bc72af1f1f0dd9145cd9d178147cd392e38b1726f",
+      "licenseRef": "internal-synthetic",
+      "bytes": 25209,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.6466776529947916e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487723401246964,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-158.wav",
+      "sourceHash": "d127f3b168e8329315e8d638af7c67283d04cc73f6659cd550b83d22b335019b",
+      "targetHash": "be7a6d49c62aaec5036b2bd58e7efb80e5063619ed7835f3c7848647f9987cd8",
+      "licenseRef": "internal-synthetic",
+      "bytes": 28222,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 1.468658447265625e-7,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560314391686258,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-159.wav",
+      "sourceHash": "57cd15bb095285bc4b997bea1b575b01b2117e85b4ec9697234eaa079194acaf",
+      "targetHash": "71ec471e43a7f29deb503d354e19689bd3152af5d8ab9ae679416f7c7f84d733",
+      "licenseRef": "internal-synthetic",
+      "bytes": 109277,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 3.2107035319010414e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596501496424333,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-160.wav",
+      "sourceHash": "62f656ece4f1ec59ad895b3771038a6bec2bbfa69c8751819bb3c058271458b4",
+      "targetHash": "e712d21e0dd3ee3e4ec2e778d3db78d149e9fc46e87664f2c808fff3472b0a83",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4130,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 2.899169921875e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046953906696286,
+        "samplePeak": 0.359405517578125,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-161.wav",
+      "sourceHash": "baf4f38105961aac5196983e9fe0f0d193c53f49c14fbd0326cd53ff4a29c922",
+      "targetHash": "13762443d69c7fafc9750b569df22766dad61868e7435a6d4190e878f9f00a21",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13069,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -1.811981201171875e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341798274701787,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-162.wav",
+      "sourceHash": "fab20c86bb3932e54842911cc9e79c315f788e9d034b3b31c95e493acd3f0342",
+      "targetHash": "d6d4287ee5510cb66c41a699be1c24840b0fd90e42c423788abbecec14109218",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13878,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -3.1789143880208335e-9,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487719845620643,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-163.wav",
+      "sourceHash": "078ead495a803a30e2d9bf9c8783b4d89ae3990067c1d885d4245d739e7fab55",
+      "targetHash": "ac2459c11f93299fa910b01831c4b1db06b35385d35c1da2c541effdd42c4c52",
+      "licenseRef": "internal-synthetic",
+      "bytes": 45546,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -4.7365824381510415e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560306599934062,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-164.wav",
+      "sourceHash": "0bde80f543d88d20379616eb08d8c0f319fd93077bc8a905b4eeac48a60684f1",
+      "targetHash": "89277744bc44f0f45c4defd4a65c308d91d32ac6b99fab55fe40ac8da648f5db",
+      "licenseRef": "internal-synthetic",
+      "bytes": 55499,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -5.14984130859375e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.2159651505513996,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-165.wav",
+      "sourceHash": "5df2357715710d00cd038b371fe2fd92e3820ec2a66341bc3caa072a4f9c461e",
+      "targetHash": "f131c5e9632726962b7840a2808f790fcbe8473aad2165c8e44d6f78501baec2",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7416,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -5.366007486979166e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046935599365843,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-166.wav",
+      "sourceHash": "1a951571ef16c6ac4d766a5583b3bb62144332086ea418f13874e30e5e40b223",
+      "targetHash": "aacc600364044327fdd96ba92e8fb6e8ecdab37f869295059faa3cdb2b48bb00",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7500,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -8.519490559895833e-8,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21341809830350442,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-167.wav",
+      "sourceHash": "e80fd5cae35cd4cda3f73296d0854089ed2c2076eb392bae56d4fdcfe2a44747",
+      "targetHash": "660f01392c52048ca00838096320c227a9ba49dc4bcf30cf42bac4aebdaa2b24",
+      "licenseRef": "internal-synthetic",
+      "bytes": 26900,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.1316935221354167e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.2148773057751545,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-168.wav",
+      "sourceHash": "1143220c5d98d45c4ff980b7297a7dfa6d0f3bf358e85e9b719f0015fbdb16a5",
+      "targetHash": "825d39086db0076ce5e6d14418e223fed45635014a7fa91a18fdc364f7fcb9b9",
+      "licenseRef": "internal-synthetic",
+      "bytes": 27010,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 1.9709269205729167e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560315267119212,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-169.wav",
+      "sourceHash": "766acb3866da6cf34ab03a20ed13058e3a4aceb8e215be1f3027d940ab918e06",
+      "targetHash": "c231e96739fe20131e782024029fe64e46f8ce122a65a59ecd51d8890b934068",
+      "licenseRef": "internal-synthetic",
+      "bytes": 106425,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 3.5683314005533855e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.21596508714753293,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-170.wav",
+      "sourceHash": "c33282d7cd495f20df317d2a0e2b4e7c70e6a9c6ef12678fe6715e76e2fcdbb9",
+      "targetHash": "4ee95e0a898ad0116ec47234375950c25de85a47e5fec7ecf1cad926a83876b7",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4170,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 3.916422526041667e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046990397594673,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-171.wav",
+      "sourceHash": "24f4580376d27abb162a3ce12e01b48736ec2e118d9c338a66651b03a5f40ea8",
+      "targetHash": "7d2a906538a400dbffe51f1c2abeaffcf5d3a58b9ec29de307dece1c71ab5335",
+      "licenseRef": "internal-synthetic",
+      "bytes": 13861,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.7293294270833335e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341805793897456,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-172.wav",
+      "sourceHash": "e578f152290f858d98384b4fcba2b7c30c441204a8f975304eea4ce22d2eb13a",
+      "targetHash": "24ea313b1281d43d76375f4716ac7167d421152dca3d4789b6a65166d1860b98",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14025,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 4.9591064453125e-8,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487711306302715,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-173.wav",
+      "sourceHash": "98f08eae7bbecccd7b50193d8fbd68f4ea996585ca9f61f94c48b8cba26a1be9",
+      "targetHash": "bc757a971ea4e081b447aa3602dc4b6c71ce18ab4f1cad01e8883cdf71ead6cb",
+      "licenseRef": "internal-synthetic",
+      "bytes": 55138,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -4.0372212727864584e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560304500908536,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-174.wav",
+      "sourceHash": "0ae6f9ee27b7fe1725102c52d8bce3a3ad821830329e70b19564deaeccc90299",
+      "targetHash": "8a1ec20d0410537816e0a586ab7640330cfa732c4490ad954131a6dda1362584",
+      "licenseRef": "internal-synthetic",
+      "bytes": 57644,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -3.0199686686197916e-9,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596505157428877,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-175.wav",
+      "sourceHash": "539c7d7b7e484c319238d06340f628c6483e3e77e9206912e1567f4ecff85244",
+      "targetHash": "0fd86b17eb4e278461cac33bc4d42e5e9ac858a91932a7f47929d4e162483a84",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7734,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -5.404154459635417e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.2104695985090345,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-176.wav",
+      "sourceHash": "07faec82a3000e855c4c8810806ccc0c6ea5e18c414b195257dfda32b5d16f1a",
+      "targetHash": "6a43a499652fae9832c08f50e3ce17023878a86691095aab755776e0ccf3305e",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7870,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -3.255208333333333e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21341798517899666,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-177.wav",
+      "sourceHash": "c033ff2053331402410898dc20c4996b4b1f153d0e261f7665fb1516f8d018f2",
+      "targetHash": "b4555fee04126a370695f821ab52f93fdc39bc1394647c451c68fef19afb81c2",
+      "licenseRef": "internal-synthetic",
+      "bytes": 28514,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -4.291534423828125e-8,
+        "durationSec": 1,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21487721344866192,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-178.wav",
+      "sourceHash": "eb4e622896e9137aad683aa6e9241bc176c738fbfd18ef9f3498176d11e39e2f",
+      "targetHash": "87646251415029daff5ad4f9dc1de6565f17be81c9d865c74b3f3a05cba9671d",
+      "licenseRef": "internal-synthetic",
+      "bytes": 31018,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": -8.900960286458334e-9,
+        "durationSec": 2,
+        "firstFrame": [
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 384000,
+        "rms": 0.21560303511050283,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-179.wav",
+      "sourceHash": "41d626f896c7d0725a7870a18ef91c1ca7d1576d4dc706d743fe0d3bcaf9502c",
+      "targetHash": "fc6eb23120e3d1ba607fa8140fe93a51ffcb0bbe488e72c1a4942b309a1f1766",
+      "licenseRef": "internal-synthetic",
+      "bytes": 113854,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 2.765655517578125e-8,
+        "durationSec": 4,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 1536000,
+        "rms": 0.2159649960189482,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-180.wav",
+      "sourceHash": "862a93ce2d8bf9c3767fd7e73bfc24dfcf88d5920bc1694ea33ee598a1f6d8ce",
+      "targetHash": "bd0668c9ebf5be2ca368c789a86223c84dff21c6805d78497b5ad1ebbec17653",
+      "licenseRef": "internal-synthetic",
+      "bytes": 4643,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 2.0853678385416668e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 48000,
+        "rms": 0.21046962961226906,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-181.wav",
+      "sourceHash": "6f787f8c580cd55f7de0f16751f6a143a57f508d12541cd7a87c796334d7bb3b",
+      "targetHash": "1db8528470a6557c40ccbbcd7b531df0e7d50243e52ff26444d1cd2050363647",
+      "licenseRef": "internal-synthetic",
+      "bytes": 14183,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 2.1235148111979168e-7,
+        "durationSec": 0.5,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 24000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21341804249852095,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-182.wav",
+      "sourceHash": "68dc8e54d401b34a6fc8d9defde870860603f2768504dc470eba2d18283831a8",
+      "targetHash": "847ac75ad6e80824246c4429d4a7f53691de51a49a716a79ee8ec2f10e474ba9",
+      "licenseRef": "internal-synthetic",
+      "bytes": 15508,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 2.02178955078125e-7,
+        "durationSec": 1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 48000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 192000,
+        "rms": 0.21487726356246403,
+        "samplePeak": 0.359954833984375,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-183.wav",
+      "sourceHash": "ad7b5e41a062f23a159690788d1c08ce7d82c10977b6a82878c6acfcae51fc95",
+      "targetHash": "6b20803ac08c1bd04d00f5ff5c3c0d2729f2e2eaa960543ee71b0e6fb88ad62f",
+      "licenseRef": "internal-synthetic",
+      "bytes": 53145,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 2.384185791015625e-8,
+        "durationSec": 2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 96000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21560305875192384,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-184.wav",
+      "sourceHash": "f8106724de880eedaf91167b51763dfdf7fc26bfca660b3b29f6f34890a56e63",
+      "targetHash": "31a65613fa82b6ee2bcd31f7061a2b1535492b15b5e865ba14e5bfc9d138c14b",
+      "licenseRef": "internal-synthetic",
+      "bytes": 59166,
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 5.563100179036459e-9,
+        "durationSec": 4,
+        "firstFrame": [
+          0
+        ],
+        "frames": 192000,
+        "lastFrame": [
+          0
+        ],
+        "pcmBytes": 768000,
+        "rms": 0.21596513285564933,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    },
+    {
+      "source": ".tools/stress-sources/generated-185.wav",
+      "sourceHash": "8610b4c35bab0db83983be8c1dbdb158e5f6dd30d4922e53e838f1e69a6a6b76",
+      "targetHash": "dde747019352cb2e2a17f98396eee5870a3632f736e3c2f940ae2dc66d269400",
+      "licenseRef": "internal-synthetic",
+      "bytes": 7920,
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -2.8355916341145834e-7,
+        "durationSec": 0.25,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 12000,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "pcmBytes": 96000,
+        "rms": 0.21046947288379086,
+        "samplePeak": 0.3599853515625,
+        "sampleRateHz": 48000
+      }
+    }
+  ]
+}

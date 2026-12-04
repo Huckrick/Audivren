@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "runtimeRange": ">=0.1.0 <0.2.0",
+  "buildId": "fixture-001",
+  "requiredFeatures": [
+    "buffer",
+    "events",
+    "bus",
+    "media"
+  ],
+  "idMapVersion": 1,
+  "mediaVariants": [
+    "audio/wav"
+  ],
+  "assets": [
+    {
+      "channels": 1,
+      "sampleRateHz": 48000,
+      "frames": 4800,
+      "loop": null,
+      "loadPolicy": "resident",
+      "playbackMode": "buffer",
+      "id": 1,
+      "targetHash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "variants": [
+        {
+          "url": "media/%2e%2e/private.wav",
+          "mime": "audio/wav",
+          "bytes": 9644,
+          "codec": "pcm"
+        }
+      ]
+    },
+    {
+      "channels": 1,
+      "sampleRateHz": 48000,
+      "frames": 4800,
+      "loop": null,
+      "loadPolicy": "on-demand",
+      "playbackMode": "buffer",
+      "id": 2,
+      "targetHash": "2222222222222222222222222222222222222222222222222222222222222222",
+      "variants": [
+        {
+          "url": "media/2222222222222222222222222222222222222222222222222222222222222222.wav",
+          "mime": "audio/wav",
+          "bytes": 9644,
+          "codec": "pcm"
+        }
+      ]
+    },
+    {
+      "channels": 1,
+      "sampleRateHz": 48000,
+      "frames": 4800,
+      "loop": null,
+      "loadPolicy": "media",
+      "playbackMode": "media",
+      "id": 3,
+      "targetHash": "3333333333333333333333333333333333333333333333333333333333333333",
+      "variants": [
+        {
+          "url": "media/3333333333333333333333333333333333333333333333333333333333333333.wav",
+          "mime": "audio/wav",
+          "bytes": 9644,
+          "codec": "pcm"
+        }
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "type": "single",
+      "assetId": 1,
+      "gainDb": 0,
+      "pitchSemitones": 0,
+      "id": 8
+    },
+    {
+      "type": "single",
+      "assetId": 2,
+      "gainDb": 0,
+      "pitchSemitones": 0,
+      "id": 9
+    },
+    {
+      "type": "single",
+      "assetId": 3,
+      "gainDb": 0,
+      "pitchSemitones": 0,
+      "id": 10
+    }
+  ],
+  "events": [
+    {
+      "uniqueName": "ui.confirm",
+      "actions": [
+        {
+          "op": "play",
+          "soundId": 8
+        }
+      ],
+      "busId": 7,
+      "priority": 50,
+      "maxInstances": 4,
+      "cooldownMs": 0,
+      "id": 11
+    },
+    {
+      "uniqueName": "effect.play",
+      "actions": [
+        {
+          "op": "play",
+          "soundId": 9
+        }
+      ],
+      "busId": 5,
+      "priority": 50,
+      "maxInstances": 4,
+      "cooldownMs": 0,
+      "id": 12
+    },
+    {
+      "uniqueName": "music.play",
+      "actions": [
+        {
+          "op": "play",
+          "soundId": 10
+        }
+      ],
+      "busId": 6,
+      "priority": 50,
+      "maxInstances": 4,
+      "cooldownMs": 0,
+      "id": 13
+    }
+  ],
+  "params": [
+    {
+      "name": "Distance",
+      "type": "rtpc",
+      "scope": "emitter",
+      "default": 0,
+      "range": {
+        "min": 0,
+        "max": 100
+      },
+      "unit": "m",
+      "curve": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 100,
+          "output": -48
+        }
+      ],
+      "smoothingMs": 80,
+      "id": 14
+    }
+  ],
+  "buses": [
+    {
+      "name": "Master",
+      "parentId": null,
+      "gainDb": 0,
+      "mute": false,
+      "id": 4
+    },
+    {
+      "name": "SFX",
+      "parentId": 4,
+      "gainDb": 0,
+      "mute": false,
+      "id": 5
+    },
+    {
+      "name": "Music",
+      "parentId": 4,
+      "gainDb": 0,
+      "mute": false,
+      "id": 6
+    },
+    {
+      "name": "UI",
+      "parentId": 4,
+      "gainDb": 0,
+      "mute": false,
+      "id": 7
+    }
+  ],
+  "banks": [
+    {
+      "id": 15,
+      "url": "banks/common.json",
+      "buildId": "fixture-001"
+    },
+    {
+      "id": 16,
+      "url": "banks/scene.json",
+      "buildId": "fixture-001"
+    }
+  ]
+}

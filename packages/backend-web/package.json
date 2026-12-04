@@ -1,0 +1,5 @@
+{
+  "name": "@audivren/backend-web", "version": "0.1.0", "private": true, "license": "MIT", "type": "module", "sideEffects": false,
+  "exports": { ".": "./src/index.ts", "./spatial": "./src/spatial.ts", "./media": "./src/media.ts", "./filters": "./src/filters.ts" },
+  "dependencies": { "@audivren/contracts": "workspace:*" }
+}

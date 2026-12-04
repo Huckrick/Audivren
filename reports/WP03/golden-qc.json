@@ -1,0 +1,1808 @@
+{
+  "cases": [
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "899452056",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": 0.00012321343106195626,
+        "durationSec": 0.09383219954648526,
+        "firstFrame": [
+          0.0023193359375,
+          0.001251220703125
+        ],
+        "frames": 4138,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.000091552734375,
+          0.00048828125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 33104,
+        "rms": 0.012424525990584995,
+        "samplePeak": 0.177520751953125,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -14.899868590197634,
+        "truePeakLinear": 0.17988981306552887,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": 0.042984969385071195,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -14.899868590197634,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -14.799622853146353,
+          "targetLinear": 0.1819779872894287
+        },
+        "truePeakDbtp": -14.799622853146353,
+        "truePeakLinear": 0.1819779872894287
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 0.00010986379252599348,
+        "durationSec": 0.09383219954648526,
+        "firstFrame": [
+          0.0014474954223260283,
+          0.001589395571500063
+        ],
+        "frames": 4138,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.00005555357347475365,
+          0.00031168657005764544
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 33104,
+        "rms": 0.012486165221473331,
+        "samplePeak": 0.17912819981575012,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -14.799622853146353,
+        "truePeakLinear": 0.1819779872894287,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/click1.wav",
+      "sourceHash": "359c8c98ecd48368f45b84d3a9b9d7e68cf3ac2fefcdbf32367b8482da76c9c7",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.00012321343106195626,
+        "durationSec": 0.09383219954648526,
+        "firstFrame": [
+          0.0023193359375,
+          0.001251220703125
+        ],
+        "frames": 4138,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.000091552734375,
+          0.00048828125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 33104,
+        "rms": 0.012424525990584995,
+        "samplePeak": 0.177520751953125,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -14.899868590197634,
+        "truePeakLinear": 0.17988981306552887,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/3abfb6907f82895e521fea7632e0cc03618198f969ae7b8db2c0d6b375f6e797.opus",
+      "targetBytes": 2870,
+      "targetHash": "3abfb6907f82895e521fea7632e0cc03618198f969ae7b8db2c0d6b375f6e797",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-0.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "912950816",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": -0.0001873205695528631,
+        "durationSec": 0.055736961451247166,
+        "firstFrame": [
+          0.00103759765625,
+          0.000946044921875
+        ],
+        "frames": 2458,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.00537109375,
+          -0.007293701171875
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 19664,
+        "rms": 0.015651000250825893,
+        "samplePeak": 0.098175048828125,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -20.10582895573025,
+        "truePeakLinear": 0.09878899157047272,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": 0.029949861791486194,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -20.10582895573025,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -20.175108261299183,
+          "targetLinear": 0.09800417721271515
+        },
+        "truePeakDbtp": -20.175108261299183,
+        "truePeakLinear": 0.09800417721271515
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": -0.00027965965354056853,
+        "durationSec": 0.055736961451247166,
+        "firstFrame": [
+          0.0006819517002440989,
+          0.0009434892563149333
+        ],
+        "frames": 2458,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.005163558758795261,
+          -0.008127786219120026
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 19664,
+        "rms": 0.015705059694957602,
+        "samplePeak": 0.09767541289329529,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -20.175108261299183,
+        "truePeakLinear": 0.09800417721271515,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/click2.wav",
+      "sourceHash": "366a86202b215395eb9bb7376da4200453a0fb6751884e338a9e720f036fce0a",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -0.0001873205695528631,
+        "durationSec": 0.055736961451247166,
+        "firstFrame": [
+          0.00103759765625,
+          0.000946044921875
+        ],
+        "frames": 2458,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.00537109375,
+          -0.007293701171875
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 19664,
+        "rms": 0.015651000250825893,
+        "samplePeak": 0.098175048828125,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -20.10582895573025,
+        "truePeakLinear": 0.09878899157047272,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/df9f4002300b6e07a83423eb622955c085aaf69b2ef93c44269f498943636c2d.opus",
+      "targetBytes": 2409,
+      "targetHash": "df9f4002300b6e07a83423eb622955c085aaf69b2ef93c44269f498943636c2d",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-1.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "2521420013",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": 0.00030246864152161753,
+        "durationSec": 0.08614512471655329,
+        "firstFrame": [
+          -0.000030517578125,
+          0.002593994140625
+        ],
+        "frames": 3799,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.00030517578125,
+          -0.000274658203125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 30392,
+        "rms": 0.03228530274027228,
+        "samplePeak": 0.7130126953125,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -2.5931871699016726,
+        "truePeakLinear": 0.7418919205665588,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": 0.034049121201935637,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -2.5931871699016726,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -2.6858273827363317,
+          "targetLinear": 0.7340212464332581
+        },
+        "truePeakDbtp": -2.6858273827363317,
+        "truePeakLinear": 0.7340212464332581
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 0.00006503567558330485,
+        "durationSec": 0.08614512471655329,
+        "firstFrame": [
+          0.00030721284565515816,
+          0.0021715254988521338
+        ],
+        "frames": 3799,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.00018865348829422146,
+          -0.0004211239574942738
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 30392,
+        "rms": 0.032412111124732156,
+        "samplePeak": 0.7058475017547607,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -2.6858273827363317,
+        "truePeakLinear": 0.7340212464332581,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/click3.wav",
+      "sourceHash": "9649d0ed86f2129e39568922eda43da25c287ca0d2905328ecddbd70d11fbb34",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.00030246864152161753,
+        "durationSec": 0.08614512471655329,
+        "firstFrame": [
+          -0.000030517578125,
+          0.002593994140625
+        ],
+        "frames": 3799,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.00030517578125,
+          -0.000274658203125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 30392,
+        "rms": 0.03228530274027228,
+        "samplePeak": 0.7130126953125,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -2.5931871699016726,
+        "truePeakLinear": 0.7418919205665588,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/c638c526a85b8b8ee180d578d7ee5f2f1e10431a2b427a37cf93060c6d80584b.opus",
+      "targetBytes": 2884,
+      "targetHash": "c638c526a85b8b8ee180d578d7ee5f2f1e10431a2b427a37cf93060c6d80584b",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-2.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "4172917971",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": 1.9890414047951583e-7,
+        "durationSec": 0.03653061224489796,
+        "firstFrame": [
+          -0.000274658203125,
+          -0.000091552734375
+        ],
+        "frames": 1611,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.000701904296875,
+          -0.00079345703125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 12888,
+        "rms": 0.003940299680954215,
+        "samplePeak": 0.03033447265625,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -30.16604738493371,
+        "truePeakLinear": 0.031023988500237465,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": 0.03305028271192595,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -30.16604738493371,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -29.742181367454545,
+          "targetLinear": 0.03257548809051514
+        },
+        "truePeakDbtp": -29.742181367454545,
+        "truePeakLinear": 0.03257548809051514
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 5.983968631003612e-7,
+        "durationSec": 0.03653061224489796,
+        "firstFrame": [
+          0.000125788152217865,
+          0.00008132814400596544
+        ],
+        "frames": 1611,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.0008616447448730469,
+          -0.0010892469435930252
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 12888,
+        "rms": 0.003955321296558282,
+        "samplePeak": 0.03117988631129265,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -29.742181367454545,
+        "truePeakLinear": 0.03257548809051514,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/click4.wav",
+      "sourceHash": "f8b9acd3bc8cd01f2f3328b8705265ed035d76b008c791d5f4b51d412ce0def4",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.9890414047951583e-7,
+        "durationSec": 0.03653061224489796,
+        "firstFrame": [
+          -0.000274658203125,
+          -0.000091552734375
+        ],
+        "frames": 1611,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.000701904296875,
+          -0.00079345703125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 12888,
+        "rms": 0.003940299680954215,
+        "samplePeak": 0.03033447265625,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -30.16604738493371,
+        "truePeakLinear": 0.031023988500237465,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/6e82eed74405f14625dddb370015442e705af796dd75ef90b2ccbea73d75625f.opus",
+      "targetBytes": 2206,
+      "targetHash": "6e82eed74405f14625dddb370015442e705af796dd75ef90b2ccbea73d75625f",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-3.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "1710383368",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": -7.672620562588527e-7,
+        "durationSec": 0.03201814058956916,
+        "firstFrame": [
+          -0.0001220703125,
+          0.000213623046875
+        ],
+        "frames": 1412,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.000213623046875,
+          0.0001220703125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 11296,
+        "rms": 0.004283941899249315,
+        "samplePeak": 0.0330810546875,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -29.502137080689312,
+        "truePeakLinear": 0.033488303422927856,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": 0.0013730686008945857,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -29.502137080689312,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -29.478842545724685,
+          "targetLinear": 0.033578235656023026
+        },
+        "truePeakDbtp": -29.478842545724685,
+        "truePeakLinear": 0.033578235656023026
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": -8.40831293613801e-7,
+        "durationSec": 0.03201814058956916,
+        "firstFrame": [
+          -0.0003025377809535712,
+          0.00020871956076007336
+        ],
+        "frames": 1412,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.0005955969099886715,
+          0.00004155435090069659
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 11296,
+        "rms": 0.004284619159876084,
+        "samplePeak": 0.033179983496665955,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -29.478842545724685,
+        "truePeakLinear": 0.033578235656023026,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/click5.wav",
+      "sourceHash": "65f261088ac9902c0c1aa125a26fc6115eb77f015475d7df97cb089e5811fef5",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -7.672620562588527e-7,
+        "durationSec": 0.03201814058956916,
+        "firstFrame": [
+          -0.0001220703125,
+          0.000213623046875
+        ],
+        "frames": 1412,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.000213623046875,
+          0.0001220703125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 11296,
+        "rms": 0.004283941899249315,
+        "samplePeak": 0.0330810546875,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -29.502137080689312,
+        "truePeakLinear": 0.033488303422927856,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/27a3b42e912baa69a55acbfddc8cd97bd407c28d432e4ac301eb042c437d8e18.opus",
+      "targetBytes": 1844,
+      "targetHash": "27a3b42e912baa69a55acbfddc8cd97bd407c28d432e4ac301eb042c437d8e18",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-4.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "3598979891",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": -5.828414462375859e-9,
+        "durationSec": 0.059365079365079364,
+        "firstFrame": [
+          -0.000091552734375,
+          -0.000457763671875
+        ],
+        "frames": 2618,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.000091552734375,
+          -0.000091552734375
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 20944,
+        "rms": 0.0018712206625205753,
+        "samplePeak": 0.027374267578125,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -30.70962464665442,
+        "truePeakLinear": 0.02914196066558361,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": 0.036986684424622225,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -30.70962464665442,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -30.71998807044193,
+          "targetLinear": 0.029107211157679558
+        },
+        "truePeakDbtp": -30.71998807044193,
+        "truePeakLinear": 0.029107211157679558
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 6.260980475738431e-8,
+        "durationSec": 0.059365079365079364,
+        "firstFrame": [
+          0.000030756869819015265,
+          -0.00010690386989153922
+        ],
+        "frames": 2618,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.00009563750063534826,
+          -0.00010182872938457876
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 20944,
+        "rms": 0.0018792057760388062,
+        "samplePeak": 0.027611056342720985,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -30.71998807044193,
+        "truePeakLinear": 0.029107211157679558,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/mouseclick1.wav",
+      "sourceHash": "d6841333ded83887f69d0cf1ef67e9f7204be6b3489490df5264a652fd00666b",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": -5.828414462375859e-9,
+        "durationSec": 0.059365079365079364,
+        "firstFrame": [
+          -0.000091552734375,
+          -0.000457763671875
+        ],
+        "frames": 2618,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.000091552734375,
+          -0.000091552734375
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 20944,
+        "rms": 0.0018712206625205753,
+        "samplePeak": 0.027374267578125,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -30.70962464665442,
+        "truePeakLinear": 0.02914196066558361,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/db2b10de5c161e45754f0c17b1623de664288d769c18919384f874dcd80a7e4b.opus",
+      "targetBytes": 2520,
+      "targetHash": "db2b10de5c161e45754f0c17b1623de664288d769c18919384f874dcd80a7e4b",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-5.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "4211612634",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": 7.444425672515714e-7,
+        "durationSec": 0.22727891156462585,
+        "firstFrame": [
+          0.003204345703125,
+          0.000579833984375
+        ],
+        "frames": 10023,
+        "integratedLufs": null,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 80184,
+        "rms": 0.004852382955663552,
+        "samplePeak": 0.087554931640625,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -21.09617897850724,
+        "truePeakLinear": 0.08814365416765213,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": 0.009324951419280579,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -21.09617897850724,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -21.06286774994036,
+          "targetLinear": 0.0884823426604271
+        },
+        "truePeakDbtp": -21.06286774994036,
+        "truePeakLinear": 0.0884823426604271
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 1.735908430931478e-7,
+        "durationSec": 0.22727891156462585,
+        "firstFrame": [
+          0.0025431979447603226,
+          0.0011772430734708905
+        ],
+        "frames": 10023,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.00000799159079178935,
+          -4.249409357726108e-8
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 80184,
+        "rms": 0.004857595148609871,
+        "samplePeak": 0.08838234096765518,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -21.06286774994036,
+        "truePeakLinear": 0.0884823426604271,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/rollover1.wav",
+      "sourceHash": "fb081bdae3e97522d4526e7f914bf7755cb2a1f963596c1808f6c2a6964aaf8a",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 7.444425672515714e-7,
+        "durationSec": 0.22727891156462585,
+        "firstFrame": [
+          0.003204345703125,
+          0.000579833984375
+        ],
+        "frames": 10023,
+        "integratedLufs": null,
+        "lastFrame": [
+          0,
+          0
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 80184,
+        "rms": 0.004852382955663552,
+        "samplePeak": 0.087554931640625,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -21.09617897850724,
+        "truePeakLinear": 0.08814365416765213,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/e6995a2a5f201bb6f184d52fbffa16588ee2bbf645b5115c2a64c7525c7db6dc.opus",
+      "targetBytes": 4268,
+      "targetHash": "e6995a2a5f201bb6f184d52fbffa16588ee2bbf645b5115c2a64c7525c7db6dc",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-6.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "3108832710",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": 0.00003214727474164359,
+        "durationSec": 0.057324263038548755,
+        "firstFrame": [
+          0.00006103515625,
+          0.000274658203125
+        ],
+        "frames": 2528,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.00201416015625,
+          0.0009765625
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 20224,
+        "rms": 0.009316846386063676,
+        "samplePeak": 0.13677978515625,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -17.256300531841347,
+        "truePeakLinear": 0.13714657723903656,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": 0.053757184716268364,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -17.256300531841347,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -17.00297112824486,
+          "targetLinear": 0.14120544493198395
+        },
+        "truePeakDbtp": -17.00297112824486,
+        "truePeakLinear": 0.14120544493198395
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 0.000005338310873033665,
+        "durationSec": 0.057324263038548755,
+        "firstFrame": [
+          0.00017985240265261382,
+          0.0002164732140954584
+        ],
+        "frames": 2528,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.0021997434087097645,
+          0.0011360312346369028
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 20224,
+        "rms": 0.009374687382667387,
+        "samplePeak": 0.14050352573394775,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -17.00297112824486,
+        "truePeakLinear": 0.14120544493198395,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/rollover2.wav",
+      "sourceHash": "b94d05c654435c46f331a43447ca70dc77647ddcd4a82d66ada5bbc12b766d06",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.00003214727474164359,
+        "durationSec": 0.057324263038548755,
+        "firstFrame": [
+          0.00006103515625,
+          0.000274658203125
+        ],
+        "frames": 2528,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.00201416015625,
+          0.0009765625
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 20224,
+        "rms": 0.009316846386063676,
+        "samplePeak": 0.13677978515625,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -17.256300531841347,
+        "truePeakLinear": 0.13714657723903656,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/7d328688673378d83e9e597c3baa9c740bf8ae8957f8139d0c79c662050a02cf.opus",
+      "targetBytes": 2359,
+      "targetHash": "7d328688673378d83e9e597c3baa9c740bf8ae8957f8139d0c79c662050a02cf",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-7.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "2155499096",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": 0.000028145874982104876,
+        "durationSec": 0.06929705215419502,
+        "firstFrame": [
+          0.001373291015625,
+          0.000579833984375
+        ],
+        "frames": 3056,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.00054931640625,
+          -0.00048828125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 24448,
+        "rms": 0.006066981478675695,
+        "samplePeak": 0.0360107421875,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -28.466701075636777,
+        "truePeakLinear": 0.03772810101509094,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": -0.07304675822222399,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -28.466701075636777,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -28.83186911624723,
+          "targetLinear": 0.03617483377456665
+        },
+        "truePeakDbtp": -28.83186911624723,
+        "truePeakLinear": 0.03617483377456665
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 0.000014658626465435228,
+        "durationSec": 0.06929705215419502,
+        "firstFrame": [
+          0.0010655205696821213,
+          0.0009135457221418619
+        ],
+        "frames": 3056,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.00009552205301588401,
+          -0.00022668590827379376
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 24448,
+        "rms": 0.0060161732072329804,
+        "samplePeak": 0.03503493592143059,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -28.83186911624723,
+        "truePeakLinear": 0.03617483377456665,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/rollover3.wav",
+      "sourceHash": "807a4e586f1a61e63c8f07d3dc4bc311b00ed824da1ebb810e70819429607ba0",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0.000028145874982104876,
+        "durationSec": 0.06929705215419502,
+        "firstFrame": [
+          0.001373291015625,
+          0.000579833984375
+        ],
+        "frames": 3056,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.00054931640625,
+          -0.00048828125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 24448,
+        "rms": 0.006066981478675695,
+        "samplePeak": 0.0360107421875,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -28.466701075636777,
+        "truePeakLinear": 0.03772810101509094,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/5e56bb512638a621f7abd009b064d358209cf20c63bffc5244aa37a35fe337b1.opus",
+      "targetBytes": 2395,
+      "targetHash": "5e56bb512638a621f7abd009b064d358209cf20c63bffc5244aa37a35fe337b1",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-8.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "2233790044",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": 1.4183483132025508e-7,
+        "durationSec": 0.3146938775510204,
+        "firstFrame": [
+          0,
+          -0.000030517578125
+        ],
+        "frames": 13878,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.000030517578125,
+          0
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 111024,
+        "rms": 0.03207423511902013,
+        "samplePeak": 0.533721923828125,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -4.446214810606702,
+        "truePeakLinear": 0.5993620753288269,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": -0.07599062379085206,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -4.446214810606702,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -4.358837455415348,
+          "targetLinear": 0.6054219007492065
+        },
+        "truePeakDbtp": -4.358837455415348,
+        "truePeakLinear": 0.6054219007492065
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 0.0000038144123797596733,
+        "durationSec": 0.3146938775510204,
+        "firstFrame": [
+          0.00001072553095582407,
+          -0.000007634882422280498
+        ],
+        "frames": 13878,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.000025641937099862844,
+          -0.000031194547773338854
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 111024,
+        "rms": 0.03179484976836082,
+        "samplePeak": 0.5685628652572632,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -4.358837455415348,
+        "truePeakLinear": 0.6054219007492065,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/switch1.wav",
+      "sourceHash": "8524ee5cb3f9d636edad7d82c9fedc0399ec0d4a2b4bead49827d3e06dac01b6",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 1.4183483132025508e-7,
+        "durationSec": 0.3146938775510204,
+        "firstFrame": [
+          0,
+          -0.000030517578125
+        ],
+        "frames": 13878,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.000030517578125,
+          0
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 111024,
+        "rms": 0.03207423511902013,
+        "samplePeak": 0.533721923828125,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -4.446214810606702,
+        "truePeakLinear": 0.5993620753288269,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/093924fdd3e7663209a0876a6348f12822d886d1bf74569aa359cda6ecdc5c61.opus",
+      "targetBytes": 5641,
+      "targetHash": "093924fdd3e7663209a0876a6348f12822d886d1bf74569aa359cda6ecdc5c61",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-9.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "2842581947",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": 4.191015535591669e-8,
+        "durationSec": 0.2972108843537415,
+        "firstFrame": [
+          -0.000030517578125,
+          0.000030517578125
+        ],
+        "frames": 13107,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.000030517578125,
+          -0.000030517578125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 104856,
+        "rms": 0.022471338379997152,
+        "samplePeak": 0.551666259765625,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -5.166471538742506,
+        "truePeakLinear": 0.551666259765625,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": -0.02239522565462072,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -5.166471538742506,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -5.194098786668748,
+          "targetLinear": 0.5499143600463867
+        },
+        "truePeakDbtp": -5.194098786668748,
+        "truePeakLinear": 0.5499143600463867
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": -3.886869695231074e-7,
+        "durationSec": 0.2972108843537415,
+        "firstFrame": [
+          -0.000011738643479475286,
+          0.000018000549971475266
+        ],
+        "frames": 13107,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.000034192704333690926,
+          -0.000024696568289073184
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 104856,
+        "rms": 0.02241347413179226,
+        "samplePeak": 0.5381007194519043,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -5.194098786668748,
+        "truePeakLinear": 0.5499143600463867,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/switch2.wav",
+      "sourceHash": "a96e5bbb98f507c2ee7fde867f1ddc10876b1578649a81ceb7e0d003faf6dfd5",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 4.191015535591669e-8,
+        "durationSec": 0.2972108843537415,
+        "firstFrame": [
+          -0.000030517578125,
+          0.000030517578125
+        ],
+        "frames": 13107,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.000030517578125,
+          -0.000030517578125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 104856,
+        "rms": 0.022471338379997152,
+        "samplePeak": 0.551666259765625,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -5.166471538742506,
+        "truePeakLinear": 0.551666259765625,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/59e4db49d1539b44db3b692e248b4f119eddae16934c0657da61563282b2c194.opus",
+      "targetBytes": 5530,
+      "targetHash": "59e4db49d1539b44db3b692e248b4f119eddae16934c0657da61563282b2c194",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-10.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 96,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 96,
+        "serial": "2003982292",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": 8.48181715536409e-9,
+        "durationSec": 0.36714285714285716,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 16191,
+        "integratedLufs": null,
+        "lastFrame": [
+          0,
+          -0.000030517578125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 129528,
+        "rms": 0.035450865252744636,
+        "samplePeak": 0.605194091796875,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -3.162100930391615,
+        "truePeakLinear": 0.6948562264442444,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": -0.004786626740816783,
+      "licenseRef": "kenney-ui-cc0",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -3.162100930391615,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -3.094104092778303,
+          "targetLinear": 0.7003172039985657
+        },
+        "truePeakDbtp": -3.094104092778303,
+        "truePeakLinear": 0.7003172039985657
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": 0.0000033293846947326196,
+        "durationSec": 0.36714285714285716,
+        "firstFrame": [
+          0.000013267450412968174,
+          -0.0000023649879494769266
+        ],
+        "frames": 16191,
+        "integratedLufs": null,
+        "lastFrame": [
+          0.0000022030108084436506,
+          -0.00003833378286799416
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 129528,
+        "rms": 0.035431334344709166,
+        "samplePeak": 0.6491386890411377,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -3.094104092778303,
+        "truePeakLinear": 0.7003172039985657,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/kenney/switch3.wav",
+      "sourceHash": "777257d4d750853fc6c9581c69bf07fac2526c542e29238123ad2fcbc1287cb9",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 8.48181715536409e-9,
+        "durationSec": 0.36714285714285716,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 16191,
+        "integratedLufs": null,
+        "lastFrame": [
+          0,
+          -0.000030517578125
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 129528,
+        "rms": 0.035450865252744636,
+        "samplePeak": 0.605194091796875,
+        "sampleRateHz": 44100,
+        "truePeakDbtp": -3.162100930391615,
+        "truePeakLinear": 0.6948562264442444,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/7e12bfb4445f5bdd82479b709b9601d2395db1d7b2ebac67280dd7864e241d3b.opus",
+      "targetBytes": 6012,
+      "targetHash": "7e12bfb4445f5bdd82479b709b9601d2395db1d7b2ebac67280dd7864e241d3b",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-11.wav"
+    },
+    {
+      "codec": "opus",
+      "encoder": {
+        "bitrateKbps": 128,
+        "complexity": 10,
+        "discardComments": true,
+        "effectiveBitrateKbps": 128,
+        "serial": "2926195827",
+        "toolchain": {
+          "binaries": {
+            "opusdec": "a8ad538c3c906a69e27dffbe64b9b0961c32171cac952b76f630f22d8b3569ef",
+            "opusenc": "2c56c9b5122cf01ed412506095f0637a5a53779742c56c229eb267d52dce1f40"
+          },
+          "configured": "static libraries; opusfile HTTP disabled; FLAC via Rust; no third-party DLLs in Web output",
+          "host": {
+            "arch": "arm64",
+            "os": "darwin"
+          },
+          "lockSha256": "a7bb0a3fc4cfe02aa7502a5a990aaef1652586247d334f7f705f6473364e7e61",
+          "versions": {
+            "opusdec": "opusdec opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation",
+            "opusenc": "opusenc opus-tools 0.2 (using libopus 1.6.1)\nCopyright (C) 2008-2018 Xiph.Org Foundation"
+          }
+        },
+        "vbr": true
+      },
+      "inputPcm": {
+        "channels": 2,
+        "dcOffset": 0,
+        "durationSec": 0.2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 9600,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.031402587890625,
+          -0.04705810546875
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 76800,
+        "rms": 0.35354342263088806,
+        "samplePeak": 0.5,
+        "sampleRateHz": 48000,
+        "truePeakDbtp": -6.015533953743701,
+        "truePeakLinear": 0.5002917051315308,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": 0.002570650349180829,
+      "licenseRef": "internal-synthetic",
+      "loopBoundaryAbsoluteDelta": null,
+      "loopFrames": null,
+      "mime": "audio/ogg; codecs=opus",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -6.015533953743701,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -5.802069884188925,
+          "targetLinear": 0.5127391815185547
+        },
+        "truePeakDbtp": -5.802069884188925,
+        "truePeakLinear": 0.5127391815185547
+      },
+      "referencePcm": {
+        "channels": 2,
+        "dcOffset": -0.0006778644343406389,
+        "durationSec": 0.2,
+        "firstFrame": [
+          -0.0023049127776175737,
+          -0.0041365050710737705
+        ],
+        "frames": 9600,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.028454801067709923,
+          -0.0425051674246788
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 76800,
+        "rms": 0.3536480717874251,
+        "samplePeak": 0.5124886631965637,
+        "sampleRateHz": 48000,
+        "truePeakDbtp": -5.802069884188925,
+        "truePeakLinear": 0.5127391815185547,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/stereo.wav",
+      "sourceHash": "ae6a3473ac8405f963744536e21b5fb71468927ecae446a654f32d98b6426ef6",
+      "sourcePcm": {
+        "channels": 2,
+        "dcOffset": 0,
+        "durationSec": 0.2,
+        "firstFrame": [
+          0,
+          0
+        ],
+        "frames": 9600,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.031402587890625,
+          -0.04705810546875
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 76800,
+        "rms": 0.35354342263088806,
+        "samplePeak": 0.5,
+        "sampleRateHz": 48000,
+        "truePeakDbtp": -6.015533953743701,
+        "truePeakLinear": 0.5002917051315308,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/2b2dfa4fd3e2683e4f6d27e1446f9d2149696e895095609daa90ceff9635a8d6.opus",
+      "targetBytes": 6041,
+      "targetHash": "2b2dfa4fd3e2683e4f6d27e1446f9d2149696e895095609daa90ceff9635a8d6",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-12.wav"
+    },
+    {
+      "codec": "pcm",
+      "encoder": {
+        "format": "float32 PCM",
+        "name": "hound",
+        "reason": "lossless or sensitive short loop exception",
+        "version": "3.5.1"
+      },
+      "inputPcm": {
+        "channels": 1,
+        "dcOffset": 0,
+        "durationSec": 0.1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 4800,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.062652587890625
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 19200,
+        "rms": 0.3535410661131247,
+        "samplePeak": 0.498992919921875,
+        "sampleRateHz": 48000,
+        "truePeakDbtp": -6.015241100375816,
+        "truePeakLinear": 0.5003085732460022,
+        "truePeakMeasured": true
+      },
+      "levelDeltaDb": 0,
+      "licenseRef": "internal-synthetic",
+      "loopBoundaryAbsoluteDelta": [
+        0.062652587890625
+      ],
+      "loopFrames": {
+        "endFrame": 4800,
+        "startFrame": 0
+      },
+      "mime": "audio/wav",
+      "qc": {
+        "bandwidth": "PENDING browser/spectral review",
+        "finitePcm": true,
+        "humanListening": "PENDING",
+        "integratedLufs": null,
+        "loudnessRangeLu": null,
+        "metadataMatch": true,
+        "reviewer": null,
+        "targetSamplePeakBelowFullScale": true,
+        "targetTruePeakBelowFullScale": true,
+        "truePeak": {
+          "measured": true,
+          "sourceDbtp": -6.015241100375816,
+          "sourceMeasured": true,
+          "standard": "ITU-R BS.1770 via ebur128",
+          "targetDbtp": -6.015241100375816,
+          "targetLinear": 0.5003085732460022
+        },
+        "truePeakDbtp": -6.015241100375816,
+        "truePeakLinear": 0.5003085732460022
+      },
+      "referencePcm": {
+        "channels": 1,
+        "dcOffset": 0,
+        "durationSec": 0.1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 4800,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.062652587890625
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 19200,
+        "rms": 0.3535410661131247,
+        "samplePeak": 0.498992919921875,
+        "sampleRateHz": 48000,
+        "truePeakDbtp": -6.015241100375816,
+        "truePeakLinear": 0.5003085732460022,
+        "truePeakMeasured": true
+      },
+      "schemaVersion": 1,
+      "source": "tests/audio-golden/loop.wav",
+      "sourceHash": "4bfa505bffb582de3326fde15f8a1009def533b2359a17160fc4efc19fadf046",
+      "sourcePcm": {
+        "channels": 1,
+        "dcOffset": 0,
+        "durationSec": 0.1,
+        "firstFrame": [
+          0
+        ],
+        "frames": 4800,
+        "integratedLufs": null,
+        "lastFrame": [
+          -0.062652587890625
+        ],
+        "loudnessRangeLu": null,
+        "pcmBytes": 19200,
+        "rms": 0.3535410661131247,
+        "samplePeak": 0.498992919921875,
+        "sampleRateHz": 48000,
+        "truePeakDbtp": -6.015241100375816,
+        "truePeakLinear": 0.5003085732460022,
+        "truePeakMeasured": true
+      },
+      "target": ".tools/media-golden/354ed876c2ad0a50221fb18ae681cc6d31ece2bd1cb79c97baf6d4c78bafbb95.wav",
+      "targetBytes": 19268,
+      "targetHash": "354ed876c2ad0a50221fb18ae681cc6d31ece2bd1cb79c97baf6d4c78bafbb95",
+      "trimFrames": null,
+      "auditionSourceUrl": "source-13.wav"
+    }
+  ],
+  "reproducibility": "PASS same host and pinned toolchain; no arbitrary cross-platform promise",
+  "humanListening": "PENDING",
+  "physicalDevices": "NOT RUN"
+}

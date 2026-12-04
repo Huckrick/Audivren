@@ -1,0 +1,120 @@
+{
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourcePage": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+  "download": "https://opengameart.org/sites/default/files/UI_SFX_Set.zip",
+  "archiveSha256": "66026b9e39859b85964dbb3ee7a2d1fc46a6a406bb3e97c8b0defee0e25fb369",
+  "checkedAt": "2026-11-30",
+  "modifications": "none; selected original lossless WAV files",
+  "files": [
+    {
+      "file": "click1.wav",
+      "bytes": 16596,
+      "sha256": "359c8c98ecd48368f45b84d3a9b9d7e68cf3ac2fefcdbf32367b8482da76c9c7",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 4138,
+      "bitsPerSample": 16
+    },
+    {
+      "file": "click2.wav",
+      "bytes": 9876,
+      "sha256": "366a86202b215395eb9bb7376da4200453a0fb6751884e338a9e720f036fce0a",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 2458,
+      "bitsPerSample": 16
+    },
+    {
+      "file": "click3.wav",
+      "bytes": 15240,
+      "sha256": "9649d0ed86f2129e39568922eda43da25c287ca0d2905328ecddbd70d11fbb34",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 3799,
+      "bitsPerSample": 16
+    },
+    {
+      "file": "click4.wav",
+      "bytes": 6488,
+      "sha256": "f8b9acd3bc8cd01f2f3328b8705265ed035d76b008c791d5f4b51d412ce0def4",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 1611,
+      "bitsPerSample": 16
+    },
+    {
+      "file": "click5.wav",
+      "bytes": 5692,
+      "sha256": "65f261088ac9902c0c1aa125a26fc6115eb77f015475d7df97cb089e5811fef5",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 1412,
+      "bitsPerSample": 16
+    },
+    {
+      "file": "mouseclick1.wav",
+      "bytes": 10516,
+      "sha256": "d6841333ded83887f69d0cf1ef67e9f7204be6b3489490df5264a652fd00666b",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 2618,
+      "bitsPerSample": 16
+    },
+    {
+      "file": "rollover1.wav",
+      "bytes": 40136,
+      "sha256": "fb081bdae3e97522d4526e7f914bf7755cb2a1f963596c1808f6c2a6964aaf8a",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 10023,
+      "bitsPerSample": 16
+    },
+    {
+      "file": "rollover2.wav",
+      "bytes": 10156,
+      "sha256": "b94d05c654435c46f331a43447ca70dc77647ddcd4a82d66ada5bbc12b766d06",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 2528,
+      "bitsPerSample": 16
+    },
+    {
+      "file": "rollover3.wav",
+      "bytes": 12268,
+      "sha256": "807a4e586f1a61e63c8f07d3dc4bc311b00ed824da1ebb810e70819429607ba0",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 3056,
+      "bitsPerSample": 16
+    },
+    {
+      "file": "switch1.wav",
+      "bytes": 55556,
+      "sha256": "8524ee5cb3f9d636edad7d82c9fedc0399ec0d4a2b4bead49827d3e06dac01b6",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 13878,
+      "bitsPerSample": 16
+    },
+    {
+      "file": "switch2.wav",
+      "bytes": 52472,
+      "sha256": "a96e5bbb98f507c2ee7fde867f1ddc10876b1578649a81ceb7e0d003faf6dfd5",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 13107,
+      "bitsPerSample": 16
+    },
+    {
+      "file": "switch3.wav",
+      "bytes": 64808,
+      "sha256": "777257d4d750853fc6c9581c69bf07fac2526c542e29238123ad2fcbc1287cb9",
+      "channels": 2,
+      "sampleRateHz": 44100,
+      "frames": 16191,
+      "bitsPerSample": 16
+    }
+  ]
+}

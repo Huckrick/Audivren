@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "projectId": "00000000-0000-4000-8000-000000001000",
+  "settings": {
+    "sampleRateHz": 48000,
+    "maxContainerDepth": 16
+  },
+  "workUnits": [],
+  "sounds": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000010",
+      "type": "single",
+      "assetId": "00000000-0000-4000-8000-000000000001",
+      "gainDb": -2,
+      "pitchSemitones": 0
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000011",
+      "type": "single",
+      "assetId": "00000000-0000-4000-8000-000000000002",
+      "gainDb": -3,
+      "pitchSemitones": 0
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000012",
+      "type": "switch",
+      "parameterId": "00000000-0000-4000-8000-000000000041",
+      "branches": [
+        {
+          "value": "bright",
+          "soundId": "00000000-0000-4000-8000-000000000010"
+        },
+        {
+          "value": "wide",
+          "soundId": "00000000-0000-4000-8000-000000000011"
+        }
+      ],
+      "gainDb": 0,
+      "pitchSemitones": 0
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000013",
+      "type": "layer",
+      "children": [
+        "00000000-0000-4000-8000-000000000010",
+        "00000000-0000-4000-8000-000000000011"
+      ],
+      "gainDb": -4,
+      "pitchSemitones": 0,
+      "bindings": [
+        {
+          "parameterId": "00000000-0000-4000-8000-000000000040",
+          "target": "gain"
+        },
+        {
+          "parameterId": "00000000-0000-4000-8000-000000000042",
+          "target": "filter"
+        }
+      ]
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000014",
+      "type": "single",
+      "assetId": "00000000-0000-4000-8000-000000000003",
+      "gainDb": -4,
+      "pitchSemitones": 0,
+      "bindings": [
+        {
+          "parameterId": "00000000-0000-4000-8000-000000000040",
+          "target": "gain"
+        },
+        {
+          "parameterId": "00000000-0000-4000-8000-000000000042",
+          "target": "filter"
+        }
+      ]
+    }
+  ],
+  "params": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000040",
+      "name": "Intensity",
+      "type": "rtpc",
+      "scope": "global",
+      "default": 0.8,
+      "range": {
+        "min": 0,
+        "max": 1
+      },
+      "unit": "ratio",
+      "curve": [
+        {
+          "input": 0,
+          "output": -18
+        },
+        {
+          "input": 1,
+          "output": 0
+        }
+      ],
+      "smoothingMs": 40
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000041",
+      "name": "Material",
+      "type": "switch",
+      "scope": "emitter",
+      "smoothingMs": 0,
+      "default": "bright",
+      "values": [
+        "bright",
+        "wide"
+      ]
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000042",
+      "name": "FilterHz",
+      "type": "rtpc",
+      "scope": "global",
+      "default": 11300,
+      "range": {
+        "min": 500,
+        "max": 14000
+      },
+      "unit": "Hz",
+      "curve": [
+        {
+          "input": 500,
+          "output": 500
+        },
+        {
+          "input": 14000,
+          "output": 14000
+        }
+      ],
+      "smoothingMs": 40
+    }
+  ],
+  "events": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000020",
+      "uniqueName": "sfx.impact",
+      "actions": [
+        {
+          "op": "play",
+          "soundId": "00000000-0000-4000-8000-000000000012"
+        }
+      ],
+      "busId": "00000000-0000-4000-8000-000000000031",
+      "priority": 60,
+      "maxInstances": 8,
+      "cooldownMs": 25
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000021",
+      "uniqueName": "sfx.layer",
+      "actions": [
+        {
+          "op": "play",
+          "soundId": "00000000-0000-4000-8000-000000000013"
+        }
+      ],
+      "busId": "00000000-0000-4000-8000-000000000031",
+      "priority": 55,
+      "maxInstances": 4,
+      "cooldownMs": 40
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000022",
+      "uniqueName": "sfx.drone_3d",
+      "actions": [
+        {
+          "op": "play",
+          "soundId": "00000000-0000-4000-8000-000000000014",
+          "loop": true
+        }
+      ],
+      "busId": "00000000-0000-4000-8000-000000000031",
+      "priority": 80,
+      "maxInstances": 1,
+      "cooldownMs": 0
+    }
+  ],
+  "buses": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000030",
+      "name": "Master",
+      "parentId": null,
+      "gainDb": 0,
+      "mute": false
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000031",
+      "name": "SFX",
+      "parentId": "00000000-0000-4000-8000-000000000030",
+      "gainDb": 0,
+      "mute": false
+    }
+  ],
+  "assets": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "path": "audio/tone.wav",
+      "sourceHash": "e2cf17bd6666a6f7265b1603b6ff50768b86ba36ea2e71bc4d0a7a98b2767fba",
+      "channels": 1,
+      "frames": 4800,
+      "sampleRateHz": 48000,
+      "loop": null,
+      "loadPolicy": "resident",
+      "playbackMode": "buffer",
+      "qualityClass": "ordinary-sfx",
+      "trimDb": 0,
+      "licenseRef": "golden"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000002",
+      "path": "audio/stereo.wav",
+      "sourceHash": "ae6a3473ac8405f963744536e21b5fb71468927ecae446a654f32d98b6426ef6",
+      "channels": 2,
+      "frames": 9600,
+      "sampleRateHz": 48000,
+      "loop": null,
+      "loadPolicy": "resident",
+      "playbackMode": "buffer",
+      "qualityClass": "ordinary-sfx",
+      "trimDb": 0,
+      "licenseRef": "golden"
+    },
+    {
+      "uuid": "00000000-0000-4000-8000-000000000003",
+      "path": "audio/loop.wav",
+      "sourceHash": "4bfa505bffb582de3326fde15f8a1009def533b2359a17160fc4efc19fadf046",
+      "channels": 1,
+      "frames": 4800,
+      "sampleRateHz": 48000,
+      "loop": {
+        "startFrame": 0,
+        "endFrame": 4800
+      },
+      "loadPolicy": "resident",
+      "playbackMode": "buffer",
+      "qualityClass": "ordinary-sfx",
+      "trimDb": 0,
+      "licenseRef": "golden"
+    }
+  ],
+  "banks": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000050",
+      "name": "showcase",
+      "entryEvents": [
+        "00000000-0000-4000-8000-000000000020",
+        "00000000-0000-4000-8000-000000000021",
+        "00000000-0000-4000-8000-000000000022"
+      ],
+      "dependencies": [],
+      "dynamicKeep": [],
+      "budgetBytes": 4194304,
+      "unloadPolicy": "stop"
+    }
+  ],
+  "licenses": [
+    {
+      "id": "golden",
+      "rights": "redistributable",
+      "name": "Audivren generated Showcase test signals",
+      "source": "tests/audio-golden/sources.json"
+    }
+  ],
+  "registry": {
+    "nextId": 51,
+    "entries": [
+      {
+        "id": 10,
+        "uuid": "00000000-0000-4000-8000-000000000010",
+        "deleted": false
+      },
+      {
+        "id": 11,
+        "uuid": "00000000-0000-4000-8000-000000000011",
+        "deleted": false
+      },
+      {
+        "id": 12,
+        "uuid": "00000000-0000-4000-8000-000000000012",
+        "deleted": false
+      },
+      {
+        "id": 13,
+        "uuid": "00000000-0000-4000-8000-000000000013",
+        "deleted": false
+      },
+      {
+        "id": 14,
+        "uuid": "00000000-0000-4000-8000-000000000014",
+        "deleted": false
+      },
+      {
+        "id": 40,
+        "uuid": "00000000-0000-4000-8000-000000000040",
+        "deleted": false
+      },
+      {
+        "id": 41,
+        "uuid": "00000000-0000-4000-8000-000000000041",
+        "deleted": false
+      },
+      {
+        "id": 42,
+        "uuid": "00000000-0000-4000-8000-000000000042",
+        "deleted": false
+      },
+      {
+        "id": 20,
+        "uuid": "00000000-0000-4000-8000-000000000020",
+        "deleted": false
+      },
+      {
+        "id": 21,
+        "uuid": "00000000-0000-4000-8000-000000000021",
+        "deleted": false
+      },
+      {
+        "id": 22,
+        "uuid": "00000000-0000-4000-8000-000000000022",
+        "deleted": false
+      },
+      {
+        "id": 30,
+        "uuid": "00000000-0000-4000-8000-000000000030",
+        "deleted": false
+      },
+      {
+        "id": 31,
+        "uuid": "00000000-0000-4000-8000-000000000031",
+        "deleted": false
+      },
+      {
+        "id": 1,
+        "uuid": "00000000-0000-4000-8000-000000000001",
+        "deleted": false
+      },
+      {
+        "id": 2,
+        "uuid": "00000000-0000-4000-8000-000000000002",
+        "deleted": false
+      },
+      {
+        "id": 3,
+        "uuid": "00000000-0000-4000-8000-000000000003",
+        "deleted": false
+      },
+      {
+        "id": 50,
+        "uuid": "00000000-0000-4000-8000-000000000050",
+        "deleted": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Audivren · M0 音频验证台</title>
+  <style>
+    :root{color-scheme:dark;font:15px/1.6 system-ui,sans-serif;background:#0b0c0e;color:#e9eaed}body{max-width:960px;margin:40px auto;padding:0 20px}section{border:1px solid #32353b;background:#15171b;border-radius:14px;padding:22px;margin:18px 0}button{font:inherit;border:1px solid #505660;border-radius:8px;padding:9px 16px;color:inherit;background:#282d35;cursor:pointer;margin:4px}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #75b6ff;outline-offset:3px}.primary{background:#eee;color:#111}small,p{color:#b2b8c2}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 ui-monospace,monospace}label{display:block;margin:16px 0}input{vertical-align:middle;width:min(280px,65%)}.status{color:#8bc2ff}a{color:#8bc2ff}
+  </style>
+</head>
+<body>
+  <header><small>ASTRESONIC · M0 验证台 · WP01</small><h1>真实 Buffer 播放</h1><p>这里使用浏览器 Web Audio 节点和测试 WAV，供验证解锁、增益、循环与释放。还没有完成 Studio、生产音质或移动真机验收。</p></header>
+  <section><h2>1. 启用与准备</h2><p>先点击启用，随后加载短测试信号。建议先将系统音量调低。</p><button class="primary" id="enable">启用音频并准备</button><button id="release" disabled>停止并释放全部资源</button><p class="status" id="status" role="status">尚未启用</p></section>
+  <section><h2>2. 播放与混音</h2><button id="tone" disabled>播放短音</button><button id="stereo" disabled>播放立体声</button><button id="loop" disabled>播放循环</button><button id="stop" disabled>淡出停止</button><label>事件总线 <input id="bus" type="range" min="-48" max="0" value="0" disabled><span id="bus-value">0 dB</span></label><label>独立用户音量 <input id="user" type="range" min="-48" max="0" value="-12" disabled><span id="user-value">-12 dB</span></label></section>
+  <section><h2>实际资源台账</h2><output id="metrics">无运行实例</output><p>PCM 是中间件掌握的理论字节数，不等于整个浏览器物理内存。播放成功状态不替代真人听测。</p></section>
+  <footer><p><a href="./three/">WP02 three 空间验证 →</a> · <a href="./qc/">WP03 编码 A/B 听测 →</a> · <a href="./stress/">WP03A 资源压力 →</a> · <a href="./music/">WP03B 长音乐试听 →</a></p><p>Audio powered by Audivren — by Astresonic · 暂定名称<br>短音频为仓库程序生成的测试信号，来源见 <a href="./audio/sources.json">素材清单</a>；A/B 音效为 Kenney CC0 原始 WAV。</p></footer>
+  <script type="module" src="./app.js"></script>
+</body></html>

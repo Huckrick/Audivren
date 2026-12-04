@@ -1,0 +1,18 @@
+[package]
+license.workspace = true
+name = "audivren-studio-app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = "=2.8.0"
+
+[dependencies]
+tauri = "=2.13.0"
+rfd = "=0.18.0"
+audivren-studio = { path = "../../crates/studio" }
+serde_json.workspace = true

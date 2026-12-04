@@ -1,0 +1,91 @@
+{
+  "seed": 123456789,
+  "weights": [
+    1,
+    3,
+    2
+  ],
+  "noRepeat": true,
+  "gainRange": [
+    -3,
+    3
+  ],
+  "pitchRange": [
+    -1,
+    1
+  ],
+  "rows": [
+    {
+      "assetId": 102,
+      "gainDb": 0.12758618406951427,
+      "pitchSemitones": -0.41788732958957553,
+      "state": 1250077441
+    },
+    {
+      "assetId": 103,
+      "gainDb": 1.4389437222853303,
+      "pitchSemitones": 0.7155608311295509,
+      "state": 3684138832
+    },
+    {
+      "assetId": 102,
+      "gainDb": 2.1164647210389376,
+      "pitchSemitones": 0.9755105590447783,
+      "state": 4242376622
+    },
+    {
+      "assetId": 103,
+      "gainDb": -1.5792990080080926,
+      "pitchSemitones": -0.4194357139058411,
+      "state": 1246752311
+    },
+    {
+      "assetId": 102,
+      "gainDb": -1.4557481626980007,
+      "pitchSemitones": -0.10334359342232347,
+      "state": 1925554971
+    },
+    {
+      "assetId": 101,
+      "gainDb": 1.035171843599528,
+      "pitchSemitones": -0.6668801661580801,
+      "state": 715369396
+    },
+    {
+      "assetId": 103,
+      "gainDb": 0.10098212538287044,
+      "pitchSemitones": -0.6587214334867895,
+      "state": 732890141
+    },
+    {
+      "assetId": 102,
+      "gainDb": -2.1188394888304174,
+      "pitchSemitones": 0.9384737787768245,
+      "state": 4162840742
+    },
+    {
+      "assetId": 103,
+      "gainDb": -0.811394490301609,
+      "pitchSemitones": -0.014853771310299635,
+      "state": 2115585417
+    },
+    {
+      "assetId": 102,
+      "gainDb": 0.3929281448945403,
+      "pitchSemitones": 0.4377472326159477,
+      "state": 3087538672
+    },
+    {
+      "assetId": 103,
+      "gainDb": 0.7304792013019323,
+      "pitchSemitones": -0.5228684027679265,
+      "state": 1024632303
+    },
+    {
+      "assetId": 102,
+      "gainDb": 0.8975608726032078,
+      "pitchSemitones": -0.7572804694063962,
+      "state": 521236223
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "workPackage": "WP00",
+  "checkedAtUtc": "2026-11-30T12:30:13.993Z",
+  "host": {
+    "os": "darwin",
+    "arch": "arm64"
+  },
+  "allPassed": true,
+  "results": [
+    {
+      "command": "pnpm run doctor",
+      "exitCode": 0,
+      "durationMs": 443,
+      "log": "reports/local/01-doctor.log"
+    },
+    {
+      "command": "pnpm run archive:verify",
+      "exitCode": 0,
+      "durationMs": 245,
+      "log": "reports/local/02-archive:verify.log"
+    },
+    {
+      "command": "pnpm run generate:check",
+      "exitCode": 0,
+      "durationMs": 1179,
+      "log": "reports/local/03-generate:check.log"
+    },
+    {
+      "command": "pnpm run lint",
+      "exitCode": 0,
+      "durationMs": 679,
+      "log": "reports/local/04-lint.log"
+    },
+    {
+      "command": "pnpm run typecheck",
+      "exitCode": 0,
+      "durationMs": 820,
+      "log": "reports/local/05-typecheck.log"
+    },
+    {
+      "command": "pnpm run test",
+      "exitCode": 0,
+      "durationMs": 555,
+      "log": "reports/local/06-test.log"
+    },
+    {
+      "command": "pnpm run build",
+      "exitCode": 0,
+      "durationMs": 462,
+      "log": "reports/local/07-build.log"
+    },
+    {
+      "command": "pnpm run test:browser",
+      "exitCode": 0,
+      "durationMs": 1029,
+      "log": "reports/local/08-test:browser.log"
+    },
+    {
+      "command": "pnpm run rust fmt --all -- --check",
+      "exitCode": 0,
+      "durationMs": 279,
+      "log": "reports/local/09-rust.log"
+    },
+    {
+      "command": "pnpm run rust clippy --workspace --all-targets -- -D warnings",
+      "exitCode": 0,
+      "durationMs": 656,
+      "log": "reports/local/10-rust.log"
+    },
+    {
+      "command": "pnpm run rust test --workspace --locked",
+      "exitCode": 0,
+      "durationMs": 2589,
+      "log": "reports/local/11-rust.log"
+    },
+    {
+      "command": "pnpm run size",
+      "exitCode": 0,
+      "durationMs": 215,
+      "log": "reports/local/12-size.log"
+    },
+    {
+      "command": "pnpm run dependencies:report",
+      "exitCode": 0,
+      "durationMs": 617,
+      "log": "reports/local/13-dependencies:report.log"
+    },
+    {
+      "command": "pnpm run repository:check",
+      "exitCode": 0,
+      "durationMs": 238,
+      "log": "reports/local/14-repository:check.log"
+    }
+  ],
+  "notRun": [
+    "Remote GitHub CI",
+    "Real audio playback/quality",
+    "Safari/Android/iOS physical devices",
+    "T02–T19 production performance/resource/compatibility gates",
+    "M0 owner approval"
+  ]
+}

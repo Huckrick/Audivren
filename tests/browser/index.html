@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WP00 契约验证</title>
+  <h1>WP00 契约验证</h1>
+  <p>此页检查模块、Schema 与模拟生命周期。真实音频播放、音质与性能尚未验证。</p>
+  <button id="run">运行基础验证</button>
+  <output id="status" role="status">READY</output>
+  <script type="module" src="./main.js"></script>
+  <hr><h2>真实 Buffer 测试入口</h2><button id="audio-play">手势解锁并播放测试信号</button><output id="audio-status">NOT INITIALIZED</output>
+  <script type="module" src="./audio-probe.js"></script>
+<script type="module" src="./spatial-probe.js"></script>
+<script type="module" src="./media-probe.js"></script>
+<script type="module" src="./pack-probe.js"></script>
+<button id="spatial-play">Start spatial HRTF probe</button><output id="spatial-status">WAITING</output>
+<button id="standard-play">Start Standard runtime</button><output id="standard-status">WAITING</output><script type="module" src="./standard-probe.js"></script>
+</html>
+<button id="standard-media-prepare">Prepare Bank Media</button><button id="standard-media-play">Play Bank Media</button><output id="standard-media-status">WAITING</output><script type="module" src="./standard-media-probe.js"></script>

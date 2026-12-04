@@ -1,0 +1,434 @@
+{
+  "fixture": ".tools/compiler-project",
+  "source": "Three original CC0 Kenney recordings",
+  "first": {
+    "banks": [
+      {
+        "assets": 1,
+        "events": 1,
+        "id": 15,
+        "residentPcmEstimate": 36048,
+        "uniqueEncodedBytes": 6331
+      },
+      {
+        "assets": 3,
+        "events": 2,
+        "id": 16,
+        "residentPcmEstimate": 36048,
+        "uniqueEncodedBytes": 17838
+      }
+    ],
+    "buildId": "build-611131cf147500a3b246a68c",
+    "cacheHits": 0,
+    "encodedAssets": 3,
+    "fileCount": 14,
+    "files": [
+      {
+        "bytes": 110,
+        "path": "404.html",
+        "sha256": "ed41ce5eaab74dc2af6d50e9058ad43e6e7e198f9e30b1694267ac5f512df44f"
+      },
+      {
+        "bytes": 39,
+        "path": "THIRD_PARTY_NOTICES.txt",
+        "sha256": "17ce39b883385d7017d3428ece8a5e08be165dc27562546bdc61951a512425c9"
+      },
+      {
+        "bytes": 261,
+        "path": "_headers",
+        "sha256": "0e3dab6801bdb55fc962be2fe472427e6735007856b0afd849330818dc250c49"
+      },
+      {
+        "bytes": 208,
+        "path": "banks/15.json",
+        "sha256": "2e204a0b7414c97b6aa4c0f623a6868ac0e3e097e980efd42cc4165151c7c270"
+      },
+      {
+        "bytes": 241,
+        "path": "banks/16.json",
+        "sha256": "911fa38bb82c2aa33419516b75a2893fca69a193fc325b6bc09f36a5b9d16da2"
+      },
+      {
+        "bytes": 3625,
+        "path": "build-report.json",
+        "sha256": "093faefd000bc4f3df83762ebf2a7e9531958237ecdc46a6284615095dab5cb1"
+      },
+      {
+        "bytes": 44,
+        "path": "credit.txt",
+        "sha256": "fbd1313571cc6e06f687d0b0ace92c62f935d04edf261884072a1f00172ad6b0"
+      },
+      {
+        "bytes": 4098,
+        "path": "manifest.json",
+        "sha256": "017c53e1bbfc521ed2d44cf82514bab9883a4591a6b3ee4bebe2a8a9a0f54b9e"
+      },
+      {
+        "bytes": 6360,
+        "path": "media/8296229fd11aac6328068f45283bff021dffa932896554000fef56fe523ae238.opus",
+        "sha256": "8296229fd11aac6328068f45283bff021dffa932896554000fef56fe523ae238"
+      },
+      {
+        "bytes": 5147,
+        "path": "media/e380fc88dffd84ec46f7a1cd0bb365d1b0da38d1e5c2d610bf6edea5099ba090.opus",
+        "sha256": "e380fc88dffd84ec46f7a1cd0bb365d1b0da38d1e5c2d610bf6edea5099ba090"
+      },
+      {
+        "bytes": 6331,
+        "path": "media/f3774c7423ebd33bdf90d35f27c9cf20cee921169e2455319dc09c58e2c3d508.opus",
+        "sha256": "f3774c7423ebd33bdf90d35f27c9cf20cee921169e2455319dc09c58e2c3d508"
+      },
+      {
+        "bytes": 192,
+        "path": "sdk/events.d.ts",
+        "sha256": "490c0b263693fdbc3a70844ecb889d9d78dc5295da49d93e29b4a80b05126cf9"
+      },
+      {
+        "bytes": 221,
+        "path": "sdk/events.js",
+        "sha256": "a45761ad126ee4d61d77e5a2513feaed91c733ef74a444d21d1de5c0aacc5d16"
+      },
+      {
+        "bytes": 221,
+        "path": "sdk/events.ts",
+        "sha256": "a45761ad126ee4d61d77e5a2513feaed91c733ef74a444d21d1de5c0aacc5d16"
+      }
+    ],
+    "humanListening": "PENDING OWNER",
+    "limits": {
+      "maxFileBytes": 26214400,
+      "maxFiles": 20000
+    },
+    "media": [
+      {
+        "bytes": 6331,
+        "codec": "opus",
+        "id": 1,
+        "levelDeltaDb": 0.019077968261260993,
+        "licenseRef": "kenney-ui-cc0",
+        "qc": {
+          "bandwidth": "PENDING browser/spectral review",
+          "finitePcm": true,
+          "humanListening": "PENDING",
+          "metadataMatch": true,
+          "reviewer": null,
+          "targetSamplePeakBelowFullScale": true,
+          "truePeak": "NOT MEASURED"
+        },
+        "sourcePcm": {
+          "channels": 2,
+          "dcOffset": 0.00012321343106195626,
+          "durationSec": 0.09383219954648526,
+          "firstFrame": [
+            0.0023193359375,
+            0.001251220703125
+          ],
+          "frames": 4138,
+          "lastFrame": [
+            0.000091552734375,
+            0.00048828125
+          ],
+          "pcmBytes": 33104,
+          "rms": 0.012424525990584995,
+          "samplePeak": 0.177520751953125,
+          "sampleRateHz": 44100
+        },
+        "targetHash": "f3774c7423ebd33bdf90d35f27c9cf20cee921169e2455319dc09c58e2c3d508"
+      },
+      {
+        "bytes": 5147,
+        "codec": "opus",
+        "id": 2,
+        "levelDeltaDb": -0.014290293225322673,
+        "licenseRef": "kenney-ui-cc0",
+        "qc": {
+          "bandwidth": "PENDING browser/spectral review",
+          "finitePcm": true,
+          "humanListening": "PENDING",
+          "metadataMatch": true,
+          "reviewer": null,
+          "targetSamplePeakBelowFullScale": true,
+          "truePeak": "NOT MEASURED"
+        },
+        "sourcePcm": {
+          "channels": 2,
+          "dcOffset": -0.0001873205695528631,
+          "durationSec": 0.055736961451247166,
+          "firstFrame": [
+            0.00103759765625,
+            0.000946044921875
+          ],
+          "frames": 2458,
+          "lastFrame": [
+            -0.00537109375,
+            -0.007293701171875
+          ],
+          "pcmBytes": 19664,
+          "rms": 0.015651000250825893,
+          "samplePeak": 0.098175048828125,
+          "sampleRateHz": 44100
+        },
+        "targetHash": "e380fc88dffd84ec46f7a1cd0bb365d1b0da38d1e5c2d610bf6edea5099ba090"
+      },
+      {
+        "bytes": 6360,
+        "codec": "opus",
+        "id": 3,
+        "levelDeltaDb": 0.004496387650755734,
+        "licenseRef": "kenney-ui-cc0",
+        "qc": {
+          "bandwidth": "PENDING browser/spectral review",
+          "finitePcm": true,
+          "humanListening": "PENDING",
+          "metadataMatch": true,
+          "reviewer": null,
+          "targetSamplePeakBelowFullScale": true,
+          "truePeak": "NOT MEASURED"
+        },
+        "sourcePcm": {
+          "channels": 2,
+          "dcOffset": 0.00030246864152161753,
+          "durationSec": 0.08614512471655329,
+          "firstFrame": [
+            -0.000030517578125,
+            0.002593994140625
+          ],
+          "frames": 3799,
+          "lastFrame": [
+            0.00030517578125,
+            -0.000274658203125
+          ],
+          "pcmBytes": 30392,
+          "rms": 0.03228530274027228,
+          "samplePeak": 0.7130126953125,
+          "sampleRateHz": 44100
+        },
+        "targetHash": "8296229fd11aac6328068f45283bff021dffa932896554000fef56fe523ae238"
+      }
+    ],
+    "prunedAssets": 0,
+    "reachableAssets": 3,
+    "requiresDynamicServer": false,
+    "requiresRange": false,
+    "schemaVersion": 1,
+    "scope": "audio-only",
+    "totalBytes": 27098
+  },
+  "repeat": {
+    "banks": [
+      {
+        "assets": 1,
+        "events": 1,
+        "id": 15,
+        "residentPcmEstimate": 36048,
+        "uniqueEncodedBytes": 6331
+      },
+      {
+        "assets": 3,
+        "events": 2,
+        "id": 16,
+        "residentPcmEstimate": 36048,
+        "uniqueEncodedBytes": 17838
+      }
+    ],
+    "buildId": "build-611131cf147500a3b246a68c",
+    "cacheHits": 3,
+    "encodedAssets": 0,
+    "fileCount": 14,
+    "files": [
+      {
+        "bytes": 110,
+        "path": "404.html",
+        "sha256": "ed41ce5eaab74dc2af6d50e9058ad43e6e7e198f9e30b1694267ac5f512df44f"
+      },
+      {
+        "bytes": 39,
+        "path": "THIRD_PARTY_NOTICES.txt",
+        "sha256": "17ce39b883385d7017d3428ece8a5e08be165dc27562546bdc61951a512425c9"
+      },
+      {
+        "bytes": 261,
+        "path": "_headers",
+        "sha256": "0e3dab6801bdb55fc962be2fe472427e6735007856b0afd849330818dc250c49"
+      },
+      {
+        "bytes": 208,
+        "path": "banks/15.json",
+        "sha256": "2e204a0b7414c97b6aa4c0f623a6868ac0e3e097e980efd42cc4165151c7c270"
+      },
+      {
+        "bytes": 241,
+        "path": "banks/16.json",
+        "sha256": "911fa38bb82c2aa33419516b75a2893fca69a193fc325b6bc09f36a5b9d16da2"
+      },
+      {
+        "bytes": 3625,
+        "path": "build-report.json",
+        "sha256": "093faefd000bc4f3df83762ebf2a7e9531958237ecdc46a6284615095dab5cb1"
+      },
+      {
+        "bytes": 44,
+        "path": "credit.txt",
+        "sha256": "fbd1313571cc6e06f687d0b0ace92c62f935d04edf261884072a1f00172ad6b0"
+      },
+      {
+        "bytes": 4098,
+        "path": "manifest.json",
+        "sha256": "017c53e1bbfc521ed2d44cf82514bab9883a4591a6b3ee4bebe2a8a9a0f54b9e"
+      },
+      {
+        "bytes": 6360,
+        "path": "media/8296229fd11aac6328068f45283bff021dffa932896554000fef56fe523ae238.opus",
+        "sha256": "8296229fd11aac6328068f45283bff021dffa932896554000fef56fe523ae238"
+      },
+      {
+        "bytes": 5147,
+        "path": "media/e380fc88dffd84ec46f7a1cd0bb365d1b0da38d1e5c2d610bf6edea5099ba090.opus",
+        "sha256": "e380fc88dffd84ec46f7a1cd0bb365d1b0da38d1e5c2d610bf6edea5099ba090"
+      },
+      {
+        "bytes": 6331,
+        "path": "media/f3774c7423ebd33bdf90d35f27c9cf20cee921169e2455319dc09c58e2c3d508.opus",
+        "sha256": "f3774c7423ebd33bdf90d35f27c9cf20cee921169e2455319dc09c58e2c3d508"
+      },
+      {
+        "bytes": 192,
+        "path": "sdk/events.d.ts",
+        "sha256": "490c0b263693fdbc3a70844ecb889d9d78dc5295da49d93e29b4a80b05126cf9"
+      },
+      {
+        "bytes": 221,
+        "path": "sdk/events.js",
+        "sha256": "a45761ad126ee4d61d77e5a2513feaed91c733ef74a444d21d1de5c0aacc5d16"
+      },
+      {
+        "bytes": 221,
+        "path": "sdk/events.ts",
+        "sha256": "a45761ad126ee4d61d77e5a2513feaed91c733ef74a444d21d1de5c0aacc5d16"
+      }
+    ],
+    "humanListening": "PENDING OWNER",
+    "limits": {
+      "maxFileBytes": 26214400,
+      "maxFiles": 20000
+    },
+    "media": [
+      {
+        "bytes": 6331,
+        "codec": "opus",
+        "id": 1,
+        "levelDeltaDb": 0.019077968261260993,
+        "licenseRef": "kenney-ui-cc0",
+        "qc": {
+          "bandwidth": "PENDING browser/spectral review",
+          "finitePcm": true,
+          "humanListening": "PENDING",
+          "metadataMatch": true,
+          "reviewer": null,
+          "targetSamplePeakBelowFullScale": true,
+          "truePeak": "NOT MEASURED"
+        },
+        "sourcePcm": {
+          "channels": 2,
+          "dcOffset": 0.00012321343106195626,
+          "durationSec": 0.09383219954648526,
+          "firstFrame": [
+            0.0023193359375,
+            0.001251220703125
+          ],
+          "frames": 4138,
+          "lastFrame": [
+            0.000091552734375,
+            0.00048828125
+          ],
+          "pcmBytes": 33104,
+          "rms": 0.012424525990584995,
+          "samplePeak": 0.177520751953125,
+          "sampleRateHz": 44100
+        },
+        "targetHash": "f3774c7423ebd33bdf90d35f27c9cf20cee921169e2455319dc09c58e2c3d508"
+      },
+      {
+        "bytes": 5147,
+        "codec": "opus",
+        "id": 2,
+        "levelDeltaDb": -0.014290293225322673,
+        "licenseRef": "kenney-ui-cc0",
+        "qc": {
+          "bandwidth": "PENDING browser/spectral review",
+          "finitePcm": true,
+          "humanListening": "PENDING",
+          "metadataMatch": true,
+          "reviewer": null,
+          "targetSamplePeakBelowFullScale": true,
+          "truePeak": "NOT MEASURED"
+        },
+        "sourcePcm": {
+          "channels": 2,
+          "dcOffset": -0.0001873205695528631,
+          "durationSec": 0.055736961451247166,
+          "firstFrame": [
+            0.00103759765625,
+            0.000946044921875
+          ],
+          "frames": 2458,
+          "lastFrame": [
+            -0.00537109375,
+            -0.007293701171875
+          ],
+          "pcmBytes": 19664,
+          "rms": 0.015651000250825893,
+          "samplePeak": 0.098175048828125,
+          "sampleRateHz": 44100
+        },
+        "targetHash": "e380fc88dffd84ec46f7a1cd0bb365d1b0da38d1e5c2d610bf6edea5099ba090"
+      },
+      {
+        "bytes": 6360,
+        "codec": "opus",
+        "id": 3,
+        "levelDeltaDb": 0.004496387650755734,
+        "licenseRef": "kenney-ui-cc0",
+        "qc": {
+          "bandwidth": "PENDING browser/spectral review",
+          "finitePcm": true,
+          "humanListening": "PENDING",
+          "metadataMatch": true,
+          "reviewer": null,
+          "targetSamplePeakBelowFullScale": true,
+          "truePeak": "NOT MEASURED"
+        },
+        "sourcePcm": {
+          "channels": 2,
+          "dcOffset": 0.00030246864152161753,
+          "durationSec": 0.08614512471655329,
+          "firstFrame": [
+            -0.000030517578125,
+            0.002593994140625
+          ],
+          "frames": 3799,
+          "lastFrame": [
+            0.00030517578125,
+            -0.000274658203125
+          ],
+          "pcmBytes": 30392,
+          "rms": 0.03228530274027228,
+          "samplePeak": 0.7130126953125,
+          "sampleRateHz": 44100
+        },
+        "targetHash": "8296229fd11aac6328068f45283bff021dffa932896554000fef56fe523ae238"
+      }
+    ],
+    "prunedAssets": 0,
+    "reachableAssets": 3,
+    "requiresDynamicServer": false,
+    "requiresRange": false,
+    "schemaVersion": 1,
+    "scope": "audio-only",
+    "totalBytes": 27098
+  },
+  "stableBuild": true,
+  "registryPersisted": true,
+  "humanListening": "PENDING OWNER",
+  "cloudflare": "DEFERRED_BY_OWNER"
+}

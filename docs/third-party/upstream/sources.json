@@ -1,0 +1,166 @@
+[
+  {
+    "packages": [
+      "cargo:alloc-stdlib@0.3.0"
+    ],
+    "file": "dropbox-rust-alloc-no-stdlib-c0c56f26d9.txt",
+    "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae",
+    "source": "https://github.com/dropbox/rust-alloc-no-stdlib/blob/0a81fd6928ea3b33c8cd484aa4575d50ffb98012/LICENSE",
+    "kind": "license-text"
+  },
+  {
+    "packages": [
+      "cargo:block2@0.6.2"
+    ],
+    "file": "madsmtm-objc2-7f976f7e9c.txt",
+    "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+    "source": "https://github.com/madsmtm/objc2/blob/b4167b582b2f75f9a1be75495c41b765344fd03c/LICENSE.md",
+    "kind": "upstream-statement"
+  },
+  {
+    "packages": [
+      "cargo:dasp_frame@0.11.0"
+    ],
+    "file": "rustaudio-dasp-b1d6df41ed.txt",
+    "sha256": "b1d6df41ed3aa96806e74c729444d7c121d90e6660a6aed01d298e03fde475a0",
+    "source": "https://github.com/rustaudio/dasp/blob/221b81038c528bf3fc364a8ab5cc4b2e52f7dbfc/LICENSE-MIT",
+    "kind": "license-text"
+  },
+  {
+    "packages": [
+      "cargo:dispatch2@0.3.1"
+    ],
+    "file": "madsmtm-objc2-7f976f7e9c.txt",
+    "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+    "source": "https://github.com/madsmtm/objc2/blob/8852b424193ca41602281b3d7540d7c8ed51e49a/LICENSE.md",
+    "kind": "upstream-statement"
+  },
+  {
+    "packages": [
+      "cargo:dlopen2_derive@0.4.3",
+      "cargo:dlopen2@0.8.2"
+    ],
+    "file": "OpenByteDev-dlopen2-39fa265207.txt",
+    "sha256": "39fa265207450e77c62e90c5594a06c085b655d8374c7ced4bf7894b6bd95dd2",
+    "source": "https://github.com/OpenByteDev/dlopen2/blob/cc80e4a0a90d499b677fdf7743699b4b3a43a989/LICENSE",
+    "kind": "license-text"
+  },
+  {
+    "packages": [
+      "cargo:jni-sys-macros@0.4.1"
+    ],
+    "file": "jni-rs-jni-sys-1d85bd754b.txt",
+    "sha256": "1d85bd754b04ceec93e98e890edd1fa3c6a22e81bcb32135806beeccefa51cd1",
+    "source": "https://github.com/jni-rs/jni-sys/blob/64d77b7a5f119d7b55b4e2c169a4668067ff59e6/LICENSE-MIT",
+    "kind": "license-text"
+  },
+  {
+    "packages": [
+      "cargo:ndk-sys@0.6.0+11769913",
+      "cargo:ndk@0.9.0"
+    ],
+    "file": "rust-mobile-ndk-508a77d2e7.txt",
+    "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+    "source": "https://github.com/rust-mobile/ndk/blob/49bbbba16c58ff63cb8a0ad0eca5a9fb7ecaec25/LICENSE-MIT",
+    "kind": "license-text"
+  },
+  {
+    "packages": [
+      "cargo:objc2-app-kit@0.3.2",
+      "cargo:objc2-cloud-kit@0.3.2",
+      "cargo:objc2-core-data@0.3.2",
+      "cargo:objc2-core-foundation@0.3.2",
+      "cargo:objc2-core-graphics@0.3.2",
+      "cargo:objc2-core-image@0.3.2",
+      "cargo:objc2-core-location@0.3.2",
+      "cargo:objc2-core-text@0.3.2",
+      "cargo:objc2-foundation@0.3.2",
+      "cargo:objc2-io-surface@0.3.2",
+      "cargo:objc2-quartz-core@0.3.2",
+      "cargo:objc2-ui-kit@0.3.2",
+      "cargo:objc2-uniform-type-identifiers@0.3.2",
+      "cargo:objc2-user-notifications@0.3.2",
+      "cargo:objc2-web-kit@0.3.2"
+    ],
+    "file": "madsmtm-objc2-7f976f7e9c.txt",
+    "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+    "source": "https://github.com/madsmtm/objc2/blob/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+    "kind": "upstream-statement"
+  },
+  {
+    "packages": [
+      "cargo:objc2-encode@4.1.0",
+      "cargo:objc2-exception-helper@0.1.1"
+    ],
+    "file": "madsmtm-objc2-7f976f7e9c.txt",
+    "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+    "source": "https://github.com/madsmtm/objc2/blob/8d214f5477365ffcbcbb7de058c86ed9a518efb7/LICENSE.md",
+    "kind": "upstream-statement"
+  },
+  {
+    "packages": [
+      "cargo:objc2@0.6.5"
+    ],
+    "file": "madsmtm-objc2-7f976f7e9c.txt",
+    "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+    "source": "https://github.com/madsmtm/objc2/blob/d7d2fa23ceaa5e6096c923b081040e5d81b3b9df/LICENSE.md",
+    "kind": "upstream-statement"
+  },
+  {
+    "packages": [
+      "cargo:typify-impl@0.7.0",
+      "cargo:typify@0.7.0"
+    ],
+    "file": "oxidecomputer-typify-c71d239df9.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source": "https://github.com/oxidecomputer/typify/blob/01153fa2fea45d660400e3060d91fa2e102976d8/LICENSE",
+    "kind": "license-text"
+  },
+  {
+    "packages": [
+      "cargo:uuid-simd@0.8.0",
+      "cargo:vsimd@0.8.0"
+    ],
+    "file": "Nugine-simd-71674605ec.txt",
+    "sha256": "71674605ec4c087fe9eb534e3e4f9e26eb2e4aabcd76a29fd156c6a844d44b3d",
+    "source": "https://github.com/Nugine/simd/blob/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE",
+    "kind": "license-text"
+  },
+  {
+    "packages": [
+      "cargo:webview2-com-macros@0.8.1"
+    ],
+    "file": "wravery-webview2-rs-0dcf41516e.txt",
+    "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+    "source": "https://github.com/wravery/webview2-rs/blob/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE",
+    "kind": "license-text"
+  },
+  {
+    "packages": [
+      "cargo:webview2-com-sys@0.39.1",
+      "cargo:webview2-com@0.39.1"
+    ],
+    "file": "wravery-webview2-rs-0dcf41516e.txt",
+    "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+    "source": "https://github.com/wravery/webview2-rs/blob/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
+    "kind": "license-text"
+  },
+  {
+    "packages": [
+      "cargo:dasp_sample@0.11.0"
+    ],
+    "file": "rustaudio-dasp-b1d6df41ed.txt",
+    "sha256": "b1d6df41ed3aa96806e74c729444d7c121d90e6660a6aed01d298e03fde475a0",
+    "source": "https://github.com/rustaudio/dasp/blob/97c3bb9b2363c0b46ac1633858bf1054fd02a980/LICENSE-MIT",
+    "kind": "license-text"
+  },
+  {
+    "packages": [
+      "cargo:ndk-context@0.1.1"
+    ],
+    "file": "rust-mobile-ndk-508a77d2e7.txt",
+    "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+    "source": "https://github.com/rust-mobile/ndk/blob/10f2ba388fca20f7349996ebae26ccda7a6fda5c/LICENSE-MIT",
+    "kind": "license-text"
+  }
+]

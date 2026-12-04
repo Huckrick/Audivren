@@ -1,0 +1,157 @@
+{
+  "phase": "WP03",
+  "releaseGate": "M0 Buffer/Spatial actual entries; Standard/Media/production gates remain separate",
+  "compression": {
+    "gzipLevel": 9,
+    "brotliQuality": 11
+  },
+  "entries": [
+    {
+      "name": "contracts",
+      "rawBytes": 0,
+      "minifiedBytes": 0,
+      "gzipBytes": 20,
+      "brotliBytes": 1,
+      "inputs": [
+        "packages/contracts/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/contracts.min.js"
+      ]
+    },
+    {
+      "name": "runtime-core",
+      "rawBytes": 14196,
+      "minifiedBytes": 8755,
+      "gzipBytes": 2986,
+      "brotliBytes": 2729,
+      "inputs": [
+        "packages/runtime-core/src/result.ts",
+        "packages/runtime-core/src/session.ts",
+        "packages/runtime-core/src/cancellation.ts",
+        "packages/runtime-core/src/buffer-engine.ts",
+        "packages/runtime-core/src/spatial-scene.ts",
+        "packages/runtime-core/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/runtime-core.min.js"
+      ]
+    },
+    {
+      "name": "backend-web",
+      "rawBytes": 12748,
+      "minifiedBytes": 8534,
+      "gzipBytes": 2826,
+      "brotliBytes": 2565,
+      "inputs": [
+        "packages/backend-web/src/gain.ts",
+        "packages/backend-web/src/web-audio.ts",
+        "packages/backend-web/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/backend-web.min.js"
+      ]
+    },
+    {
+      "name": "host-web",
+      "rawBytes": 3000,
+      "minifiedBytes": 1724,
+      "gzipBytes": 913,
+      "brotliBytes": 801,
+      "inputs": [
+        "packages/host-web/src/fetch-assets.ts",
+        "packages/host-web/src/scheduler.ts",
+        "packages/host-web/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/host-web.min.js"
+      ]
+    },
+    {
+      "name": "runtime-web",
+      "rawBytes": 29382,
+      "minifiedBytes": 17931,
+      "gzipBytes": 5624,
+      "brotliBytes": 5135,
+      "inputs": [
+        "packages/runtime-core/src/result.ts",
+        "packages/runtime-core/src/session.ts",
+        "packages/runtime-core/src/cancellation.ts",
+        "packages/runtime-core/src/buffer-engine.ts",
+        "packages/runtime-core/src/spatial-scene.ts",
+        "packages/runtime-core/src/index.ts",
+        "packages/backend-web/src/gain.ts",
+        "packages/backend-web/src/web-audio.ts",
+        "packages/backend-web/src/index.ts",
+        "packages/host-web/src/fetch-assets.ts",
+        "packages/host-web/src/scheduler.ts",
+        "packages/host-web/src/index.ts",
+        "packages/runtime-web/src/assemble.ts",
+        "packages/runtime-web/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/runtime-web.min.js"
+      ]
+    },
+    {
+      "name": "spatial",
+      "rawBytes": 39872,
+      "minifiedBytes": 24209,
+      "gzipBytes": 7425,
+      "brotliBytes": 6779,
+      "inputs": [
+        "packages/runtime-core/src/result.ts",
+        "packages/runtime-core/src/session.ts",
+        "packages/runtime-core/src/cancellation.ts",
+        "packages/runtime-core/src/buffer-engine.ts",
+        "packages/runtime-core/src/spatial-scene.ts",
+        "packages/runtime-core/src/index.ts",
+        "packages/backend-web/src/gain.ts",
+        "packages/backend-web/src/spatial.ts",
+        "packages/backend-web/src/web-audio.ts",
+        "packages/backend-web/src/index.ts",
+        "packages/host-web/src/fetch-assets.ts",
+        "packages/host-web/src/scheduler.ts",
+        "packages/host-web/src/index.ts",
+        "packages/runtime-web/src/assemble.ts",
+        "packages/runtime-web/src/spatial.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/spatial.min.js"
+      ]
+    },
+    {
+      "name": "adapter-three",
+      "rawBytes": 2948,
+      "minifiedBytes": 1514,
+      "gzipBytes": 766,
+      "brotliBytes": 707,
+      "inputs": [
+        "packages/adapter-three/src/index.ts"
+      ],
+      "imports": [],
+      "outputs": [
+        "dist/adapter-three.min.js"
+      ]
+    }
+  ],
+  "budgets": {
+    "microGzipBytes": 8192,
+    "microMeasured": 5624,
+    "spatialIncrementBudget": 4096,
+    "spatialIncrementMeasured": 1801,
+    "adapterBudget": 1024,
+    "adapterMeasured": 766,
+    "passed": true
+  },
+  "dynamicChunks": [],
+  "audioMedia": "SEPARATE FIXTURES — not part of JavaScript bytes",
+  "wasmBytes": 0,
+  "desktopShell": "NOT IMPLEMENTED"
+}
