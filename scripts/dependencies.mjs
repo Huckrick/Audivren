@@ -1,4 +1,4 @@
-import { readdir, readFile, realpath, writeFile, mkdir, rm } from 'node:fs/promises';
+import { readdir, readFile, realpath, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -87,8 +87,8 @@ async function collectNpmPackageDirs() {
   return [...visited];
 }
 
+// The installed npm graph is platform-specific. Keep checked-in notices from other hosts.
 const npmDirs = await collectNpmPackageDirs();
-await rm('docs/third-party/licenses', { recursive: true, force: true });
 for (const path of npmDirs) {
   let p;
   try { p = JSON.parse(await readFile(resolve(path, 'package.json'), 'utf8')); } catch { continue; }

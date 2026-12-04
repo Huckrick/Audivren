@@ -4,8 +4,9 @@ import { createHash } from 'node:crypto';
 import { root } from './rust-env.mjs';
 
 const commands = [
-  ['doctor'], ['archive:verify'], ['generate:check'], ['lint'], ['typecheck'], ['test'], ['build'], ['build:studio'], ['media:verify'], ['stress:fixtures'], ['stress:pack'], ['music:fixtures'], ['compiler:verify'], ['test:browser'], ['build:static'],
-  ['rust', 'fmt', '--all', '--', '--check'], ['rust', 'clippy', '--workspace', '--all-targets', '--', '-D', 'warnings'],
+  ['doctor'], ['archive:verify'], ['generate:check'], ['lint'], ['typecheck'], ['test'], ['build'], ['build:studio'], ['media:verify'], ['stress:fixtures'], ['stress:pack'], ['music:fixtures'], ['compiler:verify'],
+  ['rust', 'build', '-p', 'audivren-studio', '--locked'], ['test:browser'], ['build:static'],
+  ['rust', 'fmt', '--all', '--', '--check'], ['rust', 'clippy', '--workspace', '--all-targets', '--locked', '--', '-D', 'warnings'],
   ['rust', 'test', '--workspace', '--locked'], ['size'], ['dependencies:report'], ['repository:check'],
 ];
 const stage = JSON.parse(await readFile('config/development-stage.json', 'utf8'));
@@ -25,7 +26,7 @@ for (const args of commands) {
     child.on('error', (error) => { log += error.message.replaceAll(root, '<repo>/'); done(1); });
     child.on('close', (code) => done(code ?? 1));
   });
-  const file = `reports/local/${String(results.length + 1).padStart(2, '0')}-${args[0]}.log`;
+  const file = `reports/local/${String(results.length + 1).padStart(2, '0')}-${args[0].replaceAll(':', '-')}.log`;
   await writeFile(file, log);
   results.push({ command, exitCode, durationMs: Math.round(performance.now() - start), log: file });
 }

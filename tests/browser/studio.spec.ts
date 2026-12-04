@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const studioBin = resolve(root, 'target/debug/audivren-studio');
+const studioBin = resolve(root, 'target/debug', process.platform === 'win32' ? 'audivren-studio.exe' : 'audivren-studio');
 
 test.use({ locale: 'en-US' });
 
@@ -21,7 +21,14 @@ async function startStudioServer(port: number, projectDir: string) {
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   await new Promise<void>((done, fail) => {
-    const timer = setTimeout(() => fail(new Error('Studio server startup timeout')), 15000);
+    const timer = setTimeout(() => {
+      child.kill();
+      fail(new Error('Studio server startup timeout'));
+    }, 15000);
+    child.once('error', (error) => {
+      clearTimeout(timer);
+      fail(new Error(`Could not launch Studio test server from ${studioBin}`, { cause: error }));
+    });
     child.stdout.on('data', (chunk) => {
       if (chunk.toString().includes('Audivren Studio ready')) {
         clearTimeout(timer);

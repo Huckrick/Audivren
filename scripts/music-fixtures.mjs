@@ -13,7 +13,10 @@ try { source = await readFile(lock.cachePath); } catch (e) {
   source = await readFile(lock.cachePath);
 }
 if (source.length !== lock.bytes || createHash('sha256').update(source).digest('hex') !== lock.sha256) throw new Error('Lossless music master missing or checksum mismatch; use the fixed source download, never a lossy substitute');
-const build = spawnSync(cargo, ['build', '--locked', '-p', 'audivren-media'], { env: rustEnv, stdio: 'inherit' }); if (build.status !== 0) process.exit(build.status ?? 1);
+const build = spawnSync(cargo, ['build', '--release', '--locked', '-p', 'audivren-media'], { env: rustEnv, stdio: 'inherit' });
+if (build.error) throw build.error;
+if (build.status !== 0) process.exit(build.status ?? 1);
+const mediaCli = resolve(rustEnv.CARGO_TARGET_DIR, 'release', process.platform === 'win32' ? 'audivren-media.exe' : 'audivren-media');
 const directory = '.tools/music-site'; await mkdir(directory, { recursive: true }); await mkdir('.tools/music-build', { recursive: true });
 let previous = [];
 try { previous = JSON.parse(await readFile('reports/WP03B/music-qc.json', 'utf8')).records; } catch (e) { if (e.code !== 'ENOENT') throw e; }
@@ -30,8 +33,9 @@ for (const [i, v] of variants.entries()) {
   }
   if (!report || process.argv.includes('--fresh')) {
     console.log(`Encoding ${v.title} from verified lossless master.`);
-    const result = spawnSync(resolve('target/debug/audivren-media'), ['build', path], { encoding: 'utf8', timeout: 180000, maxBuffer: 1024 * 1024 });
-    if (result.status !== 0) throw new Error(`Music encode failed: ${result.stderr}`);
+    const result = spawnSync(mediaCli, ['build', path], { encoding: 'utf8', timeout: 180000, maxBuffer: 1024 * 1024 });
+    if (result.error) throw new Error(`Could not encode ${v.title}: ${result.error.message}`, { cause: result.error });
+    if (result.status !== 0) throw new Error(`Music encode failed for ${v.title} (${result.status ?? result.signal}): ${result.stderr}`);
     report = JSON.parse(result.stdout).value;
   } else console.log(`Verified existing ${v.title} source/target hashes.`);
   if (!report.qc.metadataMatch || !report.qc.finitePcm || report.targetBytes > 26214400 || (report.levelDeltaDb !== null && Math.abs(report.levelDeltaDb) > 1)) throw new Error('Music metadata/size/level QC rejected');
