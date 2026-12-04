@@ -8,9 +8,7 @@ const digest = (data) => createHash('sha256').update(data).digest('hex');
 const prefix = resolve('.tools/media'), sources = resolve('.tools/media-sources');
 const logs = resolve('reports/local/media-setup'); await mkdir(logs, { recursive: true }); await mkdir(sources, { recursive: true });
 const windows = process.platform === 'win32';
-if (windows && (process.arch !== 'x64' || process.env.MSYSTEM !== 'UCRT64')) {
-  throw new Error('Build the Windows x64 media tools from an MSYS2 UCRT64 shell.');
-}
+if (windows && process.arch !== 'x64') throw new Error('The Windows media tools require an x64 host.');
 if (!['darwin', 'linux', 'win32'].includes(process.platform)) throw new Error('Unsupported media tool build host.');
 const suffix = windows ? '.exe' : '';
 const programs = ['opusenc', 'opusdec'].map((name) => name + suffix);
@@ -18,8 +16,9 @@ const receiptFile = resolve(prefix, 'receipt.json');
 try {
   const receipt = JSON.parse(await readFile(receiptFile, 'utf8'));
   const names = Object.keys(receipt.binaries);
-  if (receipt.lockSha256 === digest(lockBytes) && names.length === 2 && names.every((name) => programs.includes(name)) && !(await readdir(resolve(prefix, 'bin'))).some((name) => /^opus(?:info|rtp)(?:\.exe)?$/.test(name)) && (await Promise.all(Object.entries(receipt.binaries).map(async ([name, hash]) => digest(await readFile(resolve(prefix, 'bin', name))) === hash))).every(Boolean)) { console.log('Pinned BSD media tools already installed and hashes verified.'); process.exit(0); }
+  if (receipt.lockSha256 === digest(lockBytes) && receipt.host?.os === process.platform && receipt.host?.arch === process.arch && names.length === 2 && names.every((name) => programs.includes(name)) && !(await readdir(resolve(prefix, 'bin'))).some((name) => /^opus(?:info|rtp)(?:\.exe)?$/.test(name)) && (await Promise.all(Object.entries(receipt.binaries).map(async ([name, hash]) => digest(await readFile(resolve(prefix, 'bin', name))) === hash))).every(Boolean)) { console.log('Pinned BSD media tools already installed and hashes verified.'); process.exit(0); }
 } catch (e) { if (e.code !== 'ENOENT') throw e; }
+if (windows && process.env.MSYSTEM !== 'UCRT64') throw new Error('Build the Windows x64 media tools from an MSYS2 UCRT64 shell.');
 const buildPrefix = windows ? execFileSync('cygpath', ['-u', prefix], { encoding: 'utf8' }).trim() : prefix;
 const cflags = `-I${buildPrefix}/include -I${buildPrefix}/include/opus`;
 const opus = `${buildPrefix}/lib/libopus.a -lm`, ogg = `${buildPrefix}/lib/libogg.a`;

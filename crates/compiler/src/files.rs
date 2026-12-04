@@ -1,7 +1,7 @@
 use crate::{err, Outcome};
 use audivren_media::{project_path, read_bounded};
 use std::{
-    fs::{self, File, OpenOptions},
+    fs::{self, OpenOptions},
     io::Write,
     path::{Path, PathBuf},
     sync::atomic::{AtomicU64, Ordering},
@@ -58,7 +58,7 @@ fn replace(parent: &Path, target: &Path, data: &[u8]) -> Outcome<()> {
         return Err(err("ATOMIC_RENAME_FAILED"));
     }
     #[cfg(unix)]
-    File::open(parent)
+    fs::File::open(parent)
         .and_then(|f| f.sync_all())
         .map_err(|_| err("DIRECTORY_SYNC_FAILED"))?;
     Ok(())

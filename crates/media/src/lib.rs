@@ -596,8 +596,11 @@ pub fn build_with_toolchain(
             return Err("TARGET_COLLISION".into());
         }
     } else {
-        File::open(&target)
-            .map_err(|_| "READ_FAILED")?
+        // FlushFileBuffers requires a handle with write access on Windows.
+        File::options()
+            .write(true)
+            .open(&target)
+            .map_err(|_| "WRITE_FAILED")?
             .sync_all()
             .map_err(|_| "WRITE_FAILED")?;
         fs::hard_link(&target, &final_path).map_err(|_| "ATOMIC_PUBLISH_FAILED")?;

@@ -47,12 +47,19 @@ jobs:
         run: |
           pnpm run typecheck
           pnpm run build
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        id: media_cache
+        with:
+          path: |
+            .tools/media/bin
+            .tools/media/receipt.json
+          key: media-${{ matrix.os }}-${{ matrix.platform }}-${{ hashFiles('tools/media/sources.lock.json', 'scripts/setup-media.mjs') }}
       - name: Build pinned Opus tools
         id: media_macos
         if: runner.os == 'macOS'
         run: pnpm run setup:media
       - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && steps.media_cache.outputs.cache-hit != 'true'
         with:
           msystem: UCRT64
           path-type: inherit
@@ -60,9 +67,19 @@ jobs:
           install: curl make tar mingw-w64-ucrt-x86_64-gcc
       - name: Build pinned Opus tools for Windows x64
         id: media_windows
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && steps.media_cache.outputs.cache-hit != 'true'
         shell: msys2 {0}
         run: node scripts/setup-media.mjs
+      - name: Verify cached Windows media tools
+        if: runner.os == 'Windows' && steps.media_cache.outputs.cache-hit == 'true'
+        run: node scripts/setup-media.mjs
+      - uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        if: steps.media_cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            .tools/media/bin
+            .tools/media/receipt.json
+          key: ${{ steps.media_cache.outputs.cache-primary-key }}
       - name: Verify native compiler with real Opus encode and reference decode
         run: pnpm run compiler:verify --fresh
       - name: Build macOS application ZIP
