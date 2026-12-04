@@ -81,9 +81,6 @@ importers:
       '@audivren/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@audivren/runtime-web':
-        specifier: workspace:*
-        version: link:../runtime-web
 
   packages/backend-web:
     dependencies:
