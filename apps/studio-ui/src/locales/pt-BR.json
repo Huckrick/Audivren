@@ -582,5 +582,9 @@
   "total": "total",
   "{tag} On Finished (Sequential)": "{tag} Ao terminar (sequencial)",
   "{tag} On Start (Parallel)": "{tag} Ao iniciar (paralelo)",
-  "{tag} Play ({name})": "{tag} Reproduzir ({name})"
+  "{tag} Play ({name})": "{tag} Reproduzir ({name})",
+  "Preferred port": "Porta preferencial",
+  "Select a port automatically": "Selecionar uma porta automaticamente",
+  "Generate SoundBot pairing code": "Gerar código de pareamento do SoundBot",
+  "SoundBot pairing code (one use within two minutes)": "Código de pareamento do SoundBot (uso único em até dois minutos)"
 }

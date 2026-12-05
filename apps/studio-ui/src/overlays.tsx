@@ -1,5 +1,5 @@
 import { AapiSettings } from './aapi-settings.js';
-import type { AapiStatus } from './aapi.js';
+import type { AapiPreferences, AapiStatus } from './aapi.js';
 import { useState } from 'react';
 import type { Project } from './model.js';
 import { studioLocales } from './localization.js';
@@ -157,7 +157,8 @@ export function SettingsModal({
   t,
   onEditProject,
   aapi,
-  onAapiChange,
+  aapiPreferences,
+  onAapiPreferenceChange,
   onOpenHub,
   onNewProject,
   onOpenFolder,
@@ -181,7 +182,8 @@ export function SettingsModal({
   busy: boolean;
   t: Translate;
   aapi: AapiStatus | undefined;
-  onAapiChange: (status: AapiStatus) => void;
+  aapiPreferences: AapiPreferences;
+  onAapiPreferenceChange: (preferences: AapiPreferences) => void;
   onEditProject: (label: string, fn: (p: Project) => void) => void;
   onOpenHub: () => void;
   onNewProject: () => void;
@@ -232,7 +234,8 @@ export function SettingsModal({
           </nav>
 
           <div className="modal-content">
-            {section === 'aapi' && aapi && <AapiSettings project={project} status={aapi} onChange={onAapiChange} t={t} />}
+            {section === 'aapi' && aapi && <AapiSettings key={aapi.sessionId} project={project} status={aapi}
+              preferences={aapiPreferences} onPreferenceChange={onAapiPreferenceChange} t={t} />}
             {section === 'general' && (
               <>
                 <h3>{t('语言与显示', 'Language & Display')}</h3>

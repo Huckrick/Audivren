@@ -582,5 +582,9 @@
   "total": "всего",
   "{tag} On Finished (Sequential)": "{tag} По завершении (последовательно)",
   "{tag} On Start (Parallel)": "{tag} При запуске (параллельно)",
-  "{tag} Play ({name})": "{tag} Воспроизвести ({name})"
+  "{tag} Play ({name})": "{tag} Воспроизвести ({name})",
+  "Preferred port": "Предпочтительный порт",
+  "Select a port automatically": "Выбирать порт автоматически",
+  "Generate SoundBot pairing code": "Создать код сопряжения SoundBot",
+  "SoundBot pairing code (one use within two minutes)": "Код сопряжения SoundBot (действует две минуты и используется один раз)"
 }

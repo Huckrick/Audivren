@@ -582,5 +582,9 @@
   "total": "합계",
   "{tag} On Finished (Sequential)": "{tag} 재생 완료 시(순차)",
   "{tag} On Start (Parallel)": "{tag} 시작 시(병렬)",
-  "{tag} Play ({name})": "{tag} 재생({name})"
+  "{tag} Play ({name})": "{tag} 재생({name})",
+  "Preferred port": "우선 포트",
+  "Select a port automatically": "포트 자동 선택",
+  "Generate SoundBot pairing code": "SoundBot 페어링 코드 생성",
+  "SoundBot pairing code (one use within two minutes)": "SoundBot 페어링 코드(2분 이내에 한 번만 사용 가능)"
 }

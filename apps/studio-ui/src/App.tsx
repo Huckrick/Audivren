@@ -43,7 +43,7 @@ import type { HierarchyKind } from './explorer-tree.js';
 import { ProfilerWorkspace } from './profiler.js';
 import type { CaptureCategory, CaptureEntry } from './profiler.js';
 import { ProjectHub, SettingsModal } from './overlays.js';
-import { serveAapi, type AapiStatus } from './aapi.js';
+import { loadAapiPreferences, serveAapi, storeAapiPreferences, type AapiPreferences, type AapiStatus } from './aapi.js';
 import {
   ContextMenu,
   hasObjectDrag,
@@ -255,6 +255,8 @@ export function App({ initial }: { initial: Snapshot }) {
   const serverRevision = useRef(initial.revision);
   const savedAapiRevision = useRef({ editor: 0, host: initial.revision });
   const [aapiStatus, setAapiStatus] = useState<AapiStatus>({ enabled: false });
+  const [aapiPreferences, setAapiPreferences] = useState(loadAapiPreferences);
+  const aapiConfiguration = useRef(Promise.resolve());
   const projectEpoch = useRef(0);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
   const player = useRef(new Audition()).current;
@@ -414,6 +416,26 @@ export function App({ initial }: { initial: Snapshot }) {
 
   const aapiEditor = useRef({ model, save: () => save(false) });
   aapiEditor.current = { model, save: () => save(false) };
+  const changeAapiPreferences = (preferences: AapiPreferences) => {
+    storeAapiPreferences(preferences);
+    setAapiPreferences(preferences);
+  };
+  useEffect(() => {
+    if (!aapiAvailable) return;
+    let active = true;
+    aapiConfiguration.current = aapiConfiguration.current.then(async () => {
+      if (!active) return;
+      try {
+        const response = await aapiControl<AapiStatus>(aapiPreferences.enabled
+          ? { command: 'start', project_id: model.project.projectId, preferred_port: aapiPreferences.port }
+          : { command: 'stop' });
+        if (active) setAapiStatus(response);
+      } catch (error) {
+        if (active) setAapiStatus({ enabled: false, error: error instanceof Error ? error.message : String(error) });
+      }
+    });
+    return () => { active = false; };
+  }, [aapiPreferences, model]);
   useEffect(() => {
     const sessionId = aapiStatus.sessionId;
     if (!sessionId) return;
@@ -2539,7 +2561,8 @@ export function App({ initial }: { initial: Snapshot }) {
           t={t}
           onEditProject={edit}
           aapi={aapiAvailable ? aapiStatus : undefined}
-          onAapiChange={setAapiStatus}
+          aapiPreferences={aapiPreferences}
+          onAapiPreferenceChange={changeAapiPreferences}
           onOpenHub={() => setShowHub(true)}
           onNewProject={() =>
             void run(async () => {

@@ -4,7 +4,9 @@ AAPI automates the open project in desktop Studio. The external draft is the sam
 
 ## Connect
 
-In Studio, open **Settings → Automation & AAPI**, enable AAPI, and issue an access token. Choose **Allow edits and builds** for authoring or media delivery. Copy the connection URL and token to your trusted local client. Access ends when you revoke the grant, switch projects, disable AAPI, or close Studio.
+AAPI starts when desktop Studio opens and listens on IPv4 loopback. In **Settings → Automation & AAPI**, choose automatic selection or a preferred port (`53871`, `53873`, or `53879`). Studio tries the other presets if the preferred port is busy, then asks the OS for a free port. The connection URL shows the port actually in use.
+
+For a script, enter a tool name and **Issue access token**. Select **Allow edits and builds** to grant authoring access. Copy the connection URL and token to your trusted local client. Access ends when you revoke the grant, switch projects, change the preferred port, disable AAPI, or close Studio.
 
 Set `AUDIVREN_AAPI_URL` and `AUDIVREN_AAPI_TOKEN` in a local process environment. One call from the source checkout:
 
@@ -49,4 +51,12 @@ See the [machine-readable request schema](AAPI.schema.json) and the [authoring d
 
 Send a WAV or FLAC to `POST /aapi/v1/media` with the same Bearer token, a `Content-Length`, a type of `audio/wav` or `audio/flac`, and `X-Audivren-Filename` such as `clip.wav`. Up to 64 MiB per upload and four staged uploads are accepted. The receipt contains the short-lived `uploadId`, source hash, sample rate, channel count and number of frames. The receipt is scoped to its grant and project session. A media receipt never treats a client file name as a file path.
 
-In SoundBot, select **Audivren** in the Middleware Workspace. Paste the address and token. Select a WorkUnit for a new asset or select an existing asset for a replacement. Add library clips or selections to the timeline, select the destination SoundBank when adding, and choose **Deliver to Audivren**. Listen and save in Studio, or use Undo to restore the previous source. SoundBot establishes the local connection and renders the WAV using its existing mixer.
+In Studio, select **Allow edits and builds** and choose **Generate SoundBot pairing code**. In SoundBot, choose **Audivren** in the Middleware Workspace, paste the code, and connect. Verify the project name displayed after pairing. SoundBot looks for Studio on the preset ports and uses the port embedded in the code for the exchange, including when Studio has fallen back to an OS-assigned port. You can also connect using a URL and token.
+
+Select a WorkUnit for a new asset or select an existing asset for a replacement. Add library clips or selections to the timeline, select the destination SoundBank when adding, and choose **Deliver to Audivren**. SoundBot renders a WAV using its mixer. Listen and save in Studio, or use Undo to restore the previous source.
+
+### Local discovery and pairing
+
+- `POST /aapi/v1/hello` returns `{"service":"audivren-aapi","version":1}` without credentials.
+- `POST /aapi/v1/pair` accepts JSON `{"code":"<port>-XXXX-XXXX"}` and returns `{"id":"…","token":"…"}`. A code expires after two minutes, one successful exchange, or five incorrect attempts. Studio chooses the grant's access level when the code is generated. SoundBot keeps the token in memory.
+- Pairing failures include `AAPI_PAIRING_INVALID` (HTTP 403) and `AAPI_PAIRING_INACTIVE` (HTTP 409). All routes require the matching loopback Host header and reject browser-origin requests. Project and media routes require a grant.

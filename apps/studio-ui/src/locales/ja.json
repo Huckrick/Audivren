@@ -582,5 +582,9 @@
   "total": "合計",
   "{tag} On Finished (Sequential)": "{tag} の再生後（順次）",
   "{tag} On Start (Parallel)": "{tag} の開始時（並列）",
-  "{tag} Play ({name})": "{tag} 再生（{name}）"
+  "{tag} Play ({name})": "{tag} 再生（{name}）",
+  "Preferred port": "優先ポート",
+  "Select a port automatically": "ポートを自動選択",
+  "Generate SoundBot pairing code": "SoundBot のペアリングコードを生成",
+  "SoundBot pairing code (one use within two minutes)": "SoundBot のペアリングコード（2 分以内に 1 回のみ有効）"
 }

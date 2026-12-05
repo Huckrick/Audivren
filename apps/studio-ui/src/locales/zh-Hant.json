@@ -582,5 +582,9 @@
   "total": "總物件",
   "{tag} On Finished (Sequential)": "{tag} 播完（順序串聯）",
   "{tag} On Start (Parallel)": "{tag} 同時（並列分支）",
-  "{tag} Play ({name})": "{tag} 播放（{name}）"
+  "{tag} Play ({name})": "{tag} 播放（{name}）",
+  "Preferred port": "偏好連接埠",
+  "Select a port automatically": "自動選擇連接埠",
+  "Generate SoundBot pairing code": "產生 SoundBot 配對碼",
+  "SoundBot pairing code (one use within two minutes)": "SoundBot 配對碼（兩分鐘內限用一次）"
 }
