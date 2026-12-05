@@ -9,6 +9,7 @@ import type {
 } from 'react';
 import { createScene } from './scene.js';
 import type { Audition, SpatialAuditionState } from './player.js';
+import { RESET_SCENE_POSE, SCENE_ATTENUATION, sceneDistance, sceneDistanceGain } from './preview-spatial.js';
 import type { Peaks } from './host.js';
 import type { MenuItem } from './interactions.js';
 
@@ -513,6 +514,12 @@ export function RtpcCurveChart({
   );
 }
 
+const distanceCurveY = (distance: number) => 12 - 2.2 * 20 * Math.log10(sceneDistanceGain(distance));
+const distanceCurve = Array.from({ length: 61 }, (_, index) => {
+  const distance = index * SCENE_ATTENUATION.maxDistance / 60;
+  return `${24 + 8 * distance},${distanceCurveY(distance)}`;
+}).join(' ');
+
 export function SpatialView({
   player,
   spatial,
@@ -527,7 +534,7 @@ export function SpatialView({
   spatial: SpatialAuditionState;
   runtimeVersion: number;
   isPlaying: boolean;
-  targetLabel: string;
+  targetLabel: string | undefined;
   onChange(patch: Partial<SpatialAuditionState>): void;
   onTogglePlay(): void;
   t: Translate;
@@ -600,10 +607,10 @@ export function SpatialView({
     return () => cancelAnimationFrame(raf);
   }, [isPlaying, player]);
 
-  const distance = Math.hypot(x, y - 0.5, z);
+  const distance = sceneDistance(x, y, z);
   const worldAzimuth = (Math.atan2(x, -z) * 180) / Math.PI;
   const relAzimuth = (((worldAzimuth - yawDeg + 540) % 360) - 180);
-  const attenDb = distance <= 1 ? 0 : -20 * Math.log10(Math.min(30, distance));
+  const attenDb = 20 * Math.log10(sceneDistanceGain(distance));
 
   // True 1:1 square centered radar coordinates (circles NEVER stretch when panel widens!)
   const cx = radarW / 2;
@@ -639,13 +646,22 @@ export function SpatialView({
     }
   };
 
+  const resetPose = () => {
+    if (dragRafRef.current) cancelAnimationFrame(dragRafRef.current);
+    dragRafRef.current = 0;
+    pendingDragRef.current = null;
+    setDragging(false);
+    onChange(RESET_SCENE_POSE);
+  };
+
   return (
     <>
       <div className="spatial-toolbar">
         <div className="button-row">
-          <button type="button" className={`btn compact ${isPlaying ? 'danger' : 'primary'}`} onClick={onTogglePlay}>
-            {isPlaying ? t('停止 3D 试听 (Space)', 'Stop 3D (Space)') : t("3D 试听 {target}（空格）", "Audition {target} (Space)", { target: targetLabel })}
+          <button type="button" className={`btn compact ${isPlaying ? 'danger' : 'primary'}`} onClick={onTogglePlay} disabled={!targetLabel && !isPlaying}>
+            {isPlaying ? t('停止 3D 试听 (Space)', 'Stop 3D (Space)') : t("3D 试听 {target}（空格）", "Audition {target} (Space)", { target: targetLabel ?? '' })}
           </button>
+          <button type="button" className="btn compact" onClick={resetPose}>{t('复位位置', 'Reset Position')}</button>
           <label className="check" style={{ margin: 0, fontSize: 11.5 }}>
             <input type="checkbox" checked={loop} onChange={(e) => onChange({ loop: e.target.checked })} />
             {t('循环连续试听（便于拖动听声像）', 'Loop preview (drag live)')}
@@ -768,12 +784,19 @@ export function SpatialView({
           onChange={(e) => onChange({ yawDeg: Number(e.target.value) })}
         />
       </label>
-      <p className="muted">
-        {t(
-          '3D 声源自动以单声道点声源进入 HRTF / Equalpower 空间化，并由 Core 单一计算距离衰减；开启“循环连续试听”后直接拖动雷达即可实时听辨声像移动。',
-          '3D emitters spatialize as mono point sources through HRTF/Equalpower with single-owner Core distance attenuation; enable Loop preview to hear smooth panning while dragging.',
-        )}
-      </p>
+      <figure className="scene-distance-curve">
+        <figcaption>{t('场景距离衰减曲线', 'Scene Distance Attenuation Curve')}</figcaption>
+        <svg viewBox="0 0 282 99" role="img" aria-label={t('场景距离衰减曲线', 'Scene Distance Attenuation Curve')}>
+          <path d="M24 12 V78 H264 M24 45 H264 M104 12 V78 M184 12 V78 M264 12 V78" fill="none" stroke="currentColor" opacity="0.18" />
+          <polyline points={distanceCurve} fill="none" stroke="#66b7ff" strokeWidth="2" />
+          <circle cx={24 + Math.min(SCENE_ATTENUATION.maxDistance, distance) * 8} cy={distanceCurveY(distance)} r="3" fill="#fff" />
+          <g fill="currentColor" fontSize="8">
+            <text x="0" y="15">0 dB</text><text x="0" y="80">−30</text>
+            <text x="24" y="92">0 m</text><text x="100" y="92">10</text>
+            <text x="180" y="92">20</text><text x="252" y="92">30 m</text>
+          </g>
+        </svg>
+      </figure>
     </>
   );
 }

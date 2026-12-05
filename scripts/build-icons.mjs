@@ -1,4 +1,6 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import { root } from './rust-env.mjs';
@@ -86,8 +88,23 @@ try {
   );
   await writeFile(resolve(iconDir, 'icon.ico'), ico);
 
-  // Write standard multi-resolution macOS ICNS (icp4..ic14)
-  const icns = buildIcns([
+  // Use Apple's encoder on macOS for the Dock and Finder representations.
+  const iconPath = resolve(iconDir, 'icon.icns');
+  if (process.platform === 'darwin') {
+    const temp = await mkdtemp(resolve(tmpdir(), 'audivren-icon-'));
+    try {
+      const iconset = resolve(temp, 'Audivren.iconset');
+      await mkdir(iconset);
+      for (const size of [16, 32, 128, 256, 512]) {
+        await writeFile(resolve(iconset, `icon_${size}x${size}.png`), pngBySize.get(size));
+        await writeFile(resolve(iconset, `icon_${size}x${size}@2x.png`), pngBySize.get(size * 2));
+      }
+      execFileSync('iconutil', ['-c', 'icns', '-o', iconPath, iconset]);
+    } finally {
+      await rm(temp, { recursive: true, force: true });
+    }
+  } else {
+    await writeFile(iconPath, buildIcns([
     { type: 'icp4', data: pngBySize.get(16) },
     { type: 'icp5', data: pngBySize.get(32) },
     { type: 'icp6', data: pngBySize.get(64) },
@@ -99,8 +116,8 @@ try {
     { type: 'ic12', data: pngBySize.get(64) },
     { type: 'ic13', data: pngBySize.get(256) },
     { type: 'ic14', data: pngBySize.get(512) },
-  ]);
-  await writeFile(resolve(iconDir, 'icon.icns'), icns);
+    ]));
+  }
 
   // Render crisp Brand & App Icon preview sheet for visual inspection
   await page.setViewportSize({ width: 1200, height: 680 });

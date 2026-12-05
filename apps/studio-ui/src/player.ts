@@ -1,12 +1,14 @@
 import { createSpatialMediaAudioRuntime } from '@audivren/runtime-web/standard-spatial-media';
 import type { SpatialMediaAudioRuntime } from '@audivren/runtime-web/standard-spatial-media';
-import type { Pose, PreparationHandle, Result, StandardEventHandle } from '@audivren/contracts';
+import type { PreparationHandle, Result, StandardEventHandle } from '@audivren/contracts';
 import { CancellationSource, evaluateCurve, planActions } from '@audivren/runtime-core';
 import { PreviewCache } from './preview-cache.js';
 import { PreviewClock } from './preview-clock.js';
 import { PreviewSelection } from './preview-selection.js';
 import { assetURL, documents, StudioAssets } from './host.js';
 import type { Asset, Event, Project, Sound } from './model.js';
+import { CENTER_SOURCE, listenerPose, RESET_SCENE_POSE, SCENE_ATTENUATION, sceneDistance, sceneDistanceGain, sourcePosition } from './preview-spatial.js';
+import type { SourceDirection } from './preview-spatial.js';
 
 export const unwrap = <T>(r: Result<T>): T => {
   if (!r.ok) throw new Error(r.error.code);
@@ -38,6 +40,7 @@ interface DirectVoice {
   filter?: BiquadFilterNode;
   distGain?: GainNode;
   panner?: PannerNode;
+  sourcePanner?: PannerNode;
   baseGainDb: number;
   basePitchSemitones: number;
   busChain: string[];
@@ -56,21 +59,6 @@ const dbToLin = (db: number): number => {
 };
 
 const linToDb = (v: number): number => (v <= 1e-6 ? -120 : Math.max(-120, 20 * Math.log10(v)));
-
-function listenerPoseFromYaw(yawDeg: number): Pose {
-  const rad = (yawDeg * Math.PI) / 180;
-  return {
-    position: [0, 0.5, 0],
-    forward: [Math.sin(rad), 0, -Math.cos(rad)],
-    up: [0, 1, 0],
-  };
-}
-
-function coreDistanceAttenuation(x: number, y: number, z: number, refDistance = 1, maxDistance = 30, rolloff = 1): number {
-  const dist = Math.hypot(x, y - 0.5, z);
-  const clamped = Math.min(maxDistance, Math.max(refDistance, dist));
-  return refDistance / (refDistance + rolloff * (clamped - refDistance));
-}
 
 /** WebKit/WKWebView-safe smooth AudioParam update (no cancel races, zero zipper noise on 120Hz drags). */
 function setParamSmoothTarget(param: AudioParam, value: number, now: number, timeConstant = 0.012) {
@@ -119,13 +107,11 @@ export class Audition {
   private listeners = new Set<() => void>();
 
   private spatial: SpatialAuditionState = {
-    x: 3,
-    y: 0.5,
-    z: -2,
-    yawDeg: 0,
+    ...RESET_SCENE_POSE,
     model: 'hrtf',
     loop: true,
   };
+  private sourceDirection = CENTER_SOURCE;
 
   /** Subscribe to discrete playback state transitions (start / stop / pause / resume / dispose). */
   subscribe(listener: () => void): () => void {
@@ -202,13 +188,13 @@ export class Audition {
     const prevModel = this.spatial.model;
     this.spatial = { ...this.spatial, ...next };
     const { x, y, z, yawDeg, model } = this.spatial;
-    const lPose = listenerPoseFromYaw(yawDeg);
+    const lPose = listenerPose(yawDeg);
 
     // 1. Update live formal runtime (if active)
     if (this.runtime) {
       if (prevModel !== model && this.emitterId !== undefined) {
         this.runtime.removeEmitter(this.emitterId);
-        const created = this.runtime.createEmitter({ model, refDistance: 1, maxDistance: 30, rolloff: 1 });
+        const created = this.runtime.createEmitter({ model, ...SCENE_ATTENUATION });
         if (created.ok) {
           this.emitterId = created.value;
           this.runtimeSpatialModel = model;
@@ -223,7 +209,7 @@ export class Audition {
     }
 
     // 2. Update any live direct 3D preview voices + Web Audio listener smoothly (WebKit-safe setTargetAtTime)
-    if (this.context && this.context.state !== 'closed' && this.directVoices.size > 0) {
+    if (this.context && this.context.state !== 'closed' && [...this.directVoices].some((voice) => voice.panner)) {
       const now = this.context.currentTime;
       const listener = this.context.listener;
       if (listener.positionX && listener.forwardX && listener.upX) {
@@ -247,7 +233,7 @@ export class Audition {
           lPose.up[2],
         );
       }
-      const atten = coreDistanceAttenuation(x, y, z);
+      const atten = sceneDistanceGain(sceneDistance(x, y, z));
       for (const v of this.directVoices) {
         if (v.panner) {
           const desiredModel: PanningModelType = model === 'hrtf' ? 'HRTF' : 'equalpower';
@@ -263,6 +249,23 @@ export class Audition {
         if (v.distGain) {
           setParamSmoothTarget(v.distGain.gain, atten, now, 0.015);
         }
+      }
+    }
+  }
+
+  syncSourceDirection(direction: SourceDirection) {
+    this.sourceDirection = direction;
+    const [x, y, z] = sourcePosition(direction);
+    for (const voice of this.directVoices) {
+      const panner = voice.sourcePanner;
+      if (!panner) continue;
+      if (panner.positionX) {
+        const now = panner.context.currentTime;
+        setParamSmoothTarget(panner.positionX, x, now);
+        setParamSmoothTarget(panner.positionY, y, now);
+        setParamSmoothTarget(panner.positionZ, z, now);
+      } else {
+        panner.setPosition(x, y, z);
       }
     }
   }
@@ -351,6 +354,7 @@ export class Audition {
       loop?: { startFrame: number; endFrame: number; sampleRateHz: number } | null;
       forceLoop?: boolean;
       spatial?: boolean;
+      sourcePositioning?: boolean;
       busChain?: string[];
       bindings?: NonNullable<Sound['bindings']>;
       stateOffsets?: NonNullable<Sound['stateOffsets']>;
@@ -412,9 +416,12 @@ export class Audition {
       stateOffsets: options.stateOffsets ?? [],
     };
 
-    if (options.spatial) {
-      const { x, y, z, yawDeg, model } = this.spatial;
-      const lPose = listenerPoseFromYaw(yawDeg);
+    if (options.spatial || options.sourcePositioning) {
+      const { yawDeg, model } = this.spatial;
+      const [x, y, z] = options.spatial
+        ? [this.spatial.x, this.spatial.y, this.spatial.z] as const
+        : sourcePosition(this.sourceDirection);
+      const lPose = listenerPose(options.spatial ? yawDeg : 0);
       const listener = ctx.listener;
       if (listener.positionX && listener.forwardX && listener.upX) {
         listener.positionX.setValueAtTime(lPose.position[0], now);
@@ -437,10 +444,8 @@ export class Audition {
           lPose.up[2],
         );
       }
-      const distGain = ctx.createGain();
-      distGain.gain.value = coreDistanceAttenuation(x, y, z);
       const panner = ctx.createPanner();
-      panner.panningModel = model === 'hrtf' ? 'HRTF' : 'equalpower';
+      panner.panningModel = !options.spatial || model === 'hrtf' ? 'HRTF' : 'equalpower';
       panner.channelCount = 1;
       panner.channelCountMode = 'explicit';
       panner.distanceModel = 'inverse';
@@ -455,11 +460,18 @@ export class Audition {
       } else {
         panner.setPosition(x, y, z);
       }
-      tail.connect(distGain);
-      distGain.connect(panner);
+      if (options.spatial) {
+        const distGain = ctx.createGain();
+        distGain.gain.value = sceneDistanceGain(sceneDistance(x, y, z));
+        tail.connect(distGain);
+        tail = distGain;
+        voice.distGain = distGain;
+        voice.panner = panner;
+      } else {
+        voice.sourcePanner = panner;
+      }
+      tail.connect(panner);
       panner.connect(dest);
-      voice.distGain = distGain;
-      voice.panner = panner;
     } else {
       tail.connect(dest);
     }
@@ -474,6 +486,7 @@ export class Audition {
         instanceGain.disconnect();
         voice.distGain?.disconnect();
         voice.panner?.disconnect();
+        voice.sourcePanner?.disconnect();
       } catch {
         /* already disconnected */
       }
@@ -518,7 +531,7 @@ export class Audition {
     assetUuid: string,
     loop?: { startFrame: number; endFrame: number; sampleRateHz: number } | null,
     gainDb = 0,
-    options: { cacheKey?: string; spatial?: boolean; forceLoop?: boolean; asset?: Asset } = {},
+    options: { cacheKey?: string; sourcePositioning?: boolean; forceLoop?: boolean; asset?: Asset } = {},
   ) {
     this.stop();
     const gen = ++this.directGeneration;
@@ -542,7 +555,7 @@ export class Audition {
       gainDb,
       loop: loop ?? null,
       forceLoop: Boolean(options.forceLoop),
-      spatial: Boolean(options.spatial),
+      sourcePositioning: Boolean(options.sourcePositioning),
     });
   }
 
@@ -566,7 +579,7 @@ export class Audition {
     sound: Sound,
     liveSyncs: Record<string, string | number>,
     userVolDb: number,
-    options: { spatial?: boolean; forceLoop?: boolean } = {},
+    options: { sourcePositioning?: boolean; forceLoop?: boolean } = {},
   ) {
     this.stop();
     this.userVolDb = userVolDb;
@@ -608,7 +621,7 @@ export class Audition {
           ...(leaf.filterHz !== undefined ? { filterHz: leaf.filterHz } : {}),
           loop: leaf.asset.loop ? { ...leaf.asset.loop, sampleRateHz: leaf.asset.sampleRateHz } : null,
           forceLoop: Boolean(options.forceLoop),
-          spatial: Boolean(options.spatial),
+          sourcePositioning: Boolean(options.sourcePositioning),
           busChain: leaf.busChain,
           bindings: leaf.bindings, stateOffsets: leaf.stateOffsets, basePitchSemitones: leaf.basePitchSemitones,
         });
@@ -959,7 +972,7 @@ export class Audition {
       this.buildId = buildId;
       this.mediaMode = mediaMode;
       this.runtimeSpatialModel = model;
-      this.emitterId = unwrap(next.createEmitter({ model, refDistance: 1, maxDistance: 30, rolloff: 1 }));
+      this.emitterId = unwrap(next.createEmitter({ model, ...SCENE_ATTENUATION }));
       this.runtimeVersion++;
       this.notify();
     } catch (error) {
@@ -980,11 +993,11 @@ export class Audition {
         if (this.runtimeSpatialModel !== this.spatial.model) {
           this.runtime.removeEmitter(this.emitterId);
           this.emitterId = unwrap(
-            this.runtime.createEmitter({ model: this.spatial.model, refDistance: 1, maxDistance: 30, rolloff: 1 }),
+            this.runtime.createEmitter({ model: this.spatial.model, ...SCENE_ATTENUATION }),
           );
           this.runtimeSpatialModel = this.spatial.model;
         }
-        this.runtime.setListener(listenerPoseFromYaw(yawDeg));
+        this.runtime.setListener(listenerPose(yawDeg));
         this.runtime.setEmitter(this.emitterId, { position: [x, y, z], forward: [0, 0, -1], up: [0, 1, 0] });
       } else {
         this.runtime.setListener({ position: [0, 0.5, 0], forward: [0, 0, -1], up: [0, 1, 0] });

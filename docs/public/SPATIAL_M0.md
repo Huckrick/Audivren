@@ -13,3 +13,9 @@ Firefox Listener 尚无对应 AudioParam 的路径使用原生 setPosition/setOr
 Emitter 绑定的 dispose 幂等，移除宿主对象引用、停止相关逻辑实例；等待 native ended 才释放 Panner 与资产引用。`unbindListener()` 丢弃相机引用并重置默认姿态。场景退出先 adapter.dispose()，再 runtime.dispose()。2D Micro 没有空间实现；例子自带的 three renderer 体积与 SDK 分开。
 
 验证台：`pnpm dev:m0` → `/m0/three/`。自动化量化左右翻转、监听旋转、2 倍距离 0.5 振幅、8 HRTF 上限、解绑清理及真实 WebGL 场景；不是声卡、HRTF 听感或真实 GPU/移动设备性能认证。
+
+## Studio 试听
+
+- **Mixer → Source Positioning Preview** 选择普通 Buffer 音频素材，用固定在听者一米处的双耳点声源调整方位角和仰角。试听复用关联单音源 Sound 的混音路由。各素材的角度在当前 Studio 会话中独立保留，复位后回到正前方。使用 Media 播放的长曲保留原有播放器入口。
+- **Game Scene 3D Audition** 选择 Event，移动右手米制的发声体，或转动听者。复位将发声体放到听者正前方一米并归零听者朝向。距离曲线和试听增益都调用 Core 的同一计算。RTPC 在 **Parameter & Curve** 编辑，Studio 的实时参数可试听已有 Event／Sound 绑定。
+- 引擎通过 `createEmitter` 设置距离、滚降和可选锥形参数，通过 `setEmitter`、`setListener` 更新世界坐标。Studio 的位置、视角和混音台素材方向是试听状态。游戏侧的参数绑定沿用工程已有的 RTPC 契约。 [Audiokinetic 的监听者相对定位与距离衰减](https://www.audiokinetic.com/download/documents/WwiseProjectAdventure_en.pdf#page=44)

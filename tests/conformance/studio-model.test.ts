@@ -47,7 +47,7 @@ describe('Studio CommandModel', () => {
     expect(model.canRedo).toBe(false);
   });
 
-  it('imports lossless assets with linked sound, event, bank, and unreviewed license', () => {
+  it('imports lossless assets with linked sounds and unreviewed licenses, then links Banks explicitly', () => {
     const model = new CommandModel(baseProject());
     model.import([
       {
@@ -68,10 +68,39 @@ describe('Studio CommandModel', () => {
     ]);
     expect(model.project.assets).toHaveLength(1);
     expect(model.project.sounds).toHaveLength(1);
-    expect(model.project.events).toHaveLength(1);
-    expect(model.project.banks).toHaveLength(1);
-    expect(model.project.banks[0]!.entryEvents).toContain(model.project.events[0]!.uuid);
+    expect(model.project.events).toHaveLength(0);
+    expect(model.project.banks).toHaveLength(0);
     expect(model.project.licenses?.[0]?.rights).toBe('unreviewed');
+
+    const eventId = model.createEventForSound(model.project.sounds[0]!.uuid)!;
+    expect(model.project.banks).toHaveLength(0);
+    const bank = model.createBankForWorkUnit()!;
+    expect(model.project.banks[0]!.entryEvents).toEqual([]);
+    const otherEvent = model.createEventInWorkUnit()!;
+    const copiedEvent = model.duplicate('events', eventId)!;
+    expect(model.project.banks[0]!.entryEvents).toEqual([]);
+
+    model.dropOntoBank(bank, 'events', eventId);
+    model.dropOntoBank(bank, 'events', otherEvent);
+    const otherBank = model.createBankForWorkUnit()!;
+    model.dropOntoBank(otherBank, 'events', eventId);
+    model.dropOntoBank(otherBank, 'assets', model.project.assets[0]!.uuid);
+    const before = structuredClone(model.project);
+
+    model.remove('events', eventId);
+    expect(model.project.events.map((e) => e.uuid)).toEqual([otherEvent, copiedEvent]);
+    expect(model.project.workUnits[0]!.objects).not.toContain(eventId);
+    expect(model.project.banks.map((entry) => entry.entryEvents)).toEqual([[otherEvent], []]);
+    expect(model.project.banks[1]!.dynamicKeep).toEqual(before.banks[1]!.dynamicKeep);
+    expect(model.project.sounds).toEqual(before.sounds);
+    expect(model.project.assets).toEqual(before.assets);
+    const deleted = structuredClone(model.project);
+    model.undo();
+    expect(model.project).toEqual(before);
+    model.redo();
+    expect(model.project).toEqual(deleted);
+    model.remove('events', otherEvent);
+    expect(model.project.banks[0]!.entryEvents).toEqual([]);
   });
 
   it('prevents deleting referenced objects or the Master bus', () => {
@@ -119,6 +148,7 @@ describe('Studio CommandModel', () => {
         trimDb: 0,
       },
     ]);
+    model.createEventForSound(model.project.sounds[0]!.uuid);
     const ev = model.project.events[0]!;
     const asset = model.project.assets[0]!;
     const dupId = model.duplicate('events', ev.uuid);
@@ -209,7 +239,7 @@ describe('Studio CommandModel', () => {
         trimDb: 0,
       },
     ]);
-    const evId = model.project.events[0]!.uuid;
+    const evId = model.createEventForSound(model.project.sounds[0]!.uuid)!;
     const idx1 = model.insertEventActionWired(evId, 'play', { from: 0, on: 'end' });
     const idx2 = model.insertEventActionWired(evId, 'setGain', { from: idx1!, on: 'end' });
     expect(idx1).toBe(1);
@@ -298,7 +328,7 @@ describe('Studio CommandModel', () => {
         },
       );
     });
-    const evId = model.project.events[0]!.uuid;
+    const evId = model.createEventForSound(model.project.sounds[0]!.uuid)!;
     const childIdx = model.insertEventActionWired(evId, 'play', { from: 0, on: 'end' })!;
     model.execute('Set delay', (p) => {
       const a = p.events[0]!.actions[0]!;
@@ -352,7 +382,7 @@ describe('Studio CommandModel', () => {
       },
     ]);
     const assetId = model.project.assets[0]!.uuid;
-    const evId = model.project.events[0]!.uuid;
+    const evId = model.createEventForSound(model.project.sounds[0]!.uuid)!;
 
     // 1. Reordering actions remaps after.index cleanly
     model.insertEventActionWired(evId, 'setGainBus', { from: 0, on: 'end' });
@@ -371,7 +401,7 @@ describe('Studio CommandModel', () => {
     expect(() => model.dropOntoContainer(cB, 'sounds', cA)).toThrow(/cyclic/i);
 
     // 4. Bank dependency cycle drop MUST throw (Bank1 -> Bank2, then Bank2 -> Bank1 rejected)
-    const bank1 = model.project.banks[0]!.uuid;
+    const bank1 = model.createBankForWorkUnit()!;
     const bank2 = model.createBankForWorkUnit()!;
     model.dropOntoBank(bank1, 'banks', bank2);
     expect(() => model.dropOntoBank(bank2, 'banks', bank1)).toThrow(/cyclic/i);
@@ -428,11 +458,10 @@ describe('Studio CommandModel', () => {
       },
     ]);
     // Keep only event 0 in bank 0, and attach asset 2 as an unwired blueprint node
-    const firstEv = unwiredOnly.project.events[0]!.uuid;
+    const firstEv = unwiredOnly.createEventForSound(unwiredOnly.project.sounds[0]!.uuid)!;
     const secondSound = unwiredOnly.project.sounds[1]!.uuid;
-    unwiredOnly.execute('Trim bank to single event', (p) => {
-      p.banks[0]!.entryEvents = [firstEv];
-    });
+    const bank = unwiredOnly.createBankForWorkUnit()!;
+    unwiredOnly.dropOntoBank(bank, 'events', firstEv);
     unwiredOnly.dropOntoEvent(firstEv, 'sounds', secondSound);
     const closure = resolveBankClosure(unwiredOnly.project, unwiredOnly.project.banks[0]!);
     expect(closure.assets.map((a) => a.uuid)).toEqual(['00000000-0000-4000-8000-000000000701']);

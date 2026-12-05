@@ -10,6 +10,7 @@ fn main() {
             "project_choose",
             "media_choose",
             "media_import_bytes",
+            "studio_quit",
         ]),
     ))
     .expect("Tauri build configuration");

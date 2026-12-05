@@ -170,6 +170,23 @@ pub struct StudioHost {
     cancelled: Arc<AtomicBool>,
 }
 impl StudioHost {
+    /// Removes recovery for the active draft when the editor explicitly chooses to discard it.
+    pub fn discard_autosave(&self, project_id: &str, revision: u64) -> Outcome<()> {
+        let s = lock(&self.session)?;
+        if s.revision != revision || s.project["projectId"].as_str() != Some(project_id) {
+            return Err("STALE_REVISION".into());
+        }
+        let relative = ".audivren/autosave.json";
+        match fs::symlink_metadata(s.root.join(relative)) {
+            Ok(_) => {
+                let path = project_path(&s.root, relative, false)?;
+                fs::remove_file(path).map_err(|_| "DISCARD_FAILED".into())
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
+            Err(_) => Err("DISCARD_FAILED".into()),
+        }
+    }
+
     pub fn new(base: PathBuf, toolchain: PathBuf, export_site: PathBuf) -> Outcome<Self> {
         fs::create_dir_all(&base).map_err(|_| "CREATE_FAILED")?;
         let root = base.join("Untitled");
@@ -1064,6 +1081,43 @@ mod tests {
         assert!(host.read_asset("build/../project.audivren.json").is_err());
 
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn discarding_the_current_draft_removes_only_its_recovery_file() {
+        let dir = std::env::temp_dir().join(format!("audivren-discard-{}", uuid().unwrap()));
+        let host = StudioHost::new(dir.clone(), dir.clone(), dir.clone()).unwrap();
+        let saved = host.snapshot().unwrap();
+        let saved_id = saved.project["projectId"].as_str().unwrap();
+        let mut edited = saved.project.clone();
+        edited["name"] = json!("Unsaved title");
+        let auto = host
+            .call(Request::ProjectSave {
+                project: edited,
+                revision: saved.revision,
+                autosave: true,
+            })
+            .unwrap();
+        let draft_revision = auto["revision"].as_u64().unwrap();
+
+        assert_eq!(
+            host.discard_autosave(saved_id, saved.revision),
+            Err("STALE_REVISION".into())
+        );
+        assert_eq!(
+            host.discard_autosave("different-project", draft_revision),
+            Err("STALE_REVISION".into())
+        );
+        assert!(host.snapshot().unwrap().recovery_available);
+        host.discard_autosave(saved_id, draft_revision).unwrap();
+        host.discard_autosave(saved_id, draft_revision).unwrap();
+        let reopened = StudioHost::new(dir.clone(), dir.clone(), dir.clone())
+            .unwrap()
+            .snapshot()
+            .unwrap();
+        assert_eq!(reopened.project, saved.project);
+        assert!(!reopened.recovery_available);
+        fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]

@@ -34,6 +34,7 @@ export interface AapiEditor {
   model: CommandModel;
   savedVersion: number;
   savedHostRevision: number;
+  closing: boolean;
   save(): Promise<void>;
 }
 
@@ -216,14 +217,10 @@ async function stageEdits(sessionId: string, request: AapiRequest, project: Proj
           const bank = data.bankId === undefined ? undefined : find(draft, 'banks', uuid(data.bankId));
           if (data.displayName !== undefined) asset.name = text(data.displayName);
           scratch.import([asset], unit.uuid);
-          const next = scratch.project;
-          const event = next.events.at(-1)!;
-          const sound = next.sounds.at(-1)!;
-          if (bank && bank.uuid !== next.banks[0]!.uuid) {
-            next.banks[0]!.entryEvents = next.banks[0]!.entryEvents.filter((entry) => entry !== event.uuid);
-            find(next, 'banks', bank.uuid).entryEvents.push(event.uuid);
-          }
-          results.push({ kind: 'assets', uuid: asset.uuid, soundId: sound.uuid, eventId: event.uuid, bankId: bank?.uuid ?? next.banks[0]!.uuid });
+          const sound = scratch.project.sounds.at(-1)!;
+          const eventId = scratch.createEventForSound(sound.uuid)!;
+          if (bank) scratch.dropOntoBank(bank.uuid, 'events', eventId);
+          results.push({ kind: 'assets', uuid: asset.uuid, soundId: sound.uuid, eventId, ...(bank ? { bankId: bank.uuid } : {}) });
         } else {
           const target = find(draft, 'assets', uuid(data.assetId));
           if (target.sourceHash !== text(data.expectedSourceHash, 64)) throw new AapiError('SOURCE_CHANGED');
@@ -276,14 +273,15 @@ export async function serveAapi(sessionId: string, current: () => AapiEditor, ac
       }
     };
     const writeCheck = () => {
+      if (current().closing) throw new AapiError('STALE_REVISION', { revision: current().model.version });
       if (params.sessionId !== sessionId) throw new AapiError('SESSION_REVOKED');
       if (params.revision !== revision) throw new AapiError('STALE_REVISION', { revision });
       check();
     };
     const claim = async (uploadIds: string[] = []) => {
-      check();
+      writeCheck();
       await control('claim', { id: request.id, upload_ids: uploadIds });
-      check();
+      writeCheck();
     };
     const execute = async (): Promise<unknown> => {
       switch (request.method) {

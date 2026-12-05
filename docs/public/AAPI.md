@@ -44,7 +44,7 @@ Write fields are `sessionId`, the expected `revision` from `project.get`, and a 
 - `sound.create` takes `name`, `assetId`, `busId` and optional `uuid` and `workUnitId`.
 - `event.create` takes `uniqueName`, `busId`, `actions` and optional `uuid` and `workUnitId`. `event.update` takes `uuid` and the fields to change.
 - `bank.create` takes `name`, `entryEvents` and optional `uuid`. `bank.update` takes `uuid` and accepts `name`, replacement `entryEvents` and additive `addEvents`.
-- `media.import` takes an `uploadId`, optional `displayName` and `workUnitId`, and `bankId` when the project has Banks. In a new project, Studio creates its default Bank.
+- `media.import` takes an `uploadId`, optional `displayName` and `workUnitId`, and an explicit `bankId` when the project has SoundBanks. Delivery to a project with no SoundBanks creates the Asset, Sound and Event independently and omits `bankId` from its result.
 - `media.replace` takes an `uploadId`, `assetId` and `expectedSourceHash`. It preserves playback policy, authored markers, object IDs and references. Sample rate and channel count have to match. A replacement with a new hash enters Studio's normal rights review.
 
 See the [machine-readable request schema](AAPI.schema.json) and the [authoring document](CONTRACTS.md) for Event action types.

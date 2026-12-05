@@ -192,6 +192,25 @@ test('WP06 Studio end-to-end: starter project, edit, build, audition, and static
     await page.getByRole('button', { name: /3D 试听|3D Audition/ }).click();
     await expect(page.locator('.radar-stage svg')).toBeVisible();
     await expect(page.locator('.scene-wrap canvas')).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Scene Distance Attenuation Curve' })).toBeVisible();
+    const listenerYaw = page.getByRole('slider', { name: /Listener Yaw/ });
+    await listenerYaw.fill('45');
+    await page.getByRole('button', { name: 'Reset Position' }).click();
+    await expect(listenerYaw).toHaveValue('0');
+    await expect(page.getByLabel('Emitter Z')).toHaveValue('-1');
+
+    await page.getByRole('button', { name: 'Mixer', exact: true }).click();
+    await expect(page.getByRole('region', { name: 'Source Positioning Preview' })).toBeVisible();
+    await expect(page.locator('.radar-stage')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Audition Source Position' }).click();
+    await expect(page.getByRole('button', { name: 'Stop Audition' })).toBeVisible();
+    const azimuth = page.getByLabel('Azimuth');
+    await azimuth.fill('90');
+    await azimuth.press('Enter');
+    await expect(azimuth).toHaveValue('90');
+    await page.getByRole('button', { name: 'Reset Position' }).click();
+    await expect(azimuth).toHaveValue('0');
+    await page.getByRole('button', { name: 'Stop Audition' }).click();
 
     // Regression: Spacebar audition on an unbuilt Event MUST run in-memory — ZERO compiler_build & Performance Monitor stays IDLE!
     await page.locator('.explorer-b .wwise-row', { hasText: 'sfx.combo_hit' }).click();
@@ -254,6 +273,146 @@ test('WP06 Studio end-to-end: starter project, edit, build, audition, and static
     });
   } finally {
     server.kill('SIGTERM');
+    await rm(projectDir, { recursive: true, force: true });
+  }
+});
+
+test('Studio drop, explicit Bank membership, repeatable Event deletion and unsaved close guard', async ({ page }) => {
+  const projectDir = await mkdtemp(join(tmpdir(), 'audivren-studio-authoring-'));
+  const port = 4400 + Math.floor(Math.random() * 500);
+  const server = await startStudioServer(port, projectDir);
+  const projectFile = join(projectDir, 'Untitled', 'project.audivren.json');
+  try {
+    await page.goto(`http://127.0.0.1:${port}/`);
+    await page.getByRole('button', { name: 'Enter Workbench' }).click();
+    const tone = await readFile(resolve(root, 'tests/audio-golden/tone.wav'));
+    await page.locator('main.studio').evaluate((element, bytes) => {
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([new Uint8Array(bytes)], 'Dropped.wav', { type: 'audio/wav' }));
+      element.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+    }, [...tone]);
+    await expect(page.locator('.editor-heading h1')).toHaveText('Dropped.wav');
+    const guardActive = () => page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })));
+    expect(await guardActive()).toBe(true);
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect.poll(async () => {
+      const saved = JSON.parse(await readFile(projectFile, 'utf8'));
+      return [saved.assets.length, saved.sounds.length, saved.events.length, saved.banks.length];
+    }).toEqual([1, 1, 0, 0]);
+    await expect.poll(guardActive).toBe(false);
+
+    const explorer = page.locator('.explorer').first();
+    await explorer.getByRole('button', { name: 'A Hierarchy', exact: true }).click();
+    const sound = explorer.locator('.wwise-row', { hasText: 'Dropped' });
+    await sound.click({ button: 'right' });
+    await page.getByText('Create Play Event', { exact: true }).click();
+    await expect(page.locator('.editor-heading h1')).toHaveText('Dropped.play');
+
+    await explorer.getByRole('button', { name: 'A Banks', exact: true }).click();
+    await explorer.getByRole('button', { name: 'Import A', exact: true }).click();
+    const membership = page.getByRole('checkbox', { name: 'Dropped.play', exact: true });
+    await expect(membership).not.toBeChecked();
+    await membership.check();
+    await expect(membership).toBeChecked();
+
+    const events = page.locator('.explorer-b');
+    const eventRow = events.locator('.wwise-row', { hasText: 'Dropped.play' });
+    for (let iteration = 0; iteration < 2; iteration++) {
+      await eventRow.click();
+      await page.keyboard.press('Delete');
+      await expect(eventRow).toHaveCount(0);
+      if (iteration === 0) {
+        await page.getByRole('button', { name: 'Undo' }).click();
+        await expect(eventRow).toBeVisible();
+        await explorer.locator('.wwise-row', { hasText: 'Bank_Main' }).click();
+        await expect(membership).toBeChecked();
+      }
+    }
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect.poll(async () => {
+      const saved = JSON.parse(await readFile(projectFile, 'utf8'));
+      return [saved.events.length, saved.banks[0]?.entryEvents, saved.sounds.length];
+    }).toEqual([0, [], 1]);
+  } finally {
+    server.kill();
+    await rm(projectDir, { recursive: true, force: true });
+  }
+});
+
+test('Studio desktop quit dialog cancels, waits for save, and passes explicit discard to the host', async ({ page }) => {
+  const projectDir = await mkdtemp(join(tmpdir(), 'audivren-studio-quit-'));
+  const port = 4400 + Math.floor(Math.random() * 500);
+  const server = await startStudioServer(port, projectDir);
+  const projectFile = join(projectDir, 'Untitled', 'project.audivren.json');
+  try {
+    // Chrome hosts the same frontend bundle. Adapt the native event/quit calls and use the real
+    // StudioHost HTTP test transport for document saves.
+    await page.addInitScript(() => {
+      const callbacks: ((data: unknown) => void)[] = [];
+      let quitListener = -1;
+      window.addEventListener('test-native-quit', () => callbacks[quitListener]?.({ event: 'studio-quit-requested', id: quitListener }));
+      Object.assign(window, {
+        isTauri: true,
+        __TAURI_INTERNALS__: {
+          transformCallback(callback: (data: unknown) => void) { return callbacks.push(callback) - 1; },
+          async invoke(command: string, args: { handler?: number; request?: { command: string; autosave?: boolean }; discard?: unknown }) {
+            if (command === 'plugin:event|listen') {
+              quitListener = args.handler ?? -1;
+              return quitListener;
+            }
+            if (command === 'studio_quit') {
+              document.body.dataset.quitPayload = JSON.stringify(args.discard);
+              return;
+            }
+            if (command !== 'studio_command') throw new Error('UNEXPECTED_IPC');
+            if (args.request?.command === 'project_save' && !args.request.autosave && document.body.dataset.failSave) {
+              throw new Error('SAVE_FAILED');
+            }
+            const token = document.querySelector<HTMLMetaElement>('meta[name="audivren-session"]')?.content ?? '';
+            const response = await fetch('/api/command', {
+              method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Audivren-Session': token },
+              body: JSON.stringify(args.request),
+            });
+            const reply = await response.json();
+            if (!reply.ok) throw new Error(reply.error.code);
+            return reply.value;
+          },
+        },
+      });
+    });
+    const url = `http://127.0.0.1:${port}/`;
+    const requestQuit = () => page.evaluate(() => { window.dispatchEvent(new Event('test-native-quit')); });
+    const dialog = page.getByRole('dialog', { name: 'Save project before quitting?' });
+    const addWorkUnit = () => page.getByRole('button', { name: 'New WorkUnit folder', exact: true }).first().click();
+    await page.goto(url);
+    await page.getByRole('button', { name: 'Enter Workbench' }).click();
+    await addWorkUnit();
+    await requestQuit();
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator('body')).not.toHaveAttribute('data-quit-payload');
+
+    await requestQuit();
+    await page.evaluate(() => { document.body.dataset.failSave = '1'; });
+    await dialog.getByRole('button', { name: 'Save and Quit' }).click();
+    await expect(dialog.getByRole('alert')).toHaveText('SAVE_FAILED');
+    await expect(page.locator('body')).not.toHaveAttribute('data-quit-payload');
+    await page.evaluate(() => { delete document.body.dataset.failSave; });
+    await dialog.getByRole('button', { name: 'Save and Quit' }).click();
+    await expect(page.locator('body')).toHaveAttribute('data-quit-payload', 'null');
+    const saved = JSON.parse(await readFile(projectFile, 'utf8'));
+    expect(saved.workUnits).toHaveLength(1);
+
+    await page.reload();
+    await page.getByRole('button', { name: 'Enter Workbench' }).click();
+    await addWorkUnit();
+    await requestQuit();
+    await dialog.getByRole('button', { name: 'Discard Changes and Quit' }).click();
+    await expect(page.locator('body')).toHaveAttribute('data-quit-payload', new RegExp(`^\\["${saved.projectId}",\\d+\\]$`));
+    expect(JSON.parse(await readFile(projectFile, 'utf8'))).toEqual(saved);
+  } finally {
+    server.kill();
     await rm(projectDir, { recursive: true, force: true });
   }
 });

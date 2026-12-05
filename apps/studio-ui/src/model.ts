@@ -303,36 +303,7 @@ export class CommandModel {
         };
         p.sounds.push(sound);
 
-        const stem = soundName.replace(/[^\p{L}\p{N}_-]/gu, '_').slice(0, 56) || 'audio';
-        const eventName = uniqueLabel(
-          p.events.map((e) => e.uniqueName),
-          stem,
-          '.play',
-        );
-        const event: Event = {
-          uuid: id(),
-          uniqueName: eventName,
-          busId: (p.buses.find((b) => b.name === (asset.playbackMode === 'media' ? 'Music' : 'SFX')) ?? p.buses[0])
-            .uuid,
-          actions: [{ op: 'play', soundId: sound.uuid, ...(asset.playbackMode === 'media' ? { loop: true } : {}) }],
-          priority: 50,
-          maxInstances: asset.playbackMode === 'media' ? 1 : 8,
-          cooldownMs: 0,
-        };
-        p.events.push(event);
-        if (!p.banks.length) {
-          p.banks.push({
-            uuid: id(),
-            name: 'Main',
-            entryEvents: [],
-            dynamicKeep: [],
-            dependencies: [],
-            budgetBytes: 64 * 1024 * 1024,
-            unloadPolicy: 'stop',
-          });
-        }
-        p.banks[0]!.entryEvents.push(event.uuid);
-        wu.objects.push(asset.uuid, sound.uuid, event.uuid);
+        wu.objects.push(asset.uuid, sound.uuid);
       }
     });
   }
@@ -416,9 +387,6 @@ export class CommandModel {
         maxInstances: isMedia ? 1 : 8,
         cooldownMs: 0,
       });
-      if (p.banks[0] && !p.banks[0].entryEvents.includes(nextId)) {
-        p.banks[0].entryEvents.push(nextId);
-      }
       const wu = p.workUnits.find((w) => w.objects.includes(soundUuid)) ?? p.workUnits[0];
       if (wu) wu.objects.push(nextId);
       createdId = nextId;
@@ -745,9 +713,6 @@ export class CommandModel {
         cooldownMs: targetSound.cooldownMs ?? 0,
       });
       if (wu) wu.objects.push(nextId);
-      // Automatically include in a Bank belonging to the same WorkUnit (if one exists)
-      const wuBank = wu ? p.banks.find((b) => wu.objects.includes(b.uuid)) : p.banks[0];
-      if (wuBank && !wuBank.entryEvents.includes(nextId)) wuBank.entryEvents.push(nextId);
       createdId = nextId;
     });
     return createdId;
@@ -759,15 +724,13 @@ export class CommandModel {
       const wu = p.workUnits.find((w) => w.uuid === workUnitUuid) ?? p.workUnits[0];
       const nextId = id();
       const base = wu ? `Bank_${wu.name.replace(/^WU_/, '')}` : 'Bank';
-      const eventSet = new Set(p.events.map((e) => e.uuid));
-      const entryEvents = wu ? wu.objects.filter((u) => eventSet.has(u)) : [];
       p.banks.push({
         uuid: nextId,
         name: uniqueLabel(
           p.banks.map((b) => b.name),
           base,
         ),
-        entryEvents,
+        entryEvents: [],
         dynamicKeep: [],
         dependencies: [],
         budgetBytes: 64 * 1048576,
@@ -1014,6 +977,12 @@ export class CommandModel {
 
   remove(kind: Kind, uuid: string) {
     this.execute('Delete object', (p) => {
+      const array = p[kind];
+      const index = array.findIndex((v) => v.uuid === uuid);
+      if (index < 0) return;
+      if (kind === 'events') {
+        for (const bank of p.banks) bank.entryEvents = bank.entryEvents.filter((entry) => entry !== uuid);
+      }
       const references = (v: unknown): boolean =>
         typeof v === 'string'
           ? v === uuid
@@ -1030,9 +999,7 @@ export class CommandModel {
         }
       }
       if (kind === 'buses' && p.buses[0].uuid === uuid) throw new Error('Master bus is required');
-      const array = p[kind];
-      const index = array.findIndex((v) => v.uuid === uuid);
-      if (index >= 0) array.splice(index, 1);
+      array.splice(index, 1);
       for (const unit of p.workUnits) unit.objects = unit.objects.filter((v) => v !== uuid);
     });
   }

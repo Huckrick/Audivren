@@ -37,9 +37,17 @@ with tempfile.TemporaryDirectory(dir=out) as staging:
             shutil.copytree(src, target)
         else:
             shutil.copy2(src, target)
-    shutil.copy2(tauri / "icons/icon.icns", contents / "Resources")
+    icon = contents / "Resources" / "AudivrenStudio.icns"
+    shutil.copy2(tauri / "icons/icon.icns", icon)
+    decoded_icon = Path(staging) / "AudivrenStudio.iconset"
+    run("iconutil", "-c", "iconset", "-o", decoded_icon, icon)
+    for size in (16, 32, 128, 256, 512):
+        for scale in ("", "@2x"):
+            if not (decoded_icon / f"icon_{size}x{size}{scale}.png").is_file():
+                raise SystemExit(f"Missing {size}px{scale} macOS icon representation")
     info = {"CFBundleIdentifier": config["identifier"], "CFBundleName": config["productName"],
-            "CFBundleExecutable": "audivren-studio-app", "CFBundleIconFile": "icon.icns",
+            "CFBundleDisplayName": config["productName"], "CFBundleInfoDictionaryVersion": "6.0",
+            "CFBundleExecutable": "audivren-studio-app", "CFBundleIconFile": icon.stem,
             "CFBundlePackageType": "APPL", "CFBundleShortVersionString": config["version"],
             "CFBundleVersion": config["version"], "NSHighResolutionCapable": True}
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))

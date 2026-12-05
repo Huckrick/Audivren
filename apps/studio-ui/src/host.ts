@@ -1,7 +1,11 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
 import type { AssetProvider, CancelToken, RuntimeBank, RuntimeManifest } from '@audivren/contracts';
 import type { Asset, Project } from './model.js';
 export const native = isTauri();
+export const listenForQuit = (requestQuit: () => void) => listen('studio-quit-requested', requestQuit, { target: 'main' });
+export const quitStudio = (discard?: [projectId: string, revision: number]) =>
+  invoke<void>('studio_quit', { discard: discard ?? null });
 export interface Snapshot { project: Project; revision: number; projectName: string; recoveryAvailable: boolean; missingAssets: { uuid: string; path: string }[] }
 export interface BuildOutput {
   buildId: string;

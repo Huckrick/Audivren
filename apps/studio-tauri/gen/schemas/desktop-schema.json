@@ -153,6 +153,12 @@
           "markdownDescription": "Enables the studio_command command without any pre-configured scope."
         },
         {
+          "description": "Enables the studio_quit command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-studio-quit",
+          "markdownDescription": "Enables the studio_quit command without any pre-configured scope."
+        },
+        {
           "description": "Denies the aapi_control command without any pre-configured scope.",
           "type": "string",
           "const": "deny-aapi-control",
@@ -181,6 +187,12 @@
           "type": "string",
           "const": "deny-studio-command",
           "markdownDescription": "Denies the studio_command command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the studio_quit command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-studio-quit",
+          "markdownDescription": "Denies the studio_quit command without any pre-configured scope."
         },
         {
           "description": "Default core plugins set.\n#### This default permission set includes:\n\n- `core:path:default`\n- `core:event:default`\n- `core:window:default`\n- `core:webview:default`\n- `core:app:default`\n- `core:image:default`\n- `core:resources:default`\n- `core:menu:default`\n- `core:tray:default`",

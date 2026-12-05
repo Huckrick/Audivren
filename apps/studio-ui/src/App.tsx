@@ -15,12 +15,14 @@ import {
   wouldCreateSoundCycle,
 } from './model.js';
 import type { Asset, Bank, BlueprintActionMode, Event, Kind, Param, Project, Sound, TriggerSource } from './model.js';
-import { aapiAvailable, aapiControl, call, chooseProject, importAudio, assetURL, native } from './host.js';
+import { aapiAvailable, aapiControl, call, chooseProject, importAudio, assetURL, listenForQuit, native, quitStudio } from './host.js';
 import type { BuildOutput, Imported, Job, Peaks, Snapshot } from './host.js';
 import { createProfilerReceiver } from '@audivren/host-web';
 import type { TelemetryMetricsMessage } from '@audivren/host-web';
 import { Audition, unwrap } from './player.js';
 import type { SpatialAuditionState } from './player.js';
+import { CENTER_SOURCE, RESET_SCENE_POSE } from './preview-spatial.js';
+import type { SourceDirection } from './preview-spatial.js';
 import {
   evaluateCurve,
   NumberField,
@@ -234,13 +236,18 @@ export function App({ initial }: { initial: Snapshot }) {
 
   const [saved, setSaved] = useState(0);
   const [autoSaved, setAutoSaved] = useState(0);
+  const [showQuit, setShowQuit] = useState(false);
+  const [quitting, setQuitting] = useState(false);
+  const [quitError, setQuitError] = useState('');
+  const quitDialog = useRef<HTMLDialogElement>(null);
+  const quitInProgress = useRef(false);
   const [recovery, setRecovery] = useState(initial.recoveryAvailable);
   const [missing, setMissing] = useState(initial.missingAssets);
+  const [mixerAssetId, setMixerAssetId] = useState('');
+  const [sourceDirections, setSourceDirections] = useState<Record<string, SourceDirection>>({});
+  const [sceneEventId, setSceneEventId] = useState('');
   const [spatial, setSpatial] = useState<SpatialAuditionState>({
-    x: 3,
-    y: 0.5,
-    z: -2,
-    yawDeg: 0,
+    ...RESET_SCENE_POSE,
     model: 'hrtf',
     loop: true,
   });
@@ -303,6 +310,18 @@ export function App({ initial }: { initial: Snapshot }) {
   }, [p.events, p.sounds, selection.kind, selected, chosenEvent]);
 
   const event = derivedAuditionEvent;
+  const mixerAssets = p.assets.filter((item) => item.playbackMode !== 'media');
+  const mixerAsset = mixerAssets.find((item) => item.uuid === mixerAssetId) ??
+    mixerAssets.find((item) => item.uuid === asset?.uuid) ?? mixerAssets[0];
+  const sourceDirection = sourceDirections[mixerAsset?.uuid ?? ''] ?? CENTER_SOURCE;
+  const sceneEvents = tab === 'spatial' ? p.events.filter((item) => !isMediaEvent(p, item)) : [];
+  const sceneEvent = sceneEvents.find((item) => item.uuid === sceneEventId) ??
+    sceneEvents.find((item) => item.uuid === event?.uuid) ?? sceneEvents[0];
+  const setSourceDirection = (direction: SourceDirection) => {
+    if (!mixerAsset) return;
+    setSourceDirections((prev) => ({ ...prev, [mixerAsset.uuid]: direction }));
+    player.syncSourceDirection(direction);
+  };
 
   const objectCount = p.assets.length + p.sounds.length + p.events.length + p.params.length + p.banks.length;
 
@@ -414,6 +433,54 @@ export function App({ initial }: { initial: Snapshot }) {
     return result;
   };
 
+  const finishQuit = async (choice: 'save' | 'discard' | 'clean') => {
+    if (quitInProgress.current) return;
+    quitInProgress.current = true;
+    setQuitting(true);
+    setQuitError('');
+    try {
+      if (choice === 'save') await save(false);
+      else await saveQueue.current.catch(() => {});
+      if (choice !== 'discard' && model.version !== savedAapiRevision.current.editor) {
+        throw new Error('STALE_REVISION');
+      }
+      await quitStudio(choice === 'discard' ? [model.project.projectId, serverRevision.current] : undefined);
+    } catch (error) {
+      quitInProgress.current = false;
+      setQuitting(false);
+      setQuitError(error instanceof Error ? error.message : String(error));
+      setShowQuit(true);
+    }
+  };
+
+  const quitState = useRef<{ request(): void; dirty(): boolean }>({ request: () => {}, dirty: () => false });
+  quitState.current = {
+    request: () => {
+      if (quitInProgress.current || showQuit) return;
+      if (model.version === savedAapiRevision.current.editor) void finishQuit('clean');
+      else setShowQuit(true);
+    },
+    dirty: () => model.version !== savedAapiRevision.current.editor,
+  };
+  useEffect(() => {
+    if (native) {
+      const subscription = listenForQuit(() => quitState.current.request());
+      void subscription.catch(recordError);
+      return () => { void subscription.then((unlisten) => unlisten(), () => {}); };
+    }
+    const beforeUnload = (event: BeforeUnloadEvent) => {
+      if (!quitState.current.dirty()) return;
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', beforeUnload);
+    return () => window.removeEventListener('beforeunload', beforeUnload);
+  }, []);
+  useEffect(() => {
+    if (showQuit) quitDialog.current?.showModal();
+    else quitDialog.current?.close();
+  }, [showQuit]);
+
   const aapiEditor = useRef({ model, save: () => save(false) });
   aapiEditor.current = { model, save: () => save(false) };
   const changeAapiPreferences = (preferences: AapiPreferences) => {
@@ -451,6 +518,7 @@ export function App({ initial }: { initial: Snapshot }) {
       ...aapiEditor.current,
       savedVersion: savedAapiRevision.current.editor,
       savedHostRevision: savedAapiRevision.current.host,
+      closing: quitInProgress.current,
     }), active);
     return () => { subscribed = false; unsubscribe(); };
   }, [aapiStatus.sessionId, model]);
@@ -484,12 +552,14 @@ export function App({ initial }: { initial: Snapshot }) {
   }, []);
 
   useEffect(() => {
-    if (!version) return;
+    if (version === saved || showQuit || quitting) return;
     const timer = setTimeout(() => {
-      void save(true).catch(recordError);
+      if (!quitInProgress.current && model.version !== savedAapiRevision.current.editor) {
+        void save(true).catch(recordError);
+      }
     }, 900);
     return () => clearTimeout(timer);
-  }, [version, model]);
+  }, [version, model, saved, showQuit, quitting]);
 
   // Event-driven playback state updates (ZERO polling re-renders during normal editing & audition!)
   useEffect(() => {
@@ -543,6 +613,7 @@ export function App({ initial }: { initial: Snapshot }) {
   // Stable single-mount pagehide & keydown listeners (prevents listener churn and focused-button Spacebar misfires!)
   const keyStateRef = useRef<() => (e: KeyboardEvent) => void>(() => () => {});
   keyStateRef.current = () => (e: KeyboardEvent) => {
+    if (showQuit || quitting) return;
     const target = e.target as HTMLElement | null;
     const tag = target?.tagName ?? '';
     const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || Boolean(target?.isContentEditable);
@@ -594,7 +665,7 @@ export function App({ initial }: { initial: Snapshot }) {
       !(tab === 'event' && selectedBpNode !== null)
     ) {
       e.preventDefault();
-      sync(() => model.remove(selection.kind, selected.uuid));
+      removeObject(selection.kind, selected.uuid);
     }
   };
 
@@ -634,6 +705,10 @@ export function App({ initial }: { initial: Snapshot }) {
     setModel(next);
     setSelection({ kind: 'assets', id: next.project.assets[0]?.uuid ?? '' });
     setChosenEvent(next.project.events[0]?.uuid ?? '');
+    setMixerAssetId('');
+    setSourceDirections({});
+    setSceneEventId('');
+    setSpatial((previous) => ({ ...previous, ...RESET_SCENE_POSE }));
     const initSyncs: Record<string, string | number> = {};
     for (const pr of next.project.params) initSyncs[pr.uuid] = pr.default;
     setLiveSyncs(initSyncs);
@@ -664,6 +739,18 @@ export function App({ initial }: { initial: Snapshot }) {
     };
     setTab(tabMap[kind]);
     if (kind === 'events') setChosenEvent(uuid);
+  };
+
+  const removeObject = (kind: Kind, uuid: string) => {
+    sync(() => {
+      const index = p[kind].findIndex((item) => item.uuid === uuid);
+      if (index < 0) return;
+      model.remove(kind, uuid);
+      const remaining = model.project[kind];
+      const neighbor = remaining[index]?.uuid ?? remaining[index - 1]?.uuid ?? '';
+      if (kind === 'events' && chosenEvent === uuid) setChosenEvent(neighbor);
+      if (selection.kind === kind && selection.id === uuid) select(kind, neighbor);
+    });
   };
 
   const imported = (items: Imported[]) => {
@@ -776,16 +863,19 @@ export function App({ initial }: { initial: Snapshot }) {
 
   const prepare = () =>
     run(async () => {
-      if (!event) throw new Error(t('请先选择一个事件或音频对象', 'Select an event or audio object first'));
+      const target = tab === 'spatial' ? sceneEvent : event;
+      if (!target) throw new Error(t('请先选择一个事件或音频对象', 'Select an event or audio object first'));
       setAudioReady(false);
-      await prepareEventInternal(event);
+      await prepareEventInternal(target);
       setProfilingActive(true);
-      setStatus(["编译产物已准备（{name}），运行时采集已开启", "Compiled build prepared ({name}). Runtime capture active.", { name: event.uniqueName }]);
+      setStatus(["编译产物已准备（{name}），运行时采集已开启", "Compiled build prepared ({name}). Runtime capture active.", { name: target.uniqueName }]);
     });
 
   /** Selection-driven instant in-memory audition: Spacebar & Play NEVER trigger compiler builds or profiling! */
   const auditionLabel =
-    selection.kind === 'assets' && selected
+    tab === 'spatial' ? sceneEvent?.uniqueName ?? ''
+      : tab === 'mixer' ? mixerAsset ? `ASSET · ${nameOf(mixerAsset)}` : ''
+      : selection.kind === 'assets' && selected
       ? `ASSET · ${nameOf(selected)}`
       : selection.kind === 'sounds' && selected
         ? `SOUND · ${nameOf(selected)}`
@@ -793,9 +883,7 @@ export function App({ initial }: { initial: Snapshot }) {
           ? `${isMediaEvent(p, event) ? 'BGM' : 'EVENT'} · ${event.uniqueName}`
           : '';
 
-  const canAuditionNow = Boolean(
-    (selection.kind === 'assets' && selected) || (selection.kind === 'sounds' && selected) || event,
-  );
+  const canAuditionNow = Boolean(auditionLabel);
 
   const toggleSmartAudition = async (forcePlay = false) => {
     if (!forcePlay && player.isAnyPlaying) {
@@ -804,61 +892,60 @@ export function App({ initial }: { initial: Snapshot }) {
       return;
     }
     const inSpatial = tab === 'spatial';
+    const inMixer = tab === 'mixer';
     try {
       // 1. Selected Audio Asset -> instant LRU-cached direct playback (0 build, 0 busy lock, 0 profiling!)
-      if (selection.kind === 'assets' && selected) {
-        const a = selected as Asset;
-        await player.previewRawSource(
-          a.uuid,
-          a.loop ? { ...a.loop, sampleRateHz: a.sampleRateHz } : null,
-          a.trimDb ?? 0,
-          {
-            cacheKey: `${a.uuid}:${a.sourceHash}`,
-            spatial: inSpatial && a.playbackMode !== 'media',
-            forceLoop: inSpatial && spatial.loop && a.playbackMode !== 'media',
-            asset: a,
-          },
-        );
-        recordCapture('voice', 'AUDITION_ASSET', `${nameOf(a)}${inSpatial ? ' (3D)' : ''}`);
-        setStatus(["正在试听 {name}{spatial}", "Auditioning {name}{spatial}", { name: nameOf(a), spatial: inSpatial ? ' (3D)' : '' }]);
+      const rawAsset = inMixer ? mixerAsset : !inSpatial && selection.kind === 'assets' ? selected as Asset | undefined : undefined;
+      if (rawAsset) {
+        const a = rawAsset;
+        if (inMixer) player.syncSourceDirection(sourceDirection);
+        const routedSound = inMixer && p.sounds.find((sound) => sound.type === 'single' && sound.assetId === a.uuid);
+        if (routedSound) {
+          await player.previewSound(p, routedSound, liveSyncs, userVolDb, { sourcePositioning: true, forceLoop: true });
+        } else {
+          await player.previewRawSource(a.uuid, a.loop ? { ...a.loop, sampleRateHz: a.sampleRateHz } : null, a.trimDb ?? 0, {
+            cacheKey: `${a.uuid}:${a.sourceHash}`, sourcePositioning: inMixer, forceLoop: inMixer, asset: a,
+          });
+        }
+        recordCapture('voice', 'AUDITION_ASSET', nameOf(a));
+        setStatus(["正在试听 {name}{spatial}", "Auditioning {name}{spatial}", { name: nameOf(a), spatial: inMixer ? ' (3D)' : '' }]);
         return;
       }
+      if (inMixer) return;
 
       // 2. Selected Sound / Container -> instant direct container audition (Random/Seq/Layer/Switch/StateOffsets + 3D!)
-      if (selection.kind === 'sounds' && selected) {
+      if (!inSpatial && selection.kind === 'sounds' && selected) {
         const snd = selected as Sound;
-        await player.previewSound(p, snd, liveSyncs, userVolDb, {
-          spatial: inSpatial,
-          forceLoop: inSpatial && spatial.loop,
-        });
-        recordCapture('voice', 'AUDITION_SOUND', `${nameOf(snd)} (${snd.type})${inSpatial ? ' (3D)' : ''}`);
-        setStatus(["正在试听 {name}{spatial}", "Auditioning {name}{spatial}", { name: nameOf(snd), spatial: inSpatial ? ' (3D)' : '' }]);
+        await player.previewSound(p, snd, liveSyncs, userVolDb);
+        recordCapture('voice', 'AUDITION_SOUND', `${nameOf(snd)} (${snd.type})`);
+        setStatus(["正在试听 {name}{spatial}", "Auditioning {name}{spatial}", { name: nameOf(snd), spatial: '' }]);
         return;
       }
 
       // 3. Selected Event -> use compiled Runtime ONLY if user explicitly prepared it & build is up to date;
       //    otherwise execute full Blueprint DAG instantly in-memory (ZERO compiler_build, ZERO opusenc, ZERO profiling!).
-      if (!event) return;
+      const auditionEvent = inSpatial ? sceneEvent : event;
+      if (!auditionEvent) return;
       if (
         !inSpatial &&
         player.runtime &&
         build &&
         buildVersion.current === model.version &&
-        player.preparedEvent === event.uniqueName
+        player.preparedEvent === auditionEvent.uniqueName
       ) {
-        player.play(event.uniqueName, false, spatial);
-        recordCapture('voice', 'POST_EVENT', `${event.uniqueName} (Compiled Runtime)`);
-        setStatus(["正在播放编译产物 {name}", "Playing compiled runtime {name}", { name: event.uniqueName }]);
+        player.play(auditionEvent.uniqueName, false, spatial);
+        recordCapture('voice', 'POST_EVENT', `${auditionEvent.uniqueName} (Compiled Runtime)`);
+        setStatus(["正在播放编译产物 {name}", "Playing compiled runtime {name}", { name: auditionEvent.uniqueName }]);
         return;
       }
-      await player.previewEvent(p, event, liveSyncs, userVolDb, {
+      await player.previewEvent(p, auditionEvent, liveSyncs, userVolDb, {
         spatial: inSpatial,
         forceLoop: inSpatial && spatial.loop,
         onError: recordError,
         onSyncChange: (pid, val) => setLiveSyncs((prev) => ({ ...prev, [pid]: val })),
       });
-      recordCapture('voice', 'AUDITION_EVENT', `${event.uniqueName}${inSpatial ? ' (3D)' : ''}`);
-      setStatus(["正在试听 {name}{spatial}", "Auditioning {name}{spatial}", { name: event.uniqueName, spatial: inSpatial ? ' (3D)' : '' }]);
+      recordCapture('voice', 'AUDITION_EVENT', `${auditionEvent.uniqueName}${inSpatial ? ' (3D)' : ''}`);
+      setStatus(["正在试听 {name}{spatial}", "Auditioning {name}{spatial}", { name: auditionEvent.uniqueName, spatial: inSpatial ? ' (3D)' : '' }]);
     } catch (err) {
       recordError(err);
     }
@@ -995,7 +1082,7 @@ export function App({ initial }: { initial: Snapshot }) {
     if (treeKind === 'banks') {
       return [
         {
-          label: t('为此工作单元新建 SoundBank（含本组事件）', 'New SoundBank for WorkUnit (Include Events)'),
+          label: t('为此工作单元新建 SoundBank', 'Create SoundBank for this WorkUnit'),
           onSelect: () => sync(() => { const u = model.createBankForWorkUnit(workUnitUuid); if (u) select('banks', u); }),
         },
         ...commonTail,
@@ -1087,12 +1174,6 @@ export function App({ initial }: { initial: Snapshot }) {
           setAudioReady(false);
         },
       });
-      if (p.banks[0]) {
-        items.push({
-          label: t("加入音频包（{name}）", "Add to Bank ({name})", { name: p.banks[0].name }),
-          onSelect: () => model.dropOntoBank(p.banks[0]!.uuid, 'events', item.uuid),
-        });
-      }
     }
     if (items.length) items.push({ label: '', divider: true });
     items.push(
@@ -1118,7 +1199,7 @@ export function App({ initial }: { initial: Snapshot }) {
         label: t('删除对象', 'Delete'),
         shortcut: '⌫',
         danger: true,
-        onSelect: () => sync(() => model.remove(kind, item.uuid)),
+        onSelect: () => removeObject(kind, item.uuid),
       },
     );
     return items;
@@ -1435,6 +1516,31 @@ export function App({ initial }: { initial: Snapshot }) {
               <IconPlus size={14} /> {t("总线", "Bus")}
             </button>
           </div>
+          <section className="positioning-tools" aria-label={t('素材定位试听', 'Source Positioning Preview')}>
+            <h2>{t('素材定位试听', 'Source Positioning Preview')}</h2>
+            <p className="muted">{t('用耳机试听素材在听者周围的方位。试听采用固定距离，设置仅在 Studio 中生效。', 'Use headphones to preview the source direction around the listener at a fixed distance. These settings apply only in Studio.')}</p>
+            <Select label={t('音频素材', 'Audio asset')} value={mixerAsset?.uuid ?? ''} onChange={(uuid) => {
+              player.stop();
+              setMixerAssetId(uuid);
+            }}>
+              {!mixerAsset && <option value="">{t('没有可进行定位试听的素材', 'No audio assets available for positioning')}</option>}
+              {mixerAssets.map((item) => <option key={item.uuid} value={item.uuid}>{nameOf(item)}</option>)}
+            </Select>
+            {mixerAsset && (
+              <>
+                <div className="positioning-fields">
+                  <NumberField label={t('方位角', 'Azimuth')} value={sourceDirection.azimuth} min={-180} max={180} step={1} unit="°"
+                    onChange={(azimuth) => setSourceDirection({ ...sourceDirection, azimuth })} />
+                  <NumberField label={t('仰角', 'Elevation')} value={sourceDirection.elevation} min={-90} max={90} step={1} unit="°"
+                    onChange={(elevation) => setSourceDirection({ ...sourceDirection, elevation })} />
+                </div>
+                <div className="button-row">
+                  <button className="btn compact primary" onClick={() => void toggleSmartAudition()}>{isPlaying ? t('停止试听', 'Stop Audition') : t('试听素材定位', 'Audition Source Position')}</button>
+                  <button className="btn compact" onClick={() => setSourceDirection(CENTER_SOURCE)}>{t('复位位置', 'Reset Position')}</button>
+                </div>
+              </>
+            )}
+          </section>
           <div className="mixer">
             {p.buses.map((bus) => (
               <div
@@ -1541,16 +1647,30 @@ export function App({ initial }: { initial: Snapshot }) {
           <div className="editor-heading">
             <div>
               <small>{t("空间试听", "SPATIAL AUDITION")}</small>
-              <h1>{t('3D 空间试听场', '3D Spatial Audition')}</h1>
+              <h1>{t('游戏场景 3D 试听', 'Game Scene 3D Audition')}</h1>
             </div>
             <span className="chip blue">{spatial.model === 'hrtf' ? 'HRTF · Binaural 3D' : 'Equalpower · Stereo Pan'}</span>
+          </div>
+          <div className="spatial-toolbar">
+            <Select label={t('场景事件', 'Scene Event')} value={sceneEvent?.uuid ?? ''} onChange={(uuid) => {
+              player.stop();
+              setSceneEventId(uuid);
+            }}>
+              {!sceneEvent && <option value="">{t('没有可用于 3D 试听的事件', 'No events available for 3D audition')}</option>}
+              {sceneEvents.map((item) => <option key={item.uuid} value={item.uuid}>{item.uniqueName}</option>)}
+            </Select>
+            {p.params.some((item) => item.type === 'rtpc') && (
+              <button className="btn compact" onClick={() => select('params', p.params.find((item) => item.type === 'rtpc')!.uuid)}>
+                {t('查看 RTPC 曲线', 'View RTPC Curves')}
+              </button>
+            )}
           </div>
           <SpatialView
             player={player}
             spatial={spatial}
             runtimeVersion={player.runtimeVersion}
             isPlaying={isPlaying}
-            targetLabel={auditionLabel || t('当前对象', 'Selection')}
+            targetLabel={sceneEvent?.uniqueName}
             onChange={updateSpatial}
             onTogglePlay={() => void toggleSmartAudition()}
             t={t}
@@ -1729,9 +1849,10 @@ export function App({ initial }: { initial: Snapshot }) {
           onPrepare={() => void prepare()}
           onPlay={() =>
             sync(() => {
-              if (event) {
-                player.play(event.uniqueName, tab === 'spatial', spatial);
-                recordCapture('voice', 'POST_EVENT', `${event.uniqueName} (Profiler)`);
+              const target = tab === 'spatial' ? sceneEvent : event;
+              if (target) {
+                player.play(target.uniqueName, tab === 'spatial', spatial);
+                recordCapture('voice', 'POST_EVENT', `${target.uniqueName} (Profiler)`);
               }
             })
           }
@@ -2188,7 +2309,7 @@ export function App({ initial }: { initial: Snapshot }) {
 
                       <button
                         className="btn danger"
-                        onClick={() => sync(() => model.remove(selection.kind, selected.uuid))}
+                        onClick={() => removeObject(selection.kind, selected.uuid)}
                       >
                         <IconTrash size={13} /> {t('删除对象', 'Delete object')}
                       </button>
@@ -2596,9 +2717,34 @@ export function App({ initial }: { initial: Snapshot }) {
       {osDropActive && (
         <div className="os-drop-overlay">
           <strong>{t('释放以导入无损音频', 'Drop Lossless Audio to Import')}</strong>
-          <span>WAV / FLAC · {t('自动生成声音对象、事件并登记许可', 'Auto-creates Sound, Event & License entry')}</span>
+          <span>WAV / FLAC · {t('导入素材并创建对应的 Sound', 'Imports assets and creates linked Sounds')}</span>
         </div>
       )}
+
+      <dialog
+        ref={quitDialog}
+        className="quit-dialog"
+        aria-labelledby="quit-title"
+        onCancel={(e) => {
+          e.preventDefault();
+          if (!quitInProgress.current) { setShowQuit(false); setQuitError(''); }
+        }}
+      >
+        <h2 id="quit-title">{t('退出前保存工程？', 'Save project before quitting?')}</h2>
+        <p>{t('工程「{name}」有未保存的改动。', '“{name}” has unsaved changes.', { name: String(p.name) })}</p>
+        {quitError && <p role="alert" className="error-text">{quitError}</p>}
+        <div className="button-row">
+          <button className="btn" type="button" disabled={quitting} onClick={() => { setShowQuit(false); setQuitError(''); }}>
+            {t('取消', 'Cancel')}
+          </button>
+          <button className="btn danger" type="button" disabled={quitting} onClick={() => void finishQuit('discard')}>
+            {t('放弃改动并退出', 'Discard Changes and Quit')}
+          </button>
+          <button className="btn primary" type="button" disabled={quitting} onClick={() => void finishQuit('save')}>
+            {t('保存并退出', 'Save and Quit')}
+          </button>
+        </div>
+      </dialog>
 
       <ContextMenu menu={menu} onClose={() => setMenu(null)} />
 

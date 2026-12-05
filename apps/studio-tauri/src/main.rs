@@ -4,7 +4,47 @@ use audivren_studio::{
 };
 use serde_json::{json, Value};
 use std::{path::PathBuf, sync::Arc};
-use tauri::{Manager, State};
+use tauri::{Emitter, Manager, RunEvent, State, WindowEvent};
+
+const QUIT_REQUESTED: &str = "studio-quit-requested";
+#[cfg(target_os = "macos")]
+const QUIT_MENU_ID: &str = "studio-quit";
+
+#[cfg(target_os = "macos")]
+fn studio_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
+    use tauri::menu::{Menu, MenuItem, MenuItemKind};
+
+    let menu = Menu::default(app)?;
+    // Tauri's macOS default app submenu ends with AppKit's immediate Quit action.
+    if let Some(MenuItemKind::Submenu(app_menu)) = menu.items()?.first() {
+        let default_quit = app_menu.items()?.len() - 1;
+        app_menu.remove_at(default_quit)?;
+        app_menu.append(&MenuItem::with_id(
+            app,
+            QUIT_MENU_ID,
+            format!("Quit {}", app.package_info().name),
+            true,
+            Some("Cmd+Q"),
+        )?)?;
+    }
+    Ok(menu)
+}
+
+#[tauri::command]
+async fn studio_quit(
+    app: tauri::AppHandle,
+    host: State<'_, Arc<StudioHost>>,
+    discard: Option<(String, u64)>,
+) -> Result<(), String> {
+    if let Some((project_id, revision)) = discard {
+        let host = host.inner().clone();
+        tauri::async_runtime::spawn_blocking(move || host.discard_autosave(&project_id, revision))
+            .await
+            .map_err(|_| "HOST_TASK_FAILED".to_string())??;
+    }
+    app.exit(0);
+    Ok(())
+}
 
 #[tauri::command]
 async fn studio_command(
@@ -160,7 +200,14 @@ fn allowed_origin(origin: Option<&str>) -> String {
 }
 
 fn main() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(target_os = "macos")]
+    let builder = builder.menu(studio_menu).on_menu_event(|app, event| {
+        if event.id() == QUIT_MENU_ID {
+            let _ = app.emit_to("main", QUIT_REQUESTED, ());
+        }
+    });
+    builder
         .setup(|app| {
             let (toolchain_root, export_site) = resolve_runtime_roots(app)?;
             let base = app.path().app_data_dir()?.join("projects");
@@ -209,18 +256,32 @@ fn main() {
             aapi_control,
             project_choose,
             media_choose,
-            media_import_bytes
+            media_import_bytes,
+            studio_quit
         ])
         .on_window_event(|window, event| {
-            if matches!(event, tauri::WindowEvent::CloseRequested { .. }) {
-                if let Some(aapi) = window.try_state::<Aapi>() {
+            if let WindowEvent::CloseRequested { api, .. } = event {
+                api.prevent_close();
+                let _ = window.emit_to("main", QUIT_REQUESTED, ());
+            }
+        })
+        .build(tauri::generate_context!())
+        .expect("build Audivren Studio")
+        .run(|app, event| match event {
+            RunEvent::ExitRequested {
+                code: None, api, ..
+            } => {
+                api.prevent_exit();
+                let _ = app.emit_to("main", QUIT_REQUESTED, ());
+            }
+            RunEvent::Exit => {
+                if let Some(aapi) = app.try_state::<Aapi>() {
                     let _ = aapi.stop();
                 }
-                if let Some(host) = window.try_state::<Arc<StudioHost>>() {
+                if let Some(host) = app.try_state::<Arc<StudioHost>>() {
                     let _ = host.call(Request::CompilerCancel);
                 }
             }
-        })
-        .run(tauri::generate_context!())
-        .expect("run Audivren Studio");
+            _ => {}
+        });
 }

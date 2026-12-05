@@ -819,6 +819,23 @@ input[type="range"] {
   position: fixed; inset: 0; z-index: 800; display: grid; place-items: center; padding: 20px;
   background: rgb(0 0 0 / 0.68); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 }
+.quit-dialog {
+  width: min(520px, calc(100% - 32px)); padding: 24px; border-radius: 16px;
+  border: 1px solid var(--panel-line); color: var(--text-primary); background: var(--panel-bg, #181a1f);
+}
+.quit-dialog::backdrop { background: rgb(0 0 0 / 0.68); }
+.quit-dialog h2 { margin: 0; font-size: 18px; }
+.quit-dialog p { margin: 14px 0 20px; }
+.quit-dialog .button-row { justify-content: flex-end; flex-wrap: wrap; }
+.positioning-tools {
+  border: 1px solid var(--panel-line); border-radius: 8px; padding: 12px; margin-bottom: 12px;
+  display: grid; gap: 8px; background: var(--panel-bg);
+}
+.positioning-tools h2, .positioning-tools p { margin: 0; }
+.positioning-tools h2 { font-size: 14px; }
+.positioning-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.scene-distance-curve { margin: 12px 0; }
+.scene-distance-curve svg { display: block; width: min(100%, 560px); height: auto; }
 .startup-card {
   width: min(860px, 100%); padding: 26px; border-radius: 22px;
   background: rgb(18 19 22 / 0.94); border: 1px solid rgb(255 255 255 / 0.12);
