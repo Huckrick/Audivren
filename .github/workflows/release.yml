@@ -152,6 +152,8 @@ jobs:
           version="$(jq -r .version apps/studio-tauri/tauri.conf.json)"
           test "$version" = "$(jq -r .version package.json)"
           tag="v$version"
+          notes="docs/releases/$version.md"
+          test -s "$notes"
           mac="Audivren-Studio-$tag-macOS-arm64.zip"
           win="Audivren-Studio-$tag-Windows-x64-setup.exe"
           test -s "artifacts/$mac"
@@ -164,4 +166,4 @@ jobs:
             git push origin "refs/tags/$tag"
           fi
           gh release create "$tag" "artifacts/$mac" "artifacts/$win" artifacts/SHA256SUMS.txt \
-            --verify-tag --title "Audivren Studio $tag" --notes-file docs/releases/0.1.0.md --latest
+            --verify-tag --title "Audivren Studio $tag" --notes-file "$notes" --latest

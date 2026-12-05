@@ -10,12 +10,20 @@
 
 ## Download Studio
 
-| Platform | v0.1.0 package |
+| Platform | v0.2.0 package |
 | --- | --- |
-| Windows x64 | [Setup executable](https://github.com/Huckrick/Audivren/releases/download/v0.1.0/Audivren-Studio-v0.1.0-Windows-x64-setup.exe) |
-| macOS Apple silicon | [Application ZIP](https://github.com/Huckrick/Audivren/releases/download/v0.1.0/Audivren-Studio-v0.1.0-macOS-arm64.zip) |
+| Windows x64 | [Setup executable](https://github.com/Huckrick/Audivren/releases/download/v0.2.0/Audivren-Studio-v0.2.0-Windows-x64-setup.exe) |
+| macOS Apple silicon | [Application ZIP](https://github.com/Huckrick/Audivren/releases/download/v0.2.0/Audivren-Studio-v0.2.0-macOS-arm64.zip) |
 
 On Windows, run the setup executable. Studio uses Microsoft Edge WebView2. On macOS, unzip the archive and move **Audivren Studio.app** to Applications. The macOS app has an ad-hoc signature. These early builds ship without Windows Authenticode signing or Apple notarization. The release includes SHA-256 checksums.
+
+## What's new in v0.2.0
+
+- **Local authoring automation.** AAPI opens by default. SoundBot and coding agents running under your desktop account can connect automatically. Manage requests and revoke grants under **Settings → Automation & AAPI**.
+- **SoundBot audio round trips.** Select a Studio Asset in SoundBot to load the original waveform, edit and audition it, or deliver a new mix. Studio applies each delivery as one undoable change.
+- **Scripted editing and builds.** Query the live project, edit Events and SoundBanks in batches, save explicitly, start and cancel builds, and poll project changes.
+
+[Release notes](docs/releases/0.2.0.md) · [AAPI reference](docs/public/AAPI.md)
 
 ## Design and test an event
 
@@ -45,7 +53,9 @@ Enable **Audivren Runtime** in the Godot project’s Plugins settings. For a Web
 
 ## Studio automation
 
-AAPI connects local Python or Node scripts, coding agents, and SoundBot to the open Studio project. Commands can inspect objects, group authoring changes into an Undo entry, save explicitly, and build SoundBanks. SoundBot can deliver or replace WAV audio in the project. [AAPI guide](docs/public/AAPI.md)
+Open a project in Studio. From a checkout, run `pnpm audivren aapi project.get` to connect automatically and inspect it. The [AAPI guide](docs/public/AAPI.md) includes an authoring example, method schemas, and instructions for read-only access.
+
+Open the Middleware Workspace in [SoundBot v1.1.0](https://github.com/Huckrick/SoundBot/releases/tag/v1.1.0) and choose **Audivren**. Select an existing Asset for waveform editing or **Add asset** to create a Sound and playable Event. Choose a SoundBank when adding audio. Review, undo, or save the delivery in Studio.
 
 ## Eight interface languages
 
