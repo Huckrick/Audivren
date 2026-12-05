@@ -1,4 +1,7 @@
-use audivren_studio::{Request, StudioHost};
+use audivren_studio::{
+    aapi::{Aapi, Control},
+    Request, StudioHost,
+};
 use serde_json::{json, Value};
 use std::{path::PathBuf, sync::Arc};
 use tauri::{Manager, State};
@@ -7,7 +10,14 @@ use tauri::{Manager, State};
 async fn studio_command(
     host: State<'_, Arc<StudioHost>>,
     request: Request,
+    aapi: State<'_, Aapi>,
 ) -> Result<Value, String> {
+    if matches!(
+        &request,
+        Request::ProjectNew { .. } | Request::ProjectExample | Request::ProjectRecover
+    ) {
+        aapi.stop()?;
+    }
     let host = host.inner().clone();
     tauri::async_runtime::spawn_blocking(move || host.call(request))
         .await
@@ -15,7 +25,16 @@ async fn studio_command(
 }
 
 #[tauri::command]
-async fn project_choose(host: State<'_, Arc<StudioHost>>, mode: String) -> Result<Value, String> {
+async fn aapi_control(aapi: State<'_, Aapi>, control: Control) -> Result<Value, String> {
+    aapi.control(control).await
+}
+
+#[tauri::command]
+async fn project_choose(
+    host: State<'_, Arc<StudioHost>>,
+    aapi: State<'_, Aapi>,
+    mode: String,
+) -> Result<Value, String> {
     if mode != "export" && mode != "open" {
         return Err("INVALID_COMMAND".into());
     }
@@ -30,6 +49,9 @@ async fn project_choose(host: State<'_, Arc<StudioHost>>, mode: String) -> Resul
         .await
         .ok_or("CANCELLED")?;
     let folder = picked.path().to_path_buf();
+    if mode == "open" {
+        aapi.stop()?;
+    }
     let host = host.inner().clone();
     tauri::async_runtime::spawn_blocking(move || {
         if mode == "export" {
@@ -143,7 +165,9 @@ fn main() {
             let (toolchain_root, export_site) = resolve_runtime_roots(app)?;
             let base = app.path().app_data_dir()?.join("projects");
             let host = StudioHost::new(base, toolchain_root, export_site)?;
-            app.manage(Arc::new(host));
+            let host = Arc::new(host);
+            app.manage(Aapi::new(host.clone()));
+            app.manage(host);
             Ok(())
         })
         .register_asynchronous_uri_scheme_protocol("audivren", |context, request, responder| {
@@ -179,12 +203,16 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             studio_command,
+            aapi_control,
             project_choose,
             media_choose,
             media_import_bytes
         ])
         .on_window_event(|window, event| {
             if matches!(event, tauri::WindowEvent::CloseRequested { .. }) {
+                if let Some(aapi) = window.try_state::<Aapi>() {
+                    let _ = aapi.stop();
+                }
                 if let Some(host) = window.try_state::<Arc<StudioHost>>() {
                     let _ = host.call(Request::CompilerCancel);
                 }

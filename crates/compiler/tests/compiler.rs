@@ -181,6 +181,18 @@ fn failure_cancellation_permissions_paths_and_limits_preserve_last_good_pointer(
         site_files: &files,
         progress: &|_, _, _| {},
     };
+    let mut superseded = project.clone();
+    superseded["events"][0]["uniqueName"] = json!("superseded-revision");
+    assert_eq!(
+        passive
+            .compile_checked(superseded, &pcm(), &|_| Err(audivren_compiler::err(
+                "STALE_REVISION"
+            )))
+            .unwrap_err()
+            .code,
+        "STALE_REVISION"
+    );
+    assert_eq!(pointer(&temp.0), old);
     let mut small = pcm();
     small.max_files = 1;
     assert_eq!(

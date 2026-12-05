@@ -1,0 +1,912 @@
+//! Opt-in, project-scoped authoring transport. The renderer owns the live draft.
+use super::{bytes, leaf, lock, sha256, uuid, Outcome, StudioHost};
+use http_body_util::{BodyExt, Full, Limited};
+use hyper::{
+    body::{Bytes, Incoming},
+    header,
+    server::conn::http1,
+    service::service_fn,
+    Method, Request, Response, StatusCode,
+};
+use hyper_util::rt::{TokioIo, TokioTimer};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+use std::{
+    collections::{BTreeMap, VecDeque},
+    convert::Infallible,
+    fs,
+    net::TcpListener,
+    path::PathBuf,
+    sync::{Arc, Mutex, OnceLock},
+    time::{Duration, Instant},
+};
+use tokio::sync::{watch, Notify, Semaphore};
+
+const JSON_LIMIT: usize = 1024 * 1024;
+const MEDIA_LIMIT: usize = 64 * 1024 * 1024;
+const MAX_UPLOADS: usize = 4;
+const MAX_REQUESTS: usize = 32;
+const MAX_OPERATIONS: usize = 1024;
+const MAX_EVENTS: usize = 256;
+const UPLOAD_TTL: Duration = Duration::from_secs(600);
+const AAPI_SCHEMA: &str = include_str!("../../../docs/public/AAPI.schema.json");
+static REQUEST_SCHEMA: OnceLock<Result<jsonschema::Validator, String>> = OnceLock::new();
+
+fn valid_request(value: &Value) -> bool {
+    REQUEST_SCHEMA
+        .get_or_init(|| {
+            let schema = serde_json::from_str::<Value>(AAPI_SCHEMA).map_err(|e| e.to_string())?;
+            jsonschema::draft7::new(&schema).map_err(|e| e.to_string())
+        })
+        .as_ref()
+        .is_ok_and(|schema| schema.is_valid(value))
+}
+const WAIT: Duration = Duration::from_secs(20);
+const METHODS: &[&str] = &[
+    "api.discover",
+    "project.get",
+    "object.list",
+    "object.get",
+    "edit.apply",
+    "project.validate",
+    "project.save",
+    "build.start",
+    "build.status",
+    "build.cancel",
+    "events.poll",
+];
+const WRITE_METHODS: &[&str] = &["edit.apply", "project.save", "build.start", "build.cancel"];
+
+#[derive(Debug, Deserialize)]
+#[serde(tag = "command", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Control {
+    Status,
+    Start {
+        project_id: String,
+    },
+    Stop,
+    Issue {
+        label: String,
+        write: bool,
+    },
+    Revoke {
+        grant_id: String,
+    },
+    Next {
+        session_id: String,
+    },
+    UploadInfo {
+        session_id: String,
+        id: String,
+        upload_id: String,
+    },
+    Claim {
+        session_id: String,
+        id: String,
+        upload_ids: Vec<String>,
+    },
+    Finish {
+        session_id: String,
+        id: String,
+        reply: Reply,
+    },
+    Event {
+        session_id: String,
+        topic: String,
+        data: Value,
+    },
+    Build {
+        session_id: String,
+        id: String,
+        saved_revision: u64,
+        codec: String,
+        bitrate_kbps: u16,
+    },
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Reply {
+    Ok { value: Value },
+    Error { code: String, data: Option<Value> },
+}
+impl Reply {
+    fn error(code: impl Into<String>) -> Self {
+        Self::Error {
+            code: code.into(),
+            data: None,
+        }
+    }
+}
+
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct Dispatch {
+    id: String,
+    method: String,
+    params: Value,
+}
+
+struct Grant {
+    fingerprint: String,
+    label: String,
+    write: bool,
+}
+
+struct Upload {
+    grant: String,
+    temp: PathBuf,
+    expires: Instant,
+    asset: Value,
+}
+impl Drop for Upload {
+    fn drop(&mut self) {
+        let _ = fs::remove_file(&self.temp);
+    }
+}
+
+struct Pending {
+    grant: String,
+    expires: Instant,
+    claimed: bool,
+    reply: watch::Sender<Option<Reply>>,
+}
+
+struct Operation {
+    grant: String,
+    key: String,
+    method: String,
+    fingerprint: String,
+    reply: watch::Receiver<Option<Reply>>,
+}
+
+#[derive(Default)]
+struct State {
+    closed: bool,
+    grants: BTreeMap<String, Grant>,
+    pending: BTreeMap<String, Pending>,
+    queue: VecDeque<Dispatch>,
+    operations: VecDeque<Operation>,
+    uploads: BTreeMap<String, Upload>,
+    sequence: u64,
+    events: VecDeque<Value>,
+}
+
+struct Live {
+    id: String,
+    project_id: String,
+    root: PathBuf,
+    address: String,
+    host: Arc<StudioHost>,
+    state: Mutex<State>,
+    changed: Notify,
+    shutdown: watch::Sender<bool>,
+    upload_slot: Semaphore,
+}
+
+pub struct Aapi {
+    host: Arc<StudioHost>,
+    live: Mutex<Option<Arc<Live>>>,
+}
+
+impl Aapi {
+    pub fn new(host: Arc<StudioHost>) -> Self {
+        Self {
+            host,
+            live: Mutex::new(None),
+        }
+    }
+
+    pub fn stop(&self) -> Outcome<()> {
+        if let Some(live) = lock(&self.live)?.take() {
+            let mut state = lock(&live.state)?;
+            state.closed = true;
+            for (_, pending) in std::mem::take(&mut state.pending) {
+                pending
+                    .reply
+                    .send_replace(Some(Reply::error("SESSION_REVOKED")));
+            }
+            state.queue.clear();
+            state.uploads.clear();
+            live.shutdown.send_replace(true);
+            live.changed.notify_waiters();
+        }
+        Ok(())
+    }
+
+    fn session(&self, id: &str) -> Outcome<Arc<Live>> {
+        lock(&self.live)?
+            .as_ref()
+            .filter(|live| live.id == id)
+            .cloned()
+            .ok_or_else(|| "SESSION_REVOKED".into())
+    }
+
+    fn status(&self) -> Outcome<Value> {
+        let live = lock(&self.live)?.clone();
+        let Some(live) = live else {
+            return Ok(json!({"enabled": false}));
+        };
+        let state = lock(&live.state)?;
+        let grants: Vec<_> = state
+            .grants
+            .iter()
+            .map(|(id, grant)| json!({"id":id,"label":grant.label,"write":grant.write}))
+            .collect();
+        Ok(
+            json!({"enabled":true,"sessionId":live.id,"endpoint":format!("http://{}/aapi/v1", live.address),"grants":grants}),
+        )
+    }
+
+    fn start(&self, project_id: String) -> Outcome<Value> {
+        let mut active = lock(&self.live)?;
+        if active.is_some() {
+            return Err("AAPI_ALREADY_ENABLED".into());
+        }
+        let root = self.host.aapi_root(&project_id)?;
+        let listener = TcpListener::bind(("127.0.0.1", 0)).map_err(|_| "AAPI_BIND_FAILED")?;
+        listener
+            .set_nonblocking(true)
+            .map_err(|_| "AAPI_BIND_FAILED")?;
+        let address = listener
+            .local_addr()
+            .map_err(|_| "AAPI_BIND_FAILED")?
+            .to_string();
+        let (shutdown, rx) = watch::channel(false);
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .map_err(|_| "AAPI_BIND_FAILED")?;
+        let live = Arc::new(Live {
+            id: uuid()?,
+            project_id,
+            root,
+            address,
+            host: self.host.clone(),
+            state: Mutex::default(),
+            shutdown,
+            changed: Notify::new(),
+            upload_slot: Semaphore::new(1),
+        });
+        let server = live.clone();
+        std::thread::Builder::new()
+            .name("audivren-aapi".into())
+            .spawn(move || {
+                runtime.block_on(server.serve(listener, rx));
+            })
+            .map_err(|_| "AAPI_BIND_FAILED")?;
+        *active = Some(live);
+        drop(active);
+        self.status()
+    }
+
+    pub async fn control(&self, control: Control) -> Outcome<Value> {
+        match control {
+            Control::Status => self.status(),
+            Control::Start { project_id } => self.start(project_id),
+            Control::Stop => {
+                self.stop()?;
+                self.status()
+            }
+            Control::Issue { label, write } => {
+                let live = lock(&self.live)?.clone().ok_or("AAPI_DISABLED")?;
+                let label = label.trim();
+                if label.is_empty() || label.len() > 64 || label.chars().any(char::is_control) {
+                    return Err("AAPI_INVALID_LABEL".into());
+                }
+                let mut secret = [0u8; 32];
+                getrandom::fill(&mut secret).map_err(|_| "ENTROPY_FAILED")?;
+                let token: String = secret.iter().map(|b| format!("{b:02x}")).collect();
+                let id = uuid()?;
+                let mut state = lock(&live.state)?;
+                if state.closed {
+                    return Err("SESSION_REVOKED".into());
+                }
+                if state.grants.len() >= 16 {
+                    return Err("AAPI_GRANT_LIMIT".into());
+                }
+                state.grants.insert(
+                    id.clone(),
+                    Grant {
+                        fingerprint: sha256(token.as_bytes()),
+                        label: label.into(),
+                        write,
+                    },
+                );
+                Ok(json!({"id":id,"token":token}))
+            }
+            Control::Revoke { grant_id } => {
+                let live = lock(&self.live)?.clone().ok_or("AAPI_DISABLED")?;
+                {
+                    let mut state = lock(&live.state)?;
+                    state.grants.remove(&grant_id);
+                    state.uploads.retain(|_, upload| upload.grant != grant_id);
+                    state.operations.retain(|op| op.grant != grant_id);
+                    state.pending.retain(|_, pending| {
+                        if pending.grant == grant_id && !pending.claimed {
+                            pending
+                                .reply
+                                .send_replace(Some(Reply::error("SESSION_REVOKED")));
+                            false
+                        } else {
+                            true
+                        }
+                    });
+                }
+                live.changed.notify_waiters();
+                self.status()
+            }
+            Control::Next { session_id } => {
+                let live = self.session(&session_id)?;
+                let deadline = tokio::time::Instant::now() + WAIT;
+                loop {
+                    let notified = live.changed.notified();
+                    {
+                        let mut state = lock(&live.state)?;
+                        if state.closed {
+                            return Err("SESSION_REVOKED".into());
+                        }
+                        state.expire();
+                        if let Some(request) = state.queue.pop_front() {
+                            return Ok(json!(request));
+                        }
+                    }
+                    if tokio::time::timeout_at(deadline, notified).await.is_err() {
+                        return Ok(Value::Null);
+                    }
+                }
+            }
+            Control::UploadInfo {
+                session_id,
+                id,
+                upload_id,
+            } => {
+                let live = self.session(&session_id)?;
+                let state = lock(&live.state)?;
+                let pending = state.pending.get(&id).ok_or("REQUEST_EXPIRED")?;
+                let upload = state
+                    .uploads
+                    .get(&upload_id)
+                    .filter(|u| u.grant == pending.grant)
+                    .ok_or("UPLOAD_NOT_FOUND")?;
+                Ok(upload.asset.clone())
+            }
+            Control::Claim {
+                session_id,
+                id,
+                upload_ids,
+            } => {
+                let live = self.session(&session_id)?;
+                let uploads = {
+                    let mut state = lock(&live.state)?;
+                    let pending = state.pending.get(&id).ok_or("REQUEST_EXPIRED")?;
+                    if pending.expires <= Instant::now()
+                        || pending.claimed
+                        || !state.grants.contains_key(&pending.grant)
+                    {
+                        return Err("REQUEST_EXPIRED".into());
+                    }
+                    let mut uploads = Vec::new();
+                    for upload_id in &upload_ids {
+                        let upload = state
+                            .uploads
+                            .get(upload_id)
+                            .filter(|u| u.grant == pending.grant)
+                            .ok_or("UPLOAD_NOT_FOUND")?;
+                        uploads.push((upload.temp.clone(), upload.asset.clone()));
+                    }
+                    state.pending.get_mut(&id).ok_or("REQUEST_EXPIRED")?.claimed = true;
+                    uploads
+                };
+                if !uploads.is_empty() {
+                    let root = live.root.clone();
+                    tokio::task::spawn_blocking(move || {
+                        for (path, asset) in uploads {
+                            let data = audivren_media::read_bounded(&path, MEDIA_LIMIT as u64)?;
+                            super::store_source(&root, &asset, &data)?;
+                        }
+                        Ok::<_, String>(())
+                    })
+                    .await
+                    .map_err(|_| "HOST_TASK_FAILED")??;
+                    let mut state = lock(&live.state)?;
+                    for upload_id in upload_ids {
+                        state.uploads.remove(&upload_id);
+                    }
+                }
+                Ok(Value::Null)
+            }
+            Control::Finish {
+                session_id,
+                id,
+                reply,
+            } => {
+                let live = self.session(&session_id)?;
+                if let Some(pending) = lock(&live.state)?.pending.remove(&id) {
+                    pending.reply.send_replace(Some(reply));
+                }
+                Ok(Value::Null)
+            }
+            Control::Event {
+                session_id,
+                topic,
+                data,
+            } => {
+                let live = self.session(&session_id)?;
+                if topic == "project.changed" {
+                    live.event(&topic, data)?;
+                }
+                Ok(Value::Null)
+            }
+            Control::Build {
+                session_id,
+                id,
+                saved_revision,
+                codec,
+                bitrate_kbps,
+            } => {
+                let live = self.session(&session_id)?;
+                live.check_claim(&id)?;
+                let host = live.host.clone();
+                let project_id = live.project_id.clone();
+                let report = live.clone();
+                tokio::task::spawn_blocking(move || {
+                    host.start_aapi_build(
+                        &project_id,
+                        saved_revision,
+                        codec,
+                        bitrate_kbps,
+                        Arc::new(move |topic, data| {
+                            let _ = report.event(topic, data);
+                        }),
+                    )
+                })
+                .await
+                .map_err(|_| "HOST_TASK_FAILED")?
+            }
+        }
+    }
+}
+
+impl Drop for Aapi {
+    fn drop(&mut self) {
+        let _ = self.stop();
+    }
+}
+
+impl State {
+    fn expire(&mut self) {
+        let now = Instant::now();
+        self.uploads.retain(|_, upload| upload.expires > now);
+        self.pending.retain(|_, pending| {
+            if pending.expires <= now && !pending.claimed {
+                pending
+                    .reply
+                    .send_replace(Some(Reply::error("REQUEST_EXPIRED")));
+                false
+            } else {
+                true
+            }
+        });
+        self.queue
+            .retain(|entry| self.pending.contains_key(&entry.id));
+    }
+}
+
+impl Live {
+    async fn serve(self: Arc<Self>, listener: TcpListener, shutdown: watch::Receiver<bool>) {
+        let Ok(listener) = tokio::net::TcpListener::from_std(listener) else {
+            return;
+        };
+        let slots = Arc::new(Semaphore::new(16));
+        while !*shutdown.borrow() {
+            let Ok(accepted) =
+                tokio::time::timeout(Duration::from_millis(200), listener.accept()).await
+            else {
+                continue;
+            };
+            let Ok((stream, peer)) = accepted else {
+                break;
+            };
+            if !peer.ip().is_loopback() {
+                continue;
+            }
+            let Ok(slot) = slots.clone().try_acquire_owned() else {
+                continue;
+            };
+            let live = self.clone();
+            tokio::spawn(async move {
+                let _slot = slot;
+                let server = http1::Builder::new()
+                    .timer(TokioTimer::new())
+                    .header_read_timeout(Duration::from_secs(5))
+                    .max_headers(32)
+                    .keep_alive(false)
+                    .serve_connection(
+                        TokioIo::new(stream),
+                        service_fn(move |req| {
+                            let live = live.clone();
+                            async move { Ok::<_, Infallible>(live.http(req).await) }
+                        }),
+                    );
+                let _ = tokio::time::timeout(Duration::from_secs(90), server).await;
+            });
+        }
+    }
+
+    fn authenticate(&self, request: &Request<Incoming>) -> Result<(String, bool), StatusCode> {
+        let headers = request.headers();
+        if headers.get(header::HOST).and_then(|h| h.to_str().ok()) != Some(self.address.as_str())
+            || headers.contains_key(header::ORIGIN)
+            || headers.contains_key("sec-fetch-site")
+        {
+            return Err(StatusCode::FORBIDDEN);
+        }
+        let token = headers
+            .get(header::AUTHORIZATION)
+            .and_then(|h| h.to_str().ok())
+            .and_then(|h| h.strip_prefix("Bearer "))
+            .filter(|s| s.len() == 64)
+            .ok_or(StatusCode::UNAUTHORIZED)?;
+        let fingerprint = sha256(token.as_bytes());
+        let state = lock(&self.state).map_err(|_| StatusCode::SERVICE_UNAVAILABLE)?;
+        if state.closed {
+            return Err(StatusCode::UNAUTHORIZED);
+        }
+        state
+            .grants
+            .iter()
+            .find(|(_, grant)| grant.fingerprint == fingerprint)
+            .map(|(id, grant)| (id.clone(), grant.write))
+            .ok_or(StatusCode::UNAUTHORIZED)
+    }
+
+    async fn http(self: Arc<Self>, request: Request<Incoming>) -> Response<Full<Bytes>> {
+        let (grant, write) = match self.authenticate(&request) {
+            Ok(client) => client,
+            Err(status) => {
+                return response(status, json!({"error":{"code":"FORBIDDEN_CAPABILITY"}}))
+            }
+        };
+        if request.method() != Method::POST {
+            return response(StatusCode::METHOD_NOT_ALLOWED, Value::Null);
+        }
+        match request.uri().path() {
+            "/aapi/v1/rpc" => {
+                if content_type(&request) != Some("application/json") {
+                    return response(StatusCode::UNSUPPORTED_MEDIA_TYPE, Value::Null);
+                }
+                let Some(body) = read_body(request, JSON_LIMIT, Duration::from_secs(10)).await
+                else {
+                    return response(StatusCode::BAD_REQUEST, Value::Null);
+                };
+                let doc = serde_json::from_slice::<Value>(&body);
+                match doc {
+                    Err(_) => response(
+                        StatusCode::OK,
+                        rpc_error(Value::Null, -32700, "PARSE_ERROR", None),
+                    ),
+                    Ok(Value::Array(batch)) if !batch.is_empty() && batch.len() <= 16 => {
+                        let mut replies = Vec::new();
+                        for call in batch {
+                            if let Some(reply) = self.rpc(&grant, write, call).await {
+                                replies.push(reply);
+                            }
+                        }
+                        if replies.is_empty() {
+                            response(StatusCode::NO_CONTENT, Value::Null)
+                        } else {
+                            response(StatusCode::OK, json!(replies))
+                        }
+                    }
+                    Ok(call) => match self.rpc(&grant, write, call).await {
+                        Some(reply) => response(StatusCode::OK, reply),
+                        None => response(StatusCode::NO_CONTENT, Value::Null),
+                    },
+                }
+            }
+            "/aapi/v1/media" => {
+                if !write {
+                    return response(StatusCode::FORBIDDEN, json!({"error":{"code":"READ_ONLY"}}));
+                }
+                match self.upload(grant, request).await {
+                    Ok(value) => response(StatusCode::OK, value),
+                    Err(code) => response(StatusCode::BAD_REQUEST, json!({"error":{"code":code}})),
+                }
+            }
+            _ => response(StatusCode::NOT_FOUND, Value::Null),
+        }
+    }
+
+    async fn rpc(&self, grant: &str, write: bool, call: Value) -> Option<Value> {
+        let id = call.get("id").cloned().unwrap_or(Value::Null);
+        let method = call.get("method").and_then(Value::as_str);
+        if call.get("jsonrpc").and_then(Value::as_str) != Some("2.0")
+            || method.is_none()
+            || !(id.is_string() || id.is_number() || id.is_null())
+        {
+            return Some(rpc_error(Value::Null, -32600, "INVALID_REQUEST", None));
+        }
+        // Authoring actions require a request ID. A notification never executes a write.
+        call.get("id")?;
+        let method = method?;
+        let params = call.get("params").cloned().unwrap_or_else(|| json!({}));
+        if !METHODS.contains(&method) {
+            return Some(rpc_error(id, -32601, "METHOD_NOT_FOUND", None));
+        }
+        if !valid_request(&call) {
+            return Some(rpc_error(id, -32602, "INVALID_PARAMS", None));
+        }
+        if WRITE_METHODS.contains(&method) && !write {
+            return Some(rpc_error(id, -32000, "READ_ONLY", None));
+        }
+        let reply = match method {
+            "api.discover" => Reply::Ok {
+                value: json!({"version":1,"methods":METHODS,"media":"/aapi/v1/media","write":write}),
+            },
+            "events.poll" => self.poll(grant, params).await.unwrap_or_else(Reply::error),
+            _ => self
+                .dispatch(grant, method, params)
+                .await
+                .unwrap_or_else(Reply::error),
+        };
+        Some(match reply {
+            Reply::Ok { value } => json!({"jsonrpc":"2.0","id":id,"result":value}),
+            Reply::Error { code, data } => rpc_error(
+                id,
+                if code == "INVALID_PARAMS" {
+                    -32602
+                } else {
+                    -32000
+                },
+                &code,
+                data,
+            ),
+        })
+    }
+
+    async fn dispatch(&self, grant: &str, method: &str, params: Value) -> Outcome<Reply> {
+        let mut rx = {
+            let mut state = lock(&self.state)?;
+            if state.closed || !state.grants.contains_key(grant) {
+                return Err("SESSION_REVOKED".into());
+            }
+            state.expire();
+            let operation = if WRITE_METHODS.contains(&method) {
+                Some(
+                    params["operationId"]
+                        .as_str()
+                        .filter(|id| id.len() >= 8 && leaf(id))
+                        .ok_or("INVALID_PARAMS")?,
+                )
+            } else {
+                None
+            };
+            let fingerprint = sha256(&bytes(&params)?);
+            if let Some(existing) = state
+                .operations
+                .iter()
+                .find(|op| op.grant == grant && Some(op.key.as_str()) == operation)
+            {
+                if existing.method != method || existing.fingerprint != fingerprint {
+                    return Err("OPERATION_ID_REUSED".into());
+                }
+                existing.reply.clone()
+            } else {
+                if state.pending.len() >= MAX_REQUESTS {
+                    return Err("AAPI_BUSY".into());
+                }
+                if operation.is_some() && state.operations.len() >= MAX_OPERATIONS {
+                    return Err("AAPI_OPERATION_LIMIT".into());
+                }
+                let id = uuid()?;
+                let (tx, rx) = watch::channel(None);
+                if let Some(key) = operation {
+                    state.operations.push_back(Operation {
+                        grant: grant.into(),
+                        key: key.into(),
+                        method: method.into(),
+                        fingerprint,
+                        reply: rx.clone(),
+                    });
+                }
+                state.pending.insert(
+                    id.clone(),
+                    Pending {
+                        grant: grant.into(),
+                        expires: Instant::now() + WAIT,
+                        claimed: false,
+                        reply: tx,
+                    },
+                );
+                state.queue.push_back(Dispatch {
+                    id,
+                    method: method.into(),
+                    params,
+                });
+                self.changed.notify_waiters();
+                rx
+            }
+        };
+        let reply =
+            tokio::time::timeout(WAIT + Duration::from_secs(10), rx.wait_for(Option::is_some))
+                .await
+                .map_err(|_| "REQUEST_TIMEOUT")?
+                .map_err(|_| "SESSION_REVOKED")?
+                .clone();
+        reply.ok_or_else(|| "REQUEST_EXPIRED".into())
+    }
+
+    fn check_claim(&self, id: &str) -> Outcome<()> {
+        let state = lock(&self.state)?;
+        let pending = state.pending.get(id).ok_or("REQUEST_EXPIRED")?;
+        if !pending.claimed || !state.grants.contains_key(&pending.grant) {
+            return Err("SESSION_REVOKED".into());
+        }
+        Ok(())
+    }
+
+    fn event(&self, topic: &str, data: Value) -> Outcome<()> {
+        let mut state = lock(&self.state)?;
+        if state.closed {
+            return Ok(());
+        }
+        state.sequence += 1;
+        let sequence = state.sequence;
+        state
+            .events
+            .push_back(json!({"cursor":sequence,"topic":topic,"data":data}));
+        if state.events.len() > MAX_EVENTS {
+            state.events.pop_front();
+        }
+        self.changed.notify_waiters();
+        Ok(())
+    }
+
+    async fn poll(&self, grant: &str, params: Value) -> Outcome<Reply> {
+        let requested = params
+            .get("cursor")
+            .map(|v| v.as_u64().ok_or("INVALID_PARAMS"))
+            .transpose()?;
+        let wait_ms = params
+            .get("waitMs")
+            .map(|v| v.as_u64().filter(|n| *n <= 15000).ok_or("INVALID_PARAMS"))
+            .transpose()?
+            .unwrap_or(15000);
+        let deadline = tokio::time::Instant::now() + Duration::from_millis(wait_ms);
+        loop {
+            let notified = self.changed.notified();
+            {
+                let state = lock(&self.state)?;
+                if state.closed || !state.grants.contains_key(grant) {
+                    return Err("SESSION_REVOKED".into());
+                }
+                let cursor = requested.unwrap_or(state.sequence);
+                if cursor > state.sequence || cursor + (MAX_EVENTS as u64) < state.sequence {
+                    return Err("CURSOR_EXPIRED".into());
+                }
+                let events: Vec<_> = state
+                    .events
+                    .iter()
+                    .filter(|e| e["cursor"].as_u64().is_some_and(|n| n > cursor))
+                    .take(64)
+                    .collect();
+                if !events.is_empty()
+                    || requested.is_none()
+                    || tokio::time::Instant::now() >= deadline
+                {
+                    return Ok(Reply::Ok {
+                        value: json!({"events":events,"cursor":events.last().and_then(|e|e["cursor"].as_u64()).unwrap_or(cursor)}),
+                    });
+                }
+            }
+            let _ = tokio::time::timeout_at(deadline, notified).await;
+        }
+    }
+
+    async fn upload(&self, grant: String, request: Request<Incoming>) -> Outcome<Value> {
+        if !matches!(
+            content_type(&request),
+            Some("audio/wav" | "audio/flac" | "application/octet-stream")
+        ) {
+            return Err("INVALID_CONTENT_TYPE".into());
+        }
+        let name = request
+            .headers()
+            .get("x-audivren-filename")
+            .and_then(|v| v.to_str().ok())
+            .filter(|s| leaf(s))
+            .ok_or("INVALID_NAME")?
+            .to_string();
+        let length = request
+            .headers()
+            .get(header::CONTENT_LENGTH)
+            .and_then(|v| v.to_str().ok())
+            .and_then(|v| v.parse::<usize>().ok())
+            .filter(|n| *n > 0 && *n <= MEDIA_LIMIT)
+            .ok_or("INPUT_TOO_LARGE")?;
+        let _slot = self.upload_slot.try_acquire().map_err(|_| "AAPI_BUSY")?;
+        {
+            let mut state = lock(&self.state)?;
+            state.expire();
+            if state.uploads.len() >= MAX_UPLOADS {
+                return Err("UPLOAD_LIMIT".into());
+            }
+        }
+        let data = read_body(request, MEDIA_LIMIT, Duration::from_secs(60))
+            .await
+            .ok_or("UPLOAD_INCOMPLETE")?;
+        if data.len() != length {
+            return Err("UPLOAD_INCOMPLETE".into());
+        }
+        let name_lower = name.to_ascii_lowercase();
+        let wav = data.starts_with(b"RIFF") && data.get(8..12) == Some(b"WAVE");
+        let flac = data.starts_with(b"fLaC");
+        if !(wav && name_lower.ends_with(".wav") || flac && name_lower.ends_with(".flac")) {
+            return Err("LOSSLESS_WAV_FLAC_REQUIRED".into());
+        }
+        let upload_id = uuid()?;
+        let root = self.root.clone();
+        let stage = format!(".audivren/aapi-{}-{}.part", self.id, upload_id);
+        let upload = tokio::task::spawn_blocking(move || {
+            let asset = super::describe_import(&name, &data)?["asset"].clone();
+            let temp = root.join(&stage);
+            super::atomic(&root, &stage, &data)?;
+            Ok::<_, String>(Upload {
+                grant,
+                temp,
+                asset,
+                expires: Instant::now() + UPLOAD_TTL,
+            })
+        })
+        .await
+        .map_err(|_| "HOST_TASK_FAILED")??;
+        let mut state = lock(&self.state)?;
+        if state.closed || !state.grants.contains_key(&upload.grant) {
+            return Err("SESSION_REVOKED".into());
+        }
+        let result = json!({"uploadId":upload_id,"sourceHash":upload.asset["sourceHash"],"sampleRateHz":upload.asset["sampleRateHz"],"channels":upload.asset["channels"],"frames":upload.asset["frames"]});
+        state.uploads.insert(upload_id, upload);
+        Ok(result)
+    }
+}
+
+fn content_type(request: &Request<Incoming>) -> Option<&str> {
+    request
+        .headers()
+        .get(header::CONTENT_TYPE)?
+        .to_str()
+        .ok()?
+        .split(';')
+        .next()
+}
+async fn read_body(request: Request<Incoming>, limit: usize, timeout: Duration) -> Option<Bytes> {
+    Some(
+        tokio::time::timeout(timeout, Limited::new(request.into_body(), limit).collect())
+            .await
+            .ok()?
+            .ok()?
+            .to_bytes(),
+    )
+}
+fn rpc_error(id: Value, number: i32, code: &str, data: Option<Value>) -> Value {
+    json!({"jsonrpc":"2.0","id":id,"error":{"code":number,"message":code,"data":{"code":code,"detail":data}}})
+}
+fn response(status: StatusCode, body: Value) -> Response<Full<Bytes>> {
+    let payload = if status == StatusCode::NO_CONTENT {
+        Vec::new()
+    } else {
+        bytes(&body).unwrap_or_default()
+    };
+    let mut reply = Response::new(Full::new(Bytes::from(payload)));
+    *reply.status_mut() = status;
+    reply.headers_mut().insert(
+        header::CONTENT_TYPE,
+        header::HeaderValue::from_static("application/json"),
+    );
+    reply.headers_mut().insert(
+        header::CACHE_CONTROL,
+        header::HeaderValue::from_static("no-store"),
+    );
+    reply
+}

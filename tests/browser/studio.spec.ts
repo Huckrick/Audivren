@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { spawn } from 'node:child_process';
-import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,13 +10,14 @@ const studioBin = resolve(root, 'target/debug', process.platform === 'win32' ? '
 
 test.use({ locale: 'en-US' });
 
-async function startStudioServer(port: number, projectDir: string) {
+async function startStudioServer(port: number, projectDir: string, aapi = false) {
   const child = spawn(studioBin, [], {
     cwd: root,
     env: {
       ...process.env,
       AUDIVREN_STUDIO_PORT: String(port),
       AUDIVREN_STUDIO_PROJECTS: projectDir,
+      ...(aapi ? { AUDIVREN_AAPI_TEST: "1" } : {}),
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -325,6 +326,125 @@ test('Studio switches all eight languages and serves its bundled fonts and licen
     await expect(page.getByRole('button', { name: 'Abrir ejemplo CC0', exact: true })).toBeVisible();
   } finally {
     server.kill('SIGTERM');
+    await rm(projectDir, { recursive: true, force: true });
+  }
+});
+
+test('AAPI authoring and SoundBot delivery share the editor, Undo and saved compiler snapshot', async ({ page, request }) => {
+  test.setTimeout(60000);
+  const projectDir = await mkdtemp(join(tmpdir(), 'audivren-aapi-e2e-'));
+  const port = 4900 + Math.floor(Math.random() * 400);
+  const server = await startStudioServer(port, projectDir, true);
+  try {
+    await page.goto(`http://127.0.0.1:${port}/`);
+    await page.getByRole('button', { name: /Load CC0 Starter/ }).first().click();
+    await expect(page.locator('.project-title strong')).toHaveText('Station_01.audproj');
+    await page.getByRole('button', { name: 'Project Settings', exact: true }).click();
+    await page.getByRole('button', { name: 'Automation & AAPI' }).click();
+    await page.getByRole('button', { name: 'Enable AAPI' }).click();
+    const base = await page.getByLabel('Connection URL').inputValue();
+    expect(base).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/aapi\/v1$/);
+    await page.getByRole('button', { name: 'Issue access token' }).click();
+    const readOnly = await page.getByLabel('Access token').inputValue();
+    await page.getByLabel('Tool name').fill('AAPI tests');
+    await page.getByLabel('Allow edits and builds').check();
+    await page.getByRole('button', { name: 'Issue access token' }).click();
+    await expect(page.getByLabel('Access token')).not.toHaveValue(readOnly);
+    const token = await page.getByLabel('Access token').inputValue();
+    expect(token).toMatch(/^[0-9a-f]{64}$/);
+    const rpc = async (method: string, params: Record<string, unknown> = {}, bearer = token) => {
+      const response = await request.post(base + '/rpc', {
+        headers: { Authorization: `Bearer ${bearer}` },
+        data: { jsonrpc: '2.0', id: 'test', method, params },
+      });
+      expect(response.status()).toBe(200);
+      return response.json();
+    };
+    expect((await request.post(base + '/rpc', { headers: { Authorization: `Bearer ${token}`, Origin: 'https://example.com' } })).status()).toBe(403);
+    const initial = (await rpc('project.get')).result;
+    const nodeRequest = await fetch(base + '/rpc', {
+      method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 'node', method: 'project.get' }),
+    });
+    expect((await nodeRequest.json()).result).toEqual(initial);
+    const cursor = (await rpc('events.poll')).result.cursor;
+    const [sounds, banks, workUnits, assets] = await Promise.all(['sounds', 'banks', 'workUnits', 'assets'].map(async (kind) =>
+      (await rpc('object.list', { kind })).result.items));
+    const eventId = crypto.randomUUID();
+    const edit = { sessionId: initial.sessionId, revision: initial.revision, operationId: 'create-event', operations: [
+      { type: 'event.create', uuid: eventId, uniqueName: 'aapi.test', busId: sounds[0].object.busId, actions: [{ op: 'play', soundId: sounds[0].uuid }] },
+      { type: 'bank.update', uuid: banks[0].uuid, addEvents: [eventId] },
+    ] };
+    expect((await rpc('edit.apply', edit, readOnly)).error.message).toBe('READ_ONLY');
+    const rejectedBatch = { ...edit, operationId: 'invalid-batch',
+      operations: [edit.operations[0], { type: 'bank.update', uuid: crypto.randomUUID(), addEvents: [eventId] }] };
+    expect((await rpc('edit.apply', rejectedBatch)).error.message).toBe('OBJECT_NOT_FOUND');
+    expect((await rpc('object.get', { kind: 'events', uuid: eventId })).error.message).toBe('OBJECT_NOT_FOUND');
+    const applied = (await rpc('edit.apply', edit)).result;
+    expect(applied.revision).toBe(initial.revision + 1);
+    expect((await rpc('edit.apply', edit)).result).toEqual(applied);
+    expect((await rpc('edit.apply', { ...edit, operationId: 'stale-edit' })).error.message).toBe('STALE_REVISION');
+    expect((await rpc('events.poll', { cursor })).result.events[0].topic).toBe('project.changed');
+    await page.getByRole('button', { name: 'Close settings' }).click();
+    await expect(page.locator('.explorer-b .wwise-row', { hasText: 'aapi.test' })).toBeVisible();
+    await page.locator('button[title^="Undo"]').first().click();
+    expect((await rpc('object.get', { kind: 'events', uuid: eventId })).error.message).toBe('OBJECT_NOT_FOUND');
+    await page.locator('button[title^="Redo"]').first().click();
+    const saveParams = { sessionId: initial.sessionId, revision: (await rpc('project.get')).result.revision };
+    expect((await rpc('build.start', { ...saveParams, operationId: 'unsaved-build' })).error.message).toBe('PROJECT_UNSAVED');
+    expect((await rpc('project.save', { ...saveParams, operationId: 'save-event' })).result.savedRevision).toBe(saveParams.revision);
+    const build = (await rpc('build.start', { ...saveParams, operationId: 'build-event', codec: 'pcm' })).result;
+    expect(build.id).toBeTruthy();
+    await expect.poll(async () => (await rpc('build.status', { jobId: build.id })).result.status, { timeout: 20000 }).toBe('succeeded');
+
+    const upload = async (filename: string, payload: Buffer) => {
+      const result = await request.post(base + '/media', { data: payload, headers: {
+        Authorization: `Bearer ${token}`, 'Content-Type': 'audio/wav', 'X-Audivren-Filename': filename,
+      } });
+      expect(result.status()).toBe(200);
+      return result.json();
+    };
+    const sound = await readFile(resolve(root, 'tests/audio-golden/tone.wav'));
+    const media = await upload('new.wav', sound);
+    const configure = (revision: number, operationId: string, operation: Record<string, unknown>) => ({
+      sessionId: initial.sessionId, revision, operationId, operations: [operation],
+    });
+    const imported = (await rpc('edit.apply', configure(saveParams.revision, 'new-audio', {
+      type: 'media.import', uploadId: media.uploadId, workUnitId: workUnits[0].uuid, bankId: banks[0].uuid,
+    }))).result;
+    const assetId = imported.results[0].uuid;
+    expect((await rpc('object.get', { kind: 'assets', uuid: assetId })).result.object.sourceHash).toBe(media.sourceHash);
+    // Change one PCM sample while preserving the entire format and duration.
+    const replacement = Buffer.from(sound);
+    replacement[replacement.length - 2] = (replacement[replacement.length - 2] ?? 0) ^ 1;
+    const updated = await upload('updated.wav', replacement);
+    expect(updated.sourceHash).not.toBe(media.sourceHash);
+    const wrongTarget = configure(imported.revision, 'wrong-target', {
+      type: 'media.replace', uploadId: updated.uploadId, assetId, expectedSourceHash: assets[0].object.sourceHash,
+    });
+    expect((await rpc('edit.apply', wrongTarget)).error.message).toBe('SOURCE_CHANGED');
+    const replaced = (await rpc('edit.apply', configure(imported.revision, 'replace-audio', {
+      type: 'media.replace', uploadId: updated.uploadId, assetId, expectedSourceHash: media.sourceHash,
+    }))).result;
+    expect(replaced.revision).toBe(imported.revision + 1);
+    expect((await rpc('object.get', { kind: 'assets', uuid: assetId })).result.object.sourceHash).toBe(updated.sourceHash);
+    await page.locator('button[title^="Undo"]').first().click();
+    expect((await rpc('object.get', { kind: 'assets', uuid: assetId })).result.object.sourceHash).toBe(media.sourceHash);
+    const latest = (await rpc('project.get')).result;
+    await rpc('project.save', { sessionId: initial.sessionId, revision: latest.revision, operationId: 'save-restored-audio' });
+    const savedProjects = await Promise.all((await readdir(projectDir)).map(async (folder) =>
+      JSON.parse(await readFile(join(projectDir, folder, 'project.audivren.json'), 'utf8'))));
+    const savedProject = savedProjects.find((candidate) => candidate.projectId === initial.projectId);
+    expect(savedProject?.assets.find((asset: { uuid: string }) => asset.uuid === assetId)?.sourceHash).toBe(media.sourceHash);
+    await page.getByRole('button', { name: 'Project Settings', exact: true }).click();
+    await page.getByRole('button', { name: 'Automation & AAPI' }).click();
+    await page.getByText('AAPI tests · Read and write').locator('..').getByRole('button', { name: 'Revoke grant' }).click();
+    await expect(page.getByRole('button', { name: 'Revoke grant' })).toHaveCount(1);
+    expect((await request.post(base + '/rpc', { headers: { Authorization: `Bearer ${token}` } })).status()).toBe(401);
+    await page.getByRole('button', { name: 'Disable AAPI' }).click();
+    await expect(page.getByRole('button', { name: 'Enable AAPI' })).toBeVisible();
+  } finally {
+    server.kill();
     await rm(projectDir, { recursive: true, force: true });
   }
 });

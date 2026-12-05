@@ -15,7 +15,7 @@ import {
   wouldCreateSoundCycle,
 } from './model.js';
 import type { Asset, Bank, BlueprintActionMode, Event, Kind, Param, Project, Sound, TriggerSource } from './model.js';
-import { call, chooseProject, importAudio, assetURL, native } from './host.js';
+import { aapiAvailable, aapiControl, call, chooseProject, importAudio, assetURL, native } from './host.js';
 import type { BuildOutput, Imported, Job, Peaks, Snapshot } from './host.js';
 import { createProfilerReceiver } from '@audivren/host-web';
 import type { TelemetryMetricsMessage } from '@audivren/host-web';
@@ -43,6 +43,7 @@ import type { HierarchyKind } from './explorer-tree.js';
 import { ProfilerWorkspace } from './profiler.js';
 import type { CaptureCategory, CaptureEntry } from './profiler.js';
 import { ProjectHub, SettingsModal } from './overlays.js';
+import { serveAapi, type AapiStatus } from './aapi.js';
 import {
   ContextMenu,
   hasObjectDrag,
@@ -252,6 +253,8 @@ export function App({ initial }: { initial: Snapshot }) {
   };
 
   const serverRevision = useRef(initial.revision);
+  const savedAapiRevision = useRef({ editor: 0, host: initial.revision });
+  const [aapiStatus, setAapiStatus] = useState<AapiStatus>({ enabled: false });
   const projectEpoch = useRef(0);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
   const player = useRef(new Audition()).current;
@@ -398,6 +401,7 @@ export function App({ initial }: { initial: Snapshot }) {
         if (autosave) {
           setAutoSaved(currentVersion);
         } else {
+          savedAapiRevision.current = { editor: currentVersion, host: snapshot.revision };
           setSaved(currentVersion);
           setAutoSaved(currentVersion);
           setRecovery(false);
@@ -407,6 +411,26 @@ export function App({ initial }: { initial: Snapshot }) {
     saveQueue.current = result;
     return result;
   };
+
+  const aapiEditor = useRef({ model, save: () => save(false) });
+  aapiEditor.current = { model, save: () => save(false) };
+  useEffect(() => {
+    const sessionId = aapiStatus.sessionId;
+    if (!sessionId) return;
+    const epoch = projectEpoch.current;
+    let subscribed = true;
+    const active = () => subscribed && epoch === projectEpoch.current;
+    const unsubscribe = model.subscribe(() => {
+      if (active()) void aapiControl({ command: 'event', session_id: sessionId, topic: 'project.changed',
+        data: { revision: model.version } }).catch(() => {});
+    });
+    void serveAapi(sessionId, () => ({
+      ...aapiEditor.current,
+      savedVersion: savedAapiRevision.current.editor,
+      savedHostRevision: savedAapiRevision.current.host,
+    }), active);
+    return () => { subscribed = false; unsubscribe(); };
+  }, [aapiStatus.sessionId, model]);
 
   useEffect(() => {
     const receiver = createProfilerReceiver();
@@ -577,10 +601,12 @@ export function App({ initial }: { initial: Snapshot }) {
 
   const replace = async (snapshot: Snapshot) => {
     projectEpoch.current++;
+    setAapiStatus({ enabled: false });
     await saveQueue.current.catch(() => {});
     await player.dispose();
     setSelectedBpNode(null);
     serverRevision.current = snapshot.revision;
+    savedAapiRevision.current = { editor: 0, host: snapshot.revision };
     const next = new CommandModel(snapshot.project);
     setModel(next);
     setSelection({ kind: 'assets', id: next.project.assets[0]?.uuid ?? '' });
@@ -2512,6 +2538,8 @@ export function App({ initial }: { initial: Snapshot }) {
           busy={busy}
           t={t}
           onEditProject={edit}
+          aapi={aapiAvailable ? aapiStatus : undefined}
+          onAapiChange={setAapiStatus}
           onOpenHub={() => setShowHub(true)}
           onNewProject={() =>
             void run(async () => {

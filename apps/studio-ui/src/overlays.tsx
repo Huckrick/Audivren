@@ -1,3 +1,5 @@
+import { AapiSettings } from './aapi-settings.js';
+import type { AapiStatus } from './aapi.js';
 import { useState } from 'react';
 import type { Project } from './model.js';
 import { studioLocales } from './localization.js';
@@ -154,6 +156,8 @@ export function SettingsModal({
   busy,
   t,
   onEditProject,
+  aapi,
+  onAapiChange,
   onOpenHub,
   onNewProject,
   onOpenFolder,
@@ -176,6 +180,8 @@ export function SettingsModal({
   native: boolean;
   busy: boolean;
   t: Translate;
+  aapi: AapiStatus | undefined;
+  onAapiChange: (status: AapiStatus) => void;
   onEditProject: (label: string, fn: (p: Project) => void) => void;
   onOpenHub: () => void;
   onNewProject: () => void;
@@ -184,7 +190,7 @@ export function SettingsModal({
   onValidate: () => void;
   onClose: () => void;
 }) {
-  const [section, setSection] = useState<'general' | 'project' | 'licenses' | 'workspace'>('general');
+  const [section, setSection] = useState<'general' | 'project' | 'licenses' | 'workspace' | 'aapi'>('general');
 
   return (
     <div
@@ -212,8 +218,9 @@ export function SettingsModal({
                 ['project', t('工程与构建', 'Project & Build')],
                 ['licenses', t('素材许可审核', 'Licenses & Rights')],
                 ['workspace', t('工程与模板', 'Workspace & Templates')],
+                ['aapi', t('自动化与 AAPI', 'Automation & AAPI')],
               ] as const
-            ).map(([key, label]) => (
+            ).filter(([key]) => key !== 'aapi' || aapi).map(([key, label]) => (
               <button
                 key={key}
                 className={section === key ? 'active' : ''}
@@ -225,6 +232,7 @@ export function SettingsModal({
           </nav>
 
           <div className="modal-content">
+            {section === 'aapi' && aapi && <AapiSettings project={project} status={aapi} onChange={onAapiChange} t={t} />}
             {section === 'general' && (
               <>
                 <h3>{t('语言与显示', 'Language & Display')}</h3>

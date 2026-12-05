@@ -1,1 +1,1 @@
-{"studio-main":{"identifier":"studio-main","description":"Only local Studio main window may invoke scoped editor commands","local":true,"windows":["main"],"permissions":["allow-studio-command","allow-project-choose","allow-media-choose","allow-media-import-bytes"]}}
+{"studio-main":{"identifier":"studio-main","description":"Only local Studio main window may invoke scoped editor commands","local":true,"windows":["main"],"permissions":["allow-studio-command","allow-aapi-control","allow-project-choose","allow-media-choose","allow-media-import-bytes"]}}

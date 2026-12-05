@@ -447,6 +447,8 @@ fn map_entity(value: &Value, ids: &BTreeMap<String, u32>) -> Outcome<Value> {
     }
     Ok(v)
 }
+type PublicationGuard<'a> = dyn Fn(&dyn Fn() -> Outcome<()>) -> Outcome<()> + 'a;
+
 impl CompilerHost<'_> {
     fn cancel(&self) -> Outcome<()> {
         if self.cancelled.load(Ordering::Relaxed) {
@@ -462,16 +464,25 @@ impl CompilerHost<'_> {
             audivren_project::MAX_DOCUMENT_BYTES as u64,
         )?;
         let project = serde_json::from_slice(&bytes).map_err(|_| err("INVALID_PROJECT"))?;
-        self.compile_inner(project, options, Some(project_file))
+        self.compile_inner(project, options, Some(project_file), None)
     }
     pub fn compile(&self, project: Value, options: &BuildOptions) -> Outcome<BuildOutput> {
-        self.compile_inner(project, options, None)
+        self.compile_inner(project, options, None, None)
+    }
+    pub fn compile_checked(
+        &self,
+        project: Value,
+        options: &BuildOptions,
+        guard: &PublicationGuard<'_>,
+    ) -> Outcome<BuildOutput> {
+        self.compile_inner(project, options, None, Some(guard))
     }
     fn compile_inner(
         &self,
         mut project: Value,
         options: &BuildOptions,
         project_file: Option<&str>,
+        publication_guard: Option<&PublicationGuard<'_>>,
     ) -> Outcome<BuildOutput> {
         self.cancel()?;
         if !["pcm", "opus"].contains(&options.codec.as_str())
@@ -905,14 +916,22 @@ impl CompilerHost<'_> {
         if let Some(path) = project_file {
             files::atomic_existing(self.project_root, path, &json_bytes(&project)?)?;
         }
-        files::atomic(
-            self.project_root,
-            &options.output_dir,
-            "current.json",
-            &json_bytes(
-                &json!({"buildId":build_id,"manifest":format!("{build_id}/manifest.json")}),
-            )?,
-        )?;
+        let publish = || {
+            self.cancel()?;
+            files::atomic(
+                self.project_root,
+                &options.output_dir,
+                "current.json",
+                &json_bytes(
+                    &json!({"buildId":build_id,"manifest":format!("{build_id}/manifest.json")}),
+                )?,
+            )
+        };
+        if let Some(guard) = publication_guard {
+            guard(&publish)?;
+        } else {
+            publish()?;
+        }
         Ok(BuildOutput {
             relative_path: format!("{}/{build_id}", options.output_dir),
             build_id,

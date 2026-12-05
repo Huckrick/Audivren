@@ -1,5 +1,8 @@
 use audivren_media::{project_path, read_bounded};
-use audivren_studio::{mime, uuid, Request, StudioHost, MAX_IMPORT};
+use audivren_studio::{
+    aapi::{Aapi, Control},
+    mime, uuid, Request, StudioHost, MAX_IMPORT,
+};
 use serde_json::{json, Value};
 use std::{
     io::Read,
@@ -51,6 +54,8 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         repo.clone(),
         repo.join(".tools/studio-export"),
     )?);
+    let aapi = (std::env::var_os("AUDIVREN_AAPI_TEST").is_some())
+        .then(|| Arc::new(Aapi::new(host.clone())));
     let port: u16 = std::env::var("AUDIVREN_STUDIO_PORT")
         .unwrap_or("4399".into())
         .parse()?;
@@ -74,6 +79,7 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         }
         let host = host.clone();
         let frontend = frontend.clone();
+        let aapi = aapi.clone();
         let origin = origin.clone();
         let token = token.clone();
         let address = address.clone();
@@ -121,10 +127,31 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                         return Err("INPUT_TOO_LARGE".into());
                     }
                     let value: Value = match path.as_str() {
-                        "/api/command" => host.call(
-                            serde_json::from_slice::<Request>(&body)
-                                .map_err(|_| "INVALID_COMMAND")?,
-                        )?,
+                        "/api/command" => {
+                            let call = serde_json::from_slice::<Request>(&body)
+                                .map_err(|_| "INVALID_COMMAND")?;
+                            if matches!(
+                                &call,
+                                Request::ProjectNew { .. }
+                                    | Request::ProjectExample
+                                    | Request::ProjectRecover
+                            ) {
+                                if let Some(api) = &aapi {
+                                    api.stop()?;
+                                }
+                            }
+                            host.call(call)?
+                        }
+                        "/api/aapi-control" => {
+                            let api = aapi.as_ref().ok_or("UNKNOWN_COMMAND")?;
+                            let control = serde_json::from_slice::<Control>(&body)
+                                .map_err(|_| "INVALID_COMMAND")?;
+                            tokio::runtime::Builder::new_current_thread()
+                                .enable_time()
+                                .build()
+                                .map_err(|_| "HOST_TASK_FAILED")?
+                                .block_on(api.control(control))?
+                        }
                         "/api/import" => host.import_bytes(&name, &body)?,
                         _ => return Err("UNKNOWN_COMMAND".into()),
                     };
@@ -148,10 +175,16 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                 let file = project_path(&frontend, selected, false)?;
                 let mut body = read_bounded(&file, 25 * 1024 * 1024)?;
                 if selected == "index.html" {
-                    body = String::from_utf8(body)
+                    let mut html = String::from_utf8(body)
                         .map_err(|_| "INVALID_UTF8")?
-                        .replace("__SESSION_TOKEN__", &token)
-                        .into_bytes();
+                        .replace("__SESSION_TOKEN__", &token);
+                    if aapi.is_some() {
+                        html = html.replace(
+                            "</head>",
+                            "<meta name=\"audivren-aapi-test\" content=\"enabled\"></head>",
+                        );
+                    }
+                    body = html.into_bytes();
                 }
                 Ok((body, mime(selected).into()))
             };

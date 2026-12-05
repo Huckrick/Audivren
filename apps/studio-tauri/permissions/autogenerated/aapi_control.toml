@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-aapi-control"
+description = "Enables the aapi_control command without any pre-configured scope."
+commands.allow = ["aapi_control"]
+
+[[permission]]
+identifier = "deny-aapi-control"
+description = "Denies the aapi_control command without any pre-configured scope."
+commands.deny = ["aapi_control"]

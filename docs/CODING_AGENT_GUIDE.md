@@ -2,7 +2,7 @@
 
 Audivren is intentionally designed to be **Coding-Agent-friendly**: projects, compiled manifests, and banks are deterministic, schema-validated JSON documents with machine-readable Rust validators and a zero-GUI CLI (`scripts/audivren-cli.mjs`).
 
-Use this guide whenever an AI Coding Agent is asked to inspect, edit, audit, compile, or integrate an Audivren audio project.
+Use this guide whenever an AI Coding Agent is asked to inspect, edit, audit, compile, or integrate an Audivren audio project. When a project is open in Studio, [AAPI](public/AAPI.md) provides live queries and undoable edits.
 
 ---
 

@@ -41,6 +41,19 @@ export async function call<T>(command: string, args: Record<string, unknown> = {
   if (native) return invoke<T>('studio_command', { request });
   return response<T>(await fetch('/api/command', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Audivren-Session': token }, body: JSON.stringify(request), signal: AbortSignal.timeout(30000) }));
 }
+export const aapiAvailable = native || document.querySelector('meta[name="audivren-aapi-test"]') !== null;
+
+export async function aapiControl<T>(control: Record<string, unknown>): Promise<T> {
+  if (native) return invoke<T>('aapi_control', { control });
+  if (!aapiAvailable) throw new Error('AAPI_DISABLED');
+  return response<T>(await fetch('/api/aapi-control', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Audivren-Session': token },
+    body: JSON.stringify(control),
+    signal: AbortSignal.timeout(30000),
+  }));
+}
+
 export async function importAudio(files?: FileList | File[]): Promise<Imported[]> {
   if (native && (!files || files.length === 0)) return invoke('media_choose');
   const result: Imported[] = [];

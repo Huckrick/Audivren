@@ -1,4 +1,5 @@
 //! Project-scoped editor host; shared by Tauri and the loopback development UI.
+pub mod aapi;
 use audivren_compiler::{registry::synchronize_registry, BuildOptions, CompilerHost};
 use audivren_media::{decode_lossless, probe, project_path, read_bounded, sha256};
 use audivren_project::{validate_document, DocumentKind, MAX_DOCUMENT_BYTES};
@@ -96,7 +97,9 @@ struct Session {
     root: PathBuf,
     project: Value,
     revision: u64,
+    saved_revision: u64,
 }
+type BuildObserver = Arc<dyn Fn(&str, Value) + Send + Sync>;
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Snapshot {
@@ -132,6 +135,9 @@ pub enum Request {
         autosave: bool,
     },
     ProjectRecover,
+    AapiValidate {
+        project: Value,
+    },
     ProjectPreflight {
         project: Value,
         codec: String,
@@ -151,12 +157,15 @@ pub enum Request {
     },
     CompilerStatus,
     CompilerCancel,
+    AapiCancel {
+        job_id: String,
+    },
 }
 pub struct StudioHost {
     base: PathBuf,
     toolchain: PathBuf,
     export_site: PathBuf,
-    session: Mutex<Session>,
+    session: Arc<Mutex<Session>>,
     job: Arc<Mutex<Option<BuildJob>>>,
     cancelled: Arc<AtomicBool>,
 }
@@ -180,7 +189,7 @@ impl StudioHost {
             base,
             toolchain,
             export_site,
-            session: Mutex::new(session),
+            session: Arc::new(Mutex::new(session)),
             job: Arc::new(Mutex::new(None)),
             cancelled: Arc::new(AtomicBool::new(false)),
         })
@@ -206,6 +215,7 @@ impl StudioHost {
             root,
             project,
             revision: 1,
+            saved_revision: 1,
         })
     }
     pub fn choose_root(&self, root: PathBuf) -> Outcome<Snapshot> {
@@ -260,6 +270,7 @@ impl StudioHost {
                     root,
                     project: p,
                     revision: 1,
+                    saved_revision: 1,
                 };
                 Ok(json!(self.snapshot()?))
             }
@@ -269,7 +280,7 @@ impl StudioHost {
                 autosave,
             } => {
                 let mut s = lock(&self.session)?;
-                if revision != s.revision {
+                if revision != s.revision || project["projectId"] != s.project["projectId"] {
                     return Err("STALE_REVISION".into());
                 }
                 project["registry"] = s.project["registry"].clone();
@@ -298,6 +309,9 @@ impl StudioHost {
                 }
                 s.project = project;
                 s.revision += 1;
+                if !autosave {
+                    s.saved_revision = s.revision;
+                }
                 drop(s);
                 Ok(json!(self.snapshot()?))
             }
@@ -318,8 +332,19 @@ impl StudioHost {
                 let _ = fs::remove_file(&path);
                 s.project = recovered;
                 s.revision += 1;
+                s.saved_revision = s.revision;
                 drop(s);
                 Ok(json!(self.snapshot()?))
+            }
+            Request::AapiValidate { mut project } => {
+                let s = lock(&self.session)?;
+                if project["projectId"] != s.project["projectId"] {
+                    return Err("STALE_REVISION".into());
+                }
+                project["registry"] = s.project["registry"].clone();
+                drop(s);
+                synchronize_registry(&mut project).map_err(|e| e.code)?;
+                self.call(Request::ProjectValidate { project })
             }
             Request::ProjectPreflight { project, codec } => {
                 audivren_compiler::preflight(project, &codec).map_err(|e| e.code)
@@ -376,6 +401,17 @@ impl StudioHost {
                 bitrate_kbps,
             } => self.start_build(codec, bitrate_kbps),
             Request::CompilerStatus => Ok(json!(*lock(&self.job)?)),
+            Request::AapiCancel { job_id } => {
+                let job = lock(&self.job)?;
+                let job = job
+                    .as_ref()
+                    .filter(|job| job.id == job_id)
+                    .ok_or("JOB_NOT_FOUND")?;
+                if job.status == "running" {
+                    self.cancelled.store(true, Ordering::SeqCst);
+                }
+                Ok(json!({"requested":job.status == "running"}))
+            }
             Request::CompilerCancel => {
                 self.cancelled.store(true, Ordering::SeqCst);
                 Ok(json!({"requested":true}))
@@ -395,30 +431,47 @@ impl StudioHost {
         Ok((asset, read_bounded(&path, MAX_IMPORT)?))
     }
     pub fn import_bytes(&self, name: &str, data: &[u8]) -> Outcome<Value> {
-        if data.len() as u64 > MAX_IMPORT {
-            return Err("INPUT_TOO_LARGE".into());
-        }
-        let extension = name.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
-        if !["wav", "flac"].contains(&extension.as_str()) {
-            return Err("LOSSLESS_WAV_FLAC_REQUIRED".into());
-        }
-        let audio = decode_lossless(data)?;
-        let metadata = probe(&audio);
-        let hash = sha256(data);
+        let result = describe_import(name, data)?;
         let root = lock(&self.session)?.root.clone();
-        let path = format!("sources/{hash}.{extension}");
-        if let Ok(existing) = project_path(&root, &path, false) {
-            if sha256(&read_bounded(&existing, MAX_IMPORT)?) != hash {
-                return Err("SOURCE_HASH_MISMATCH".into());
-            }
-        } else {
-            atomic(&root, &path, data)?;
+        store_source(&root, &result["asset"], data)?;
+        Ok(result)
+    }
+
+    fn aapi_root(&self, project_id: &str) -> Outcome<PathBuf> {
+        let s = lock(&self.session)?;
+        if s.project["projectId"].as_str() != Some(project_id) {
+            return Err("STALE_REVISION".into());
         }
-        Ok(
-            json!({"asset":{"uuid":uuid()?,"name":name.rsplit(['/', '\\']).next().unwrap_or("Audio"),"path":path,"sourceHash":hash,"channels":metadata.channels,"sampleRateHz":metadata.sample_rate_hz,"frames":metadata.frames,"loop":null,"loadPolicy":if metadata.duration_sec>30.0{"media"}else{"on-demand"},"playbackMode":if metadata.duration_sec>30.0{"media"}else{"buffer"},"qualityClass":if metadata.duration_sec>30.0{"music"}else{"ordinary-sfx"},"licenseRef":"owner-import-unreviewed","trimDb":0},"probe":metadata}),
+        Ok(s.root.clone())
+    }
+
+    fn start_aapi_build(
+        &self,
+        project_id: &str,
+        saved_revision: u64,
+        codec: String,
+        bitrate: u16,
+        observer: BuildObserver,
+    ) -> Outcome<Value> {
+        self.start_build_inner(
+            codec,
+            bitrate,
+            Some((project_id, saved_revision)),
+            Some(observer),
         )
     }
+
     fn start_build(&self, codec: String, bitrate: u16) -> Outcome<Value> {
+        self.start_build_inner(codec, bitrate, None, None)
+    }
+
+    fn start_build_inner(
+        &self,
+        codec: String,
+        bitrate: u16,
+        aapi: Option<(&str, u64)>,
+        observer: Option<BuildObserver>,
+    ) -> Outcome<Value> {
         if !["pcm", "opus"].contains(&codec.as_str()) || ![192, 256, 320].contains(&bitrate) {
             return Err("INVALID_BUILD_OPTIONS".into());
         }
@@ -427,22 +480,35 @@ impl StudioHost {
             return Err("BUILD_BUSY".into());
         }
         let mut s = lock(&self.session)?;
-        synchronize_registry(&mut s.project).map_err(|e| e.code)?;
-        let data = bytes(&s.project)?;
+        let saved_build = aapi.is_some();
+        let project = if let Some((project_id, saved_revision)) = aapi {
+            if s.project["projectId"].as_str() != Some(project_id)
+                || s.saved_revision != saved_revision
+            {
+                return Err("STALE_REVISION".into());
+            }
+            let source = project_path(&s.root, "project.audivren.json", false)?;
+            serde_json::from_slice(&read_bounded(&source, MAX_DOCUMENT_BYTES as u64)?)
+                .map_err(|_| "INVALID_PROJECT")?
+        } else {
+            synchronize_registry(&mut s.project).map_err(|e| e.code)?;
+            s.project.clone()
+        };
+        let data = bytes(&project)?;
         validate_document(DocumentKind::Project, &data).map_err(|issues| {
             issues
                 .first()
                 .map(|i| format!("INVALID_PROJECT: {} ({})", i.detail, i.path))
                 .unwrap_or_else(|| "INVALID_PROJECT".into())
         })?;
-        atomic(&s.root, "project.audivren.json", &data)?;
-        let auto = s.root.join(".audivren/autosave.json");
-        if auto.exists() {
-            let _ = fs::remove_file(auto);
+        if !saved_build {
+            atomic(&s.root, "project.audivren.json", &data)?;
+            s.saved_revision = s.revision;
+            let _ = fs::remove_file(s.root.join(".audivren/autosave.json"));
         }
         let root = s.root.clone();
-        let project = s.project.clone();
-        let revision = s.revision;
+        let revision = s.saved_revision;
+        let session = self.session.clone();
         let site_root = self.export_site.clone();
         let toolchain = self.toolchain.clone();
         let jobs = self.job.clone();
@@ -490,23 +556,38 @@ impl StudioHost {
                                 j.stage = stage.into();
                                 j.completed = n;
                                 j.total = total;
+                                if let Some(notify) = &observer {
+                                    notify(
+                                        "build.progress",
+                                        json!({"id":j.id,"stage":stage,"completed":n,"total":total}),
+                                    );
+                                }
                             }
                         }
                     },
                 };
-                let output = host
-                    .compile(
-                        project,
-                        &BuildOptions {
-                            codec,
-                            bitrate_kbps: bitrate,
-                            ..BuildOptions::default()
-                        },
-                    )
-                    .map_err(|e| match e.detail {
-                        Some(detail) => format!("{}: {detail}", e.code),
-                        None => e.code,
-                    })?;
+                let options = BuildOptions {
+                    codec,
+                    bitrate_kbps: bitrate,
+                    ..BuildOptions::default()
+                };
+                let output = if saved_build {
+                    host.compile_checked(project, &options, &|publish| {
+                        let active = session
+                            .lock()
+                            .map_err(|_| audivren_compiler::err("HOST_STATE_FAILED"))?;
+                        if active.root != root || active.saved_revision != revision {
+                            return Err(audivren_compiler::err("STALE_REVISION"));
+                        }
+                        publish()
+                    })
+                } else {
+                    host.compile(project, &options)
+                }
+                .map_err(|e| match e.detail {
+                    Some(detail) => format!("{}: {detail}", e.code),
+                    None => e.code,
+                })?;
                 Ok(json!(output))
             };
             let result = execute();
@@ -527,6 +608,12 @@ impl StudioHost {
                             .into();
                             j.error = Some(e);
                         }
+                    }
+                    if let Some(notify) = &observer {
+                        notify(
+                            "build.finished",
+                            json!({"id":j.id,"status":j.status,"revision":j.revision}),
+                        );
                     }
                 }
             }
@@ -818,10 +905,43 @@ impl StudioHost {
             root,
             project,
             revision: 1,
+            saved_revision: 1,
         };
         Ok(json!(self.snapshot()?))
     }
 }
+fn describe_import(name: &str, data: &[u8]) -> Outcome<Value> {
+    if data.len() as u64 > MAX_IMPORT {
+        return Err("INPUT_TOO_LARGE".into());
+    }
+    let extension = name.rsplit('.').next().unwrap_or("").to_ascii_lowercase();
+    if !["wav", "flac"].contains(&extension.as_str()) {
+        return Err("LOSSLESS_WAV_FLAC_REQUIRED".into());
+    }
+    let audio = decode_lossless(data)?;
+    let metadata = probe(&audio);
+    let hash = sha256(data);
+    let path = format!("sources/{hash}.{extension}");
+    Ok(
+        json!({"asset":{"uuid":uuid()?,"name":name.rsplit(['/', '\\']).next().unwrap_or("Audio"),"path":path,"sourceHash":hash,"channels":metadata.channels,"sampleRateHz":metadata.sample_rate_hz,"frames":metadata.frames,"loop":null,"loadPolicy":if metadata.duration_sec>30.0{"media"}else{"on-demand"},"playbackMode":if metadata.duration_sec>30.0{"media"}else{"buffer"},"qualityClass":if metadata.duration_sec>30.0{"music"}else{"ordinary-sfx"},"licenseRef":"owner-import-unreviewed","trimDb":0},"probe":metadata}),
+    )
+}
+fn store_source(root: &Path, asset: &Value, data: &[u8]) -> Outcome<()> {
+    let path = asset["path"].as_str().ok_or("INVALID_PATH")?;
+    let hash = asset["sourceHash"].as_str().ok_or("SOURCE_HASH_MISMATCH")?;
+    if sha256(data) != hash {
+        return Err("SOURCE_HASH_MISMATCH".into());
+    }
+    if let Ok(existing) = project_path(root, path, false) {
+        if sha256(&read_bounded(&existing, MAX_IMPORT)?) != hash {
+            return Err("SOURCE_HASH_MISMATCH".into());
+        }
+    } else {
+        atomic(root, path, data)?;
+    }
+    Ok(())
+}
+
 fn copy_tree(src: &Path, dst: &Path) -> Outcome<()> {
     fs::create_dir(dst).map_err(|_| "EXPORT_FAILED")?;
     for item in fs::read_dir(src).map_err(|_| "EXPORT_FAILED")? {

@@ -43,6 +43,10 @@ Start with the [Web starter](examples/web-starter), [interactive Showcase](examp
 
 Enable **Audivren Runtime** in the Godot project’s Plugins settings. For a Web export, load the bundled JavaScript bridge in the exported HTML and place the audio build alongside it. For native Godot, the GDScript adapter uses AudioServer and the same bank format. The native adapter has a narrower feature set and was exercised headlessly with PCM. The [Godot guide](adapters/godot/README.md) covers asset setup, API, and current verification.
 
+## Studio automation
+
+AAPI connects local Python or Node scripts, coding agents, and SoundBot to the open Studio project. Commands can inspect objects, group authoring changes into an Undo entry, save explicitly, and build SoundBanks. SoundBot can deliver or replace WAV audio in the project. [AAPI guide](docs/public/AAPI.md)
+
 ## Eight interface languages
 
 Change the Studio language under **Settings → Interface & Language**. Available languages are Simplified Chinese, Traditional Chinese, Japanese, Korean, English, Brazilian Portuguese, Spanish, and Russian. The app remembers your selection.

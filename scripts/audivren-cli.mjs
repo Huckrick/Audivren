@@ -287,6 +287,25 @@ function cmdSchema() {
   });
 }
 
+async function cmdAapi(method, paramsFile) {
+  const base = process.env.AUDIVREN_AAPI_URL?.replace(/\/$/, '') ?? '';
+  const token = process.env.AUDIVREN_AAPI_TOKEN ?? '';
+  if (!/^http:\/\/127\.0\.0\.1:\d{1,5}\/aapi\/v1$/.test(base) || !/^[a-f0-9]{64}$/.test(token)) {
+    throw new Error('Set AUDIVREN_AAPI_URL and AUDIVREN_AAPI_TOKEN from Studio Settings.');
+  }
+  if (!method || !/^[a-z]+\.[a-z]+$/i.test(method)) throw new Error('Usage: audivren aapi <method> [params.json]');
+  const params = paramsFile ? JSON.parse(await readFile(paramsFile, 'utf8')) : {};
+  const response = await fetch(base + '/rpc', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 'audivren-cli', method, params }),
+    redirect: 'error',
+    signal: AbortSignal.timeout(35000),
+  });
+  const body = await response.json();
+  printJson(body, response.ok && !body.error ? 0 : 1);
+}
+
 function cmdHelp() {
   printJson({
     ok: true,
@@ -298,6 +317,7 @@ function cmdHelp() {
       'validate <project|manifest|bank> <file.json>': 'Validate document strictly with Rust audivren-project validator.',
       'build <project.audivren.json> [--codec opus|pcm] [--bitrate 192|256|320]': 'Compile project to static 200-only manifest, banks, and audio via Rust audivren-compiler.',
       'scaffold <web|godot> <targetDir>': 'Generate starter Web runtime integration or copy Godot 4 addons/audivren/ runtime plugin.',
+      'aapi <method> [params.json]': 'Call the live Studio AAPI using environment credentials.',
       schema: 'Print v1 protocol schema path, runtime entry points, and Coding Agent authoring invariants.',
     },
   });
@@ -306,6 +326,9 @@ function cmdHelp() {
 const [, , cmd, ...rest] = process.argv;
 try {
   switch (cmd) {
+    case 'aapi':
+      await cmdAapi(rest[0], rest[1]);
+      break;
     case 'inspect':
       await cmdInspect(rest[0]);
       break;
