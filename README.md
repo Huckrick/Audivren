@@ -10,30 +10,33 @@
 
 ## Download Studio
 
-| Platform | v0.2.0 package |
+| Platform | v0.2.1 package |
 | --- | --- |
-| Windows x64 | [Setup executable](https://github.com/Huckrick/Audivren/releases/download/v0.2.0/Audivren-Studio-v0.2.0-Windows-x64-setup.exe) |
-| macOS Apple silicon | [Application ZIP](https://github.com/Huckrick/Audivren/releases/download/v0.2.0/Audivren-Studio-v0.2.0-macOS-arm64.zip) |
+| Windows x64 | [Setup executable](https://github.com/Huckrick/Audivren/releases/download/v0.2.1/Audivren-Studio-v0.2.1-Windows-x64-setup.exe) |
+| macOS Apple silicon | [Application ZIP](https://github.com/Huckrick/Audivren/releases/download/v0.2.1/Audivren-Studio-v0.2.1-macOS-arm64.zip) |
 
 On Windows, run the setup executable. Studio uses Microsoft Edge WebView2. On macOS, unzip the archive and move **Audivren Studio.app** to Applications. The macOS app has an ad-hoc signature. These early builds ship without Windows Authenticode signing or Apple notarization. The release includes SHA-256 checksums.
 
-## What's new in v0.2.0
+## What's new in v0.2.1
 
-- **Local authoring automation.** AAPI opens by default. SoundBot and coding agents running under your desktop account can connect automatically. Manage requests and revoke grants under **Settings → Automation & AAPI**.
-- **SoundBot audio round trips.** Select a Studio Asset in SoundBot to load the original waveform, edit and audition it, or deliver a new mix. Studio applies each delivery as one undoable change.
-- **Scripted editing and builds.** Query the live project, edit Events and SoundBanks in batches, save explicitly, start and cancel builds, and poll project changes.
+- **Spatial workspaces.** Monitor the listener and emitters reported by a running Web preview, or import a scene snapshot into desktop Studio. Choose a planar view, a 3D viewport, or a synchronized split view. Use the separate Event Audition workspace to place a preview listener and edit coverage and distance settings.
+- **RTPCs and metering.** Switch and edit RTPC curves alongside the sound field. The Mixer puts bus routing, faders, and stereo RMS and peak meters together, and includes a direct source-positioning editor.
+- **Independent authoring.** Dragging in WAV or FLAC creates an Asset and Sound. Create Events and empty SoundBanks separately and assign Events explicitly. Deleting an Event removes its Bank references in the same undoable edit.
+- **Desktop fixes.** Studio asks how to handle unsaved work on exit. The macOS ZIP includes compatible small Finder icons.
 
-[Release notes](docs/releases/0.2.0.md) · [AAPI reference](docs/public/AAPI.md)
+[Release notes](docs/releases/0.2.1.md) · [Spatial controls](docs/public/SPATIAL_M0.md) · [AAPI reference](docs/public/AAPI.md)
 
 ## Design and test an event
 
 1. **Open the CC0 starter project** from the Project Hub, or import your own WAV and FLAC files.
 2. **Build a sound** with a single clip or a random, sequence, layer, or switch container. Edit loop markers, gain, pitch, and routing in the Inspector.
 3. **Wire an event** in the Blueprint editor. Run actions in parallel or after a preceding sound finishes. Use State, Switch, and RTPC values to respond to gameplay.
-4. **Audition the result.** Press Space to hear the selected source, sound, or event. Open 3D Audition to move the emitter and compare HRTF with equal-power panning. Start capture when you want to inspect voices and PCM usage in the Profiler.
-5. **Build a SoundBank** to see encoding and quality-control results. Prepare the compiled result for runtime audition or export the complete static three.js example with its audio assets.
+4. **Audition the result.** Press Space to hear the selected source, sound, or event. Open 3D Audition and select **Event Audition** to place the listener, move the emitter, and compare HRTF with equal-power panning. Open **Game Objects** to inspect reported game positions.
+5. **Create a SoundBank and assign its Events** before building it to see encoding and quality-control results. Prepare the compiled result for runtime audition or export the complete static three.js example with its audio assets.
 
-![3D Audition shows a movable emitter and listener on a radar and in a three.js scene](docs/screenshots/spatial-audition.png)
+![Game Objects showing a live listener and emitter in synchronized 3D and planar views](docs/screenshots/game-objects.png)
+
+![Event Audition with hemispherical coverage and an RTPC curve](docs/screenshots/spatial-audition.png)
 
 ## Integrate with your game
 
@@ -55,7 +58,7 @@ Enable **Audivren Runtime** in the Godot project’s Plugins settings. For a Web
 
 Open a project in Studio. From a checkout, run `pnpm audivren aapi project.get` to connect automatically and inspect it. The [AAPI guide](docs/public/AAPI.md) includes an authoring example, method schemas, and instructions for read-only access.
 
-Open the Middleware Workspace in [SoundBot v1.1.0](https://github.com/Huckrick/SoundBot/releases/tag/v1.1.0) and choose **Audivren**. Select an existing Asset for waveform editing or **Add asset** to create a Sound and playable Event. Choose a SoundBank when adding audio. Review, undo, or save the delivery in Studio.
+Open the Middleware Workspace in [SoundBot](https://github.com/Huckrick/SoundBot/releases/latest) and choose **Audivren**. Select an existing Asset for waveform editing or **Add asset** to create a Sound and playable Event. Choose a SoundBank when adding audio to a project that already has banks. Review, undo, or save the delivery in Studio.
 
 ## Eight interface languages
 

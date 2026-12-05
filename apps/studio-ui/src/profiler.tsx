@@ -4,12 +4,14 @@ import type { Event, Kind, Project, Sound } from './model.js';
 import type { Audition } from './player.js';
 import type { TelemetryMetricsMessage } from '@audivren/host-web';
 import { RuntimeCoordinateChart } from './components.js';
+import { GameObjectView } from './game-object-view.js';
 import { soundTypeLabel } from './terminology.js';
 import type { RuntimeSample, Translate } from './components.js';
 import {
   IconActivity,
   IconArrowUpRight,
   IconBolt,
+  IconCube,
   IconLayers,
   IconMixer,
   IconPause,
@@ -61,6 +63,7 @@ export function ProfilerWorkspace({
   onStop,
   onJumpToWorkbench,
   remoteMetrics,
+  previewUrl,
   t,
 }: {
   project: Project;
@@ -81,9 +84,10 @@ export function ProfilerWorkspace({
   onStop: () => void;
   onJumpToWorkbench: (kind: Kind, uuid: string) => void;
   remoteMetrics?: TelemetryMetricsMessage | null;
+  previewUrl?: string;
   t: Translate;
 }) {
-  const [centerTab, setCenterTab] = useState<'graph' | 'log' | 'syncs' | 'audit'>('graph');
+  const [centerTab, setCenterTab] = useState<'graph' | 'objects3d' | 'log' | 'syncs' | 'audit'>('graph');
   const [channels, setChannels] = useState<Record<CaptureCategory, boolean>>({
     event: true,
     voice: true,
@@ -317,6 +321,9 @@ export function ProfilerWorkspace({
               <button className={centerTab === 'graph' ? 'active' : ''} onClick={() => setCenterTab('graph')}>
                 <IconLayers size={13} /> {t('实时声部图', 'Live Voice Graph')}
               </button>
+              <button className={centerTab === 'objects3d' ? 'active' : ''} onClick={() => setCenterTab('objects3d')}>
+                <IconCube size={13} /> {t('游戏对象', 'Game Objects')}
+              </button>
               <button className={centerTab === 'log' ? 'active' : ''} onClick={() => setCenterTab('log')}>
                 <IconActivity size={13} /> {t('采集日志', 'Capture Log')}
                 <span className="prof-tab-badge">{filteredLog.length}</span>
@@ -350,7 +357,10 @@ export function ProfilerWorkspace({
             </div>
           </div>
 
-          <div className="profiler-center-body">
+          <div className={`profiler-center-body ${centerTab === 'objects3d' ? 'profiler-objects3d-body' : ''}`}>
+            {centerTab === 'objects3d' && (
+              <GameObjectView t={t} {...(previewUrl ? { previewUrl } : {})} />
+            )}
             {centerTab === 'graph' && (
               <div className="voice-graph-stage">
                 {graphData ? (

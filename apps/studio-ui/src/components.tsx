@@ -354,6 +354,7 @@ export function RtpcCurveChart({
   maxInput,
   previewInput,
   unit,
+  height = 210,
   onCommitCurve,
   onOpenMenu,
   onPreviewChange,
@@ -364,15 +365,16 @@ export function RtpcCurveChart({
   maxInput: number;
   previewInput: number;
   unit: string;
+  height?: number;
   onCommitCurve?: (next: { input: number; output: number }[]) => void;
   onOpenMenu?: (x: number, y: number, items: MenuItem[]) => void;
   onPreviewChange?: (input: number) => void;
   t: Translate;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
-  const { w: rawW } = useElementSize(boxRef, 600, 210);
-  const svgW = Math.max(260, rawW - 20);
-  const svgH = 210;
+  const { w: rawW } = useElementSize(boxRef, 600, height);
+  const svgW = Math.max(220, rawW - 18);
+  const svgH = height;
   const padL = 42;
   const padR = 18;
   const padT = 18;

@@ -102,10 +102,10 @@ interface LayoutState {
 }
 
 const DEFAULT_LAYOUT: LayoutState = {
-  explorerAWidth: 210,
-  explorerBWidth: 196,
-  inspectorWidth: 254,
-  bottomHeight: 176,
+  explorerAWidth: 204,
+  explorerBWidth: 190,
+  inspectorWidth: 244,
+  bottomHeight: 170,
   transportRatio: 0.47,
   showExplorerB: true,
   showInspector: true,
@@ -1513,25 +1513,114 @@ export function App({ initial }: { initial: Snapshot }) {
 
     if (tab === 'mixer') {
       return (
-        <>
-          <div className="editor-heading">
-            <div>
-              <small>{t("混音总线", "BUS / MIXER")}</small>
+        <div className="mixer-workspace">
+          <div className="editor-heading compact-bp-bar">
+            <div className="compact-bp-title">
+              <span className="compact-bp-icon">
+                <IconMixer size={13} />
+              </span>
               <h1>{t('混音台', 'Mixer')}</h1>
+              <span className="chip">{p.buses.length} {t('总线', 'Bus')}</span>
             </div>
-            <button className="btn" onClick={() => add('buses')}>
-              <IconPlus size={14} /> {t("总线", "Bus")}
-            </button>
+            <div className="button-row">
+              <div className="mixer-header-meter">
+                <span className="mixer-header-meter-label">{t('监听输出', 'Monitor output')}</span>
+                <LevelMeter player={player} active={isPlaying} name={t('监听输出', 'Monitor output')} t={t} />
+              </div>
+              <button className="btn compact" onClick={() => add('buses')}>
+                <IconPlus size={13} /> {t("总线", "Bus")}
+              </button>
+            </div>
           </div>
-          <section className="mixer-monitor section">
-            <div>
-              <h2>{t('监听输出', 'Monitor output')}</h2>
-              <p className="muted">{t('实线为 RMS，细线为保持峰值。各总线显示 Studio 试听的推子后电平。', 'Bars show RMS and markers hold peaks. Bus meters show Studio preview after the fader.')}</p>
-            </div>
-            <LevelMeter player={player} active={isPlaying} name={t('监听输出', 'Monitor output')} t={t} />
-          </section>
+
+          <div className="mixer">
+            {p.buses.map((bus) => {
+              const isBusSelected = selection.kind === 'buses' && selection.id === bus.uuid;
+              return (
+                <div
+                  className={`mixer-strip ${isBusSelected ? 'selected' : ''}`}
+                  key={bus.uuid}
+                  onClick={() => setSelection({ kind: 'buses', id: bus.uuid })}
+                  onContextMenu={(e) => {
+                    e.preventDefault();
+                    setSelection({ kind: 'buses', id: bus.uuid });
+                    openMenu(e.clientX, e.clientY, objectMenu('buses', bus));
+                  }}
+                >
+                  <div className="mixer-strip-head">
+                    <strong>{bus.name}</strong>
+                    <span className="mixer-bus-route">{p.buses.find((b) => b.uuid === bus.parentId)?.name ?? 'OUTPUT'}</span>
+                  </div>
+                  <div className="mixer-strip-controls">
+                    <LevelMeter player={player} active={isPlaying} bus={bus.uuid} name={bus.name} vertical t={t} />
+                    <BusFader
+                      name={bus.name}
+                      gainDb={bus.gainDb}
+                      onPreview={(db) => pushBusGain(bus.uuid, db, bus.mute)}
+                      onCommit={(db) => {
+                        update('buses', bus.uuid, { gainDb: db });
+                        pushBusGain(bus.uuid, db, bus.mute);
+                      }}
+                    />
+                  </div>
+                  <div className="mixer-strip-footer">
+                    <NumberField
+                      label={t('音量增益', 'Gain')}
+                      value={bus.gainDb}
+                      min={-120}
+                      max={24}
+                      step={0.5}
+                      unit="dB"
+                      onChange={(v) => {
+                        update('buses', bus.uuid, { gainDb: v });
+                        pushBusGain(bus.uuid, v, bus.mute);
+                      }}
+                    />
+                    <button
+                      className={`btn compact ${bus.mute ? 'danger' : ''}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const nextMute = !bus.mute;
+                        update('buses', bus.uuid, { mute: nextMute });
+                        pushBusGain(bus.uuid, bus.gainDb, nextMute);
+                      }}
+                    >
+                      {bus.mute ? t('已静音', 'MUTED') : t('静音', 'Mute')}
+                    </button>
+                    {bus.parentId && (
+                      <Select
+                        label={t('父 Bus', 'Parent Bus')}
+                        value={bus.parentId}
+                        onChange={(v) => {
+                          if (wouldCreateBusCycle(p.buses, bus.uuid, v)) {
+                            recordError(new Error('Cyclic Bus parent routing is not allowed'));
+                            return;
+                          }
+                          update('buses', bus.uuid, { parentId: v });
+                        }}
+                      >
+                        {p.buses
+                          .filter((b) => !wouldCreateBusCycle(p.buses, bus.uuid, b.uuid))
+                          .map((b) => (
+                            <option key={b.uuid} value={b.uuid}>
+                              {b.name}
+                            </option>
+                          ))}
+                      </Select>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
           <section className="positioning-tools" aria-label={t('素材定位试听', 'Source Positioning Preview')}>
-            <h2>{t('素材定位试听', 'Source Positioning Preview')}</h2>
+            <div className="positioning-tools-head">
+              <h2>{t('素材定位试听', 'Source Positioning Preview')}</h2>
+              <span className="muted">
+                {t('用耳机试听素材在听者周围的方位。试听采用固定距离，设置仅在 Studio 中生效。', 'Use headphones to preview the source direction around the listener at a fixed distance. These settings apply only in Studio.')}
+              </span>
+            </div>
             <div className="source-position-grid">
               <div className="source-position-controls">
                 <Select label={t('音频素材', 'Audio asset')} value={mixerAsset?.uuid ?? ''} onChange={(uuid) => {
@@ -1541,93 +1630,43 @@ export function App({ initial }: { initial: Snapshot }) {
                   {!mixerAsset && <option value="">{t('没有可进行定位试听的素材', 'No audio assets available for positioning')}</option>}
                   {mixerAssets.map((item) => <option key={item.uuid} value={item.uuid}>{nameOf(item)}</option>)}
                 </Select>
-                {mixerAsset && <>
-                  <div className="positioning-fields">
-                    <NumberField label={t('方位角', 'Azimuth')} value={sourceDirection.azimuth} min={-180} max={180} step={1} unit="°"
-                      onChange={(azimuth) => setSourceDirection({ ...sourceDirection, azimuth })} />
-                    <NumberField label={t('仰角', 'Elevation')} value={sourceDirection.elevation} min={-90} max={90} step={1} unit="°"
-                      onChange={(elevation) => setSourceDirection({ ...sourceDirection, elevation })} />
-                  </div>
-                  <div className="button-row">
-                    <button className="btn compact primary" onClick={() => void toggleSmartAudition()}>{isPlaying ? t('停止试听', 'Stop Audition') : t('试听素材定位', 'Audition Source Position')}</button>
-                    <button className="btn compact" onClick={() => setSourceDirection(CENTER_SOURCE)}>{t('复位位置', 'Reset Position')}</button>
-                  </div>
-                </>}
+                {mixerAsset && (
+                  <>
+                    <div className="positioning-fields">
+                      <NumberField
+                        label={t('方位角', 'Azimuth')}
+                        value={sourceDirection.azimuth}
+                        min={-180}
+                        max={180}
+                        step={1}
+                        unit="°"
+                        onChange={(azimuth) => setSourceDirection({ ...sourceDirection, azimuth })}
+                      />
+                      <NumberField
+                        label={t('仰角', 'Elevation')}
+                        value={sourceDirection.elevation}
+                        min={-90}
+                        max={90}
+                        step={1}
+                        unit="°"
+                        onChange={(elevation) => setSourceDirection({ ...sourceDirection, elevation })}
+                      />
+                    </div>
+                    <div className="button-row">
+                      <button className={`btn compact ${isPlaying ? 'danger' : 'primary'}`} onClick={() => void toggleSmartAudition()}>
+                        {isPlaying ? t('停止试听', 'Stop Audition') : t('试听素材定位', 'Audition Source Position')}
+                      </button>
+                      <button className="btn compact" onClick={() => setSourceDirection(CENTER_SOURCE)}>
+                        {t('复位位置', 'Reset Position')}
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
               {mixerAsset && <SourceDirectionPad direction={sourceDirection} onChange={setSourceDirection} t={t} />}
             </div>
-            <p className="muted">{t('用耳机试听素材在听者周围的方位。试听采用固定距离，设置仅在 Studio 中生效。', 'Use headphones to preview the source direction around the listener at a fixed distance. These settings apply only in Studio.')}</p>
           </section>
-          <div className="mixer">
-            {p.buses.map((bus) => (
-              <div
-                className="mixer-strip"
-                key={bus.uuid}
-                onContextMenu={(e) => {
-                  e.preventDefault();
-                  openMenu(e.clientX, e.clientY, objectMenu('buses', bus));
-                }}
-              >
-                <div className="mixer-strip-head">
-                  <strong>{bus.name}</strong>
-                  <span className="muted">{p.buses.find((b) => b.uuid === bus.parentId)?.name ?? 'OUTPUT'}</span>
-                </div>
-                <div className="mixer-strip-controls">
-                  <LevelMeter player={player} active={isPlaying} bus={bus.uuid} name={bus.name} vertical t={t} />
-                  <BusFader name={bus.name} gainDb={bus.gainDb}
-                    onPreview={(db) => pushBusGain(bus.uuid, db, bus.mute)}
-                    onCommit={(db) => {
-                      update('buses', bus.uuid, { gainDb: db });
-                      pushBusGain(bus.uuid, db, bus.mute);
-                    }} />
-                </div>
-                <NumberField
-                  label={`${bus.name} dB`}
-                  value={bus.gainDb}
-                  min={-120}
-                  max={24}
-                  step={0.5}
-                  unit="dB"
-                  onChange={(v) => {
-                    update('buses', bus.uuid, { gainDb: v });
-                    pushBusGain(bus.uuid, v, bus.mute);
-                  }}
-                />
-                <button
-                  className={`btn compact ${bus.mute ? 'danger' : ''}`}
-                  onClick={() => {
-                    const nextMute = !bus.mute;
-                    update('buses', bus.uuid, { mute: nextMute });
-                    pushBusGain(bus.uuid, bus.gainDb, nextMute);
-                  }}
-                >
-                  {bus.mute ? t('已静音', 'MUTED') : t('静音', 'Mute')}
-                </button>
-                {bus.parentId && (
-                  <Select
-                    label={t('父 Bus', 'Parent Bus')}
-                    value={bus.parentId}
-                    onChange={(v) => {
-                      if (wouldCreateBusCycle(p.buses, bus.uuid, v)) {
-                        recordError(new Error('Cyclic Bus parent routing is not allowed'));
-                        return;
-                      }
-                      update('buses', bus.uuid, { parentId: v });
-                    }}
-                  >
-                    {p.buses
-                      .filter((b) => !wouldCreateBusCycle(p.buses, bus.uuid, b.uuid))
-                      .map((b) => (
-                        <option key={b.uuid} value={b.uuid}>
-                          {b.name}
-                        </option>
-                      ))}
-                  </Select>
-                )}
-              </div>
-            ))}
-          </div>
-        </>
+        </div>
       );
     }
 
@@ -1655,78 +1694,121 @@ export function App({ initial }: { initial: Snapshot }) {
     if (tab === 'spatial') {
       return (
         <>
-          <div className="editor-heading">
-            <div>
-              <small>{t("空间试听", "SPATIAL AUDITION")}</small>
+          <div className="editor-heading compact-bp-bar compact-spatial-bar">
+            <div className="compact-bp-title">
+              <span className="compact-bp-icon">
+                <IconCube size={13} />
+              </span>
               <h1>{sceneMode === 'game' ? t('游戏对象', 'Game Objects') : t('游戏场景 3D 试听', 'Game Scene 3D Audition')}</h1>
+              <div className="segmented-pills" role="group" aria-label={t('空间试听模式', 'Spatial workspace mode')}>
+                <button
+                  type="button"
+                  className={sceneMode === 'game' ? 'active' : ''}
+                  aria-pressed={sceneMode === 'game'}
+                  onClick={() => { player.stop(); setSceneMode('game'); }}
+                >
+                  {t('游戏对象', 'Game Objects')}
+                </button>
+                <button
+                  type="button"
+                  className={sceneMode === 'audition' ? 'active' : ''}
+                  aria-pressed={sceneMode === 'audition'}
+                  onClick={() => setSceneMode('audition')}
+                >
+                  {t('事件试听', 'Event Audition')}
+                </button>
+              </div>
             </div>
-            {sceneMode === 'audition' && <span className="chip blue">{spatial.model === 'hrtf' ? 'HRTF · Binaural 3D' : 'Equalpower · Stereo Pan'}</span>}
-          </div>
-          <div className="spatial-toolbar">
-            <div className="button-row">
-              <button className="btn compact" aria-pressed={sceneMode === 'game'} onClick={() => { player.stop(); setSceneMode('game'); }}>
-                {t('游戏对象', 'Game Objects')}
-              </button>
-              <button className="btn compact" aria-pressed={sceneMode === 'audition'} onClick={() => setSceneMode('audition')}>
-                {t('事件试听', 'Event Audition')}
-              </button>
-            </div>
-          </div>
-          {sceneMode === 'game' ? <GameObjectView t={t}
-            {...(!native && build ? { previewUrl: assetURL(`build/${build.buildId}/index.html`) } : {})} /> : <>
-          <div className="spatial-toolbar">
-            <Select label={t('场景事件', 'Scene Event')} value={sceneEvent?.uuid ?? ''} onChange={(uuid) => {
-              player.stop();
-              setSceneEventId(uuid);
-            }}>
-              {!sceneEvent && <option value="">{t('没有可用于 3D 试听的事件', 'No events available for 3D audition')}</option>}
-              {sceneEvents.map((item) => <option key={item.uuid} value={item.uuid}>{item.uniqueName}</option>)}
-            </Select>
-          </div>
-          <SpatialView
-            player={player}
-            spatial={spatial}
-            listenerPlaced={previewListenerPlaced}
-            isPlaying={isPlaying}
-            targetLabel={sceneEvent?.uniqueName}
-            onChange={updateSpatial}
-            onTogglePlay={() => void toggleSmartAudition()}
-            t={t}
-            rtpcPanel={sceneRtpc && (
-              <section className="section scene-rtpc">
-                <div className="spatial-toolbar">
-                  <Select label={t('RTPC 曲线', 'RTPC curve')} value={sceneRtpc.uuid} onChange={setSceneRtpcId}>
-                    {sceneRtpcs.map((item) => <option key={item.uuid} value={item.uuid}>{item.name}</option>)}
-                  </Select>
-                  <button className="btn compact" onClick={() => select('params', sceneRtpc.uuid)}>
-                    {t('参数与曲线', 'Parameter & Curve')}
-                  </button>
-                </div>
-                <RtpcCurveChart key={sceneRtpc.uuid} curve={sceneRtpc.curve} minInput={sceneRtpc.range.min} maxInput={sceneRtpc.range.max}
-                  previewInput={Number(liveSyncs[sceneRtpc.uuid] ?? sceneRtpc.default)} unit={sceneRtpc.unit} t={t}
-                  onOpenMenu={openMenu} onPreviewChange={(value) => applyLiveSync(sceneRtpc.uuid, value)}
-                  onCommitCurve={(curve) => edit('RTPC curve', (draft) => {
-                    const selected = draft.params.find((item) => item.uuid === sceneRtpc.uuid);
-                    if (selected?.type === 'rtpc') selected.curve = normalizeCurve(curve, selected.range.min, selected.range.max);
-                  })}
-                />
-                <div className="two-columns">
-                  <NumberField label={t('输入最小值', 'Input minimum')} value={sceneRtpc.range.min} max={sceneRtpc.range.max - 0.001} step={0.1}
-                    onChange={(value) => edit('Edit RTPC range', (draft) => setRtpcRange(draft, sceneRtpc.uuid, value, sceneRtpc.range.max))} />
-                  <NumberField label={t('输入最大值', 'Input maximum')} value={sceneRtpc.range.max} min={sceneRtpc.range.min + 0.001} step={0.1}
-                    onChange={(value) => edit('Edit RTPC range', (draft) => setRtpcRange(draft, sceneRtpc.uuid, sceneRtpc.range.min, value))} />
-                </div>
-                <label className="field">
-                  <span>{t('RTPC 试听', 'RTPC audition')}</span>
-                  <input type="range" min={sceneRtpc.range.min} max={sceneRtpc.range.max}
-                    step={(sceneRtpc.range.max - sceneRtpc.range.min) / 1000}
-                    value={clamp(Number(liveSyncs[sceneRtpc.uuid] ?? sceneRtpc.default), sceneRtpc.range.min, sceneRtpc.range.max)}
-                    onChange={(event) => applyLiveSync(sceneRtpc.uuid, Number(event.target.value))} />
-                </label>
-              </section>
+            {sceneMode === 'audition' && (
+              <span className="chip blue">{spatial.model === 'hrtf' ? 'HRTF · Binaural 3D' : 'Equalpower · Stereo Pan'}</span>
             )}
-          />
-          </>}
+          </div>
+
+          {sceneMode === 'game' ? (
+            <GameObjectView
+              t={t}
+              {...(!native && build ? { previewUrl: assetURL(`build/${build.buildId}/index.html`) } : {})}
+            />
+          ) : (
+            <SpatialView
+              player={player}
+              spatial={spatial}
+              listenerPlaced={previewListenerPlaced}
+              isPlaying={isPlaying}
+              targetLabel={sceneEvent?.uniqueName}
+              eventPicker={
+                <Select
+                  label={t('场景事件', 'Scene Event')}
+                  value={sceneEvent?.uuid ?? ''}
+                  onChange={(uuid) => {
+                    player.stop();
+                    setSceneEventId(uuid);
+                  }}
+                >
+                  {!sceneEvent && <option value="">{t('没有可用于 3D 试听的事件', 'No events available for 3D audition')}</option>}
+                  {sceneEvents.map((item) => <option key={item.uuid} value={item.uuid}>{item.uniqueName}</option>)}
+                </Select>
+              }
+              onChange={updateSpatial}
+              onTogglePlay={() => void toggleSmartAudition()}
+              t={t}
+              rtpcPanel={sceneRtpc && (
+                <section className="section scene-rtpc">
+                  <div className="spatial-toolbar">
+                    <Select label={t('RTPC 曲线', 'RTPC curve')} value={sceneRtpc.uuid} onChange={setSceneRtpcId}>
+                      {sceneRtpcs.map((item) => <option key={item.uuid} value={item.uuid}>{item.name}</option>)}
+                    </Select>
+                    <button className="btn compact" onClick={() => select('params', sceneRtpc.uuid)}>
+                      {t('参数与曲线', 'Parameter & Curve')}
+                    </button>
+                  </div>
+                  <RtpcCurveChart
+                    key={sceneRtpc.uuid}
+                    curve={sceneRtpc.curve}
+                    minInput={sceneRtpc.range.min}
+                    maxInput={sceneRtpc.range.max}
+                    previewInput={Number(liveSyncs[sceneRtpc.uuid] ?? sceneRtpc.default)}
+                    unit={sceneRtpc.unit}
+                    height={148}
+                    t={t}
+                    onOpenMenu={openMenu}
+                    onPreviewChange={(value) => applyLiveSync(sceneRtpc.uuid, value)}
+                    onCommitCurve={(curve) => edit('RTPC curve', (draft) => {
+                      const selected = draft.params.find((item) => item.uuid === sceneRtpc.uuid);
+                      if (selected?.type === 'rtpc') selected.curve = normalizeCurve(curve, selected.range.min, selected.range.max);
+                    })}
+                  />
+                  <div className="two-columns">
+                    <NumberField
+                      label={t('输入最小值', 'Input minimum')}
+                      value={sceneRtpc.range.min}
+                      max={sceneRtpc.range.max - 0.001}
+                      step={0.1}
+                      onChange={(value) => edit('Edit RTPC range', (draft) => setRtpcRange(draft, sceneRtpc.uuid, value, sceneRtpc.range.max))}
+                    />
+                    <NumberField
+                      label={t('输入最大值', 'Input maximum')}
+                      value={sceneRtpc.range.max}
+                      min={sceneRtpc.range.min + 0.001}
+                      step={0.1}
+                      onChange={(value) => edit('Edit RTPC range', (draft) => setRtpcRange(draft, sceneRtpc.uuid, sceneRtpc.range.min, value))}
+                    />
+                  </div>
+                  <label className="field">
+                    <span>{t('RTPC 试听', 'RTPC audition')}</span>
+                    <input
+                      type="range"
+                      min={sceneRtpc.range.min}
+                      max={sceneRtpc.range.max}
+                      step={(sceneRtpc.range.max - sceneRtpc.range.min) / 1000}
+                      value={clamp(Number(liveSyncs[sceneRtpc.uuid] ?? sceneRtpc.default), sceneRtpc.range.min, sceneRtpc.range.max)}
+                      onChange={(event) => applyLiveSync(sceneRtpc.uuid, Number(event.target.value))}
+                    />
+                  </label>
+                </section>
+              )}
+            />
+          )}
         </>
       );
     }
@@ -1919,6 +2001,7 @@ export function App({ initial }: { initial: Snapshot }) {
             setStudioMode('workbench');
           }}
           remoteMetrics={remoteMetrics}
+          {...(!native && build ? { previewUrl: assetURL(`build/${build.buildId}/index.html`) } : {})}
           t={t}
         />
       ) : (
@@ -2091,10 +2174,29 @@ export function App({ initial }: { initial: Snapshot }) {
                 <IconCube size={13} />
                 <span>{t('3D 试听', '3D Audition')}</span>
               </button>
+              <span className="editor-tabs-divider" aria-hidden="true" />
+              <button
+                type="button"
+                className={`layout-toggle-btn ${layout.showExplorerB ? 'on' : ''}`}
+                aria-pressed={layout.showExplorerB}
+                title={t('切换资源管理器 B', 'Toggle Explorer B')}
+                onClick={() => updateLayout((l) => ({ ...l, showExplorerB: !l.showExplorerB }))}
+              >
+                B
+              </button>
+              <button
+                type="button"
+                className={`layout-toggle-btn ${layout.showInspector ? 'on' : ''}`}
+                aria-pressed={layout.showInspector}
+                title={t('切换属性检查器', 'Toggle Inspector')}
+                onClick={() => updateLayout((l) => ({ ...l, showInspector: !l.showInspector }))}
+              >
+                <IconSliders size={12} />
+              </button>
             </div>
           </nav>
 
-          <div className={`editor-scroll ${tab === 'event' && event ? 'blueprint-fill' : ''}`}>
+          <div className={`editor-scroll ${(tab === 'event' && event) || (tab === 'spatial' && sceneMode === 'game') ? 'blueprint-fill' : ''}`}>
             {recovery && (
               <div className="notice">
                 <span>{t('发现自动保存，可恢复且不覆盖原工程文件。', 'Autosave found. Recovery preserves the original file.')}</span>
