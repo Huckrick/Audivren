@@ -427,7 +427,8 @@ export function App({ initial }: { initial: Snapshot }) {
       if (!active) return;
       try {
         const response = await aapiControl<AapiStatus>(aapiPreferences.enabled
-          ? { command: 'start', project_id: model.project.projectId, preferred_port: aapiPreferences.port }
+          ? { command: 'start', project_id: model.project.projectId, preferred_port: aapiPreferences.port,
+            local_writes: aapiPreferences.localWrites }
           : { command: 'stop' });
         if (active) setAapiStatus(response);
       } catch (error) {

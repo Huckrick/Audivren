@@ -585,6 +585,9 @@
   "{tag} Play ({name})": "{tag} Reproduzir ({name})",
   "Preferred port": "Porta preferencial",
   "Select a port automatically": "Selecionar uma porta automaticamente",
-  "Generate SoundBot pairing code": "Gerar código de pareamento do SoundBot",
-  "SoundBot pairing code (one use within two minutes)": "Código de pareamento do SoundBot (uso único em até dois minutos)"
+  "Automatically allow local tools to edit and build": "Permitir automaticamente que ferramentas locais editem e compilem",
+  "Connection requests": "Solicitações de conexão",
+  "No connection requests in this project session.": "Nenhuma solicitação de conexão nesta sessão do projeto.",
+  "Revoked": "Revogado",
+  "Issue a token manually": "Emitir token manualmente"
 }

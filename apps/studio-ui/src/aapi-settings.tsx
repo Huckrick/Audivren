@@ -14,8 +14,7 @@ export function AapiSettings({ project, status, preferences, onPreferenceChange,
   const [label, setLabel] = useState('');
   const [write, setWrite] = useState(false);
   const [secret, setSecret] = useState<{ id: string; token: string }>();
-  const [code, setCode] = useState<string>();
-  const [grants, setGrants] = useState(status.grants);
+  const [connections, setConnections] = useState(status);
   const [error, setError] = useState('');
   const [pending, setPending] = useState(false);
   const run = async (action: () => Promise<void>) => {
@@ -27,25 +26,20 @@ export function AapiSettings({ project, status, preferences, onPreferenceChange,
   };
   const update = (preferences: AapiPreferences) => run(async () => {
     setSecret(undefined);
-    setCode(undefined);
     onPreferenceChange(preferences);
   });
   const refresh = async () => {
     const latest = await aapiControl<AapiStatus>({ command: 'status' });
-    if (latest.sessionId === status.sessionId) setGrants(latest.grants);
+    if (latest.sessionId === status.sessionId) setConnections(latest);
   };
   const issue = () => run(async () => {
     setSecret(await aapiControl<{ id: string; token: string }>({ command: 'issue', label, write }));
     await refresh();
   });
-  const pair = () => run(async () => {
-    const result = await aapiControl<{ code: string }>({ command: 'pairing', write });
-    setCode(result.code);
-  });
   const revoke = (id: string) => run(async () => {
     if (secret?.id === id) setSecret(undefined);
     const latest = await aapiControl<AapiStatus>({ command: 'revoke', grant_id: id });
-    setGrants(latest.grants);
+    if (latest.sessionId === status.sessionId) setConnections(latest);
   });
   useEffect(() => {
     if (!status.sessionId || pending) return;
@@ -53,8 +47,7 @@ export function AapiSettings({ project, status, preferences, onPreferenceChange,
     const timer = setInterval(() => {
       void aapiControl<AapiStatus>({ command: 'status' }).then((latest) => {
         if (!active || latest.sessionId !== status.sessionId) return;
-        setGrants(latest.grants);
-        if (!latest.pairingActive) setCode(undefined);
+        setConnections(latest);
       }).catch(() => {});
     }, 1000);
     return () => { active = false; clearInterval(timer); };
@@ -85,21 +78,33 @@ export function AapiSettings({ project, status, preferences, onPreferenceChange,
             <label>{t('连接地址', 'Connection URL')}
               <input readOnly value={status.endpoint ?? ''} onFocus={(event) => event.currentTarget.select()} />
             </label>
-            <div className="setting-row">
-              <label><input type="checkbox" checked={write} onChange={(event) => setWrite(event.target.checked)} /> {t('允许修改和构建', 'Allow edits and builds')}</label>
-              <button className="btn" disabled={pending} onClick={() => void pair()}>{t('生成 SoundBot 配对码', 'Generate SoundBot pairing code')}</button>
-            </div>
-            {code && <label>{t('SoundBot 配对码（两分钟内可用一次）', 'SoundBot pairing code (one use within two minutes)')}
-              <input readOnly value={code} onFocus={(event) => event.currentTarget.select()} />
-            </label>}
-            <div className="setting-row">
-              <label>{t('工具名称', 'Tool name')} <input maxLength={64} value={label} onChange={(event) => setLabel(event.target.value)} /></label>
-              <button className="btn" disabled={pending || !label.trim()} onClick={() => void issue()}>{t('签发访问令牌', 'Issue access token')}</button>
-            </div>
-            {secret && <label>{t('访问令牌', 'Access token')}
-              <input readOnly value={secret.token} onFocus={(event) => event.currentTarget.select()} />
-            </label>}
-            {grants?.map((grant) => (
+            <label className="setting-row">
+              <input type="checkbox" checked={preferences.localWrites} disabled={pending}
+                onChange={(event) => void update({ ...preferences, localWrites: event.target.checked })} />
+              {t('自动允许本机工具修改和构建', 'Automatically allow local tools to edit and build')}
+            </label>
+            <h4>{t('接入请求', 'Connection requests')}</h4>
+            {!connections.requests?.length && <p>{t('本次工程会话暂无接入请求。', 'No connection requests in this project session.')}</p>}
+            {connections.requests?.map((request) => (
+              <div key={request.id} className="setting-row">
+                <span>{request.label} · {request.revoked ? t('已撤销', 'Revoked')
+                  : request.write ? t('读写', 'Read and write') : t('只读', 'Read only')}</span>
+                {!request.revoked && <button className="btn" disabled={pending}
+                  onClick={() => void revoke(request.id)}>{t('撤销授权', 'Revoke grant')}</button>}
+              </div>
+            ))}
+            <details>
+              <summary>{t('手动签发令牌', 'Issue a token manually')}</summary>
+              <div className="setting-row">
+                <label>{t('工具名称', 'Tool name')} <input maxLength={64} value={label} onChange={(event) => setLabel(event.target.value)} /></label>
+                <label><input type="checkbox" checked={write} onChange={(event) => setWrite(event.target.checked)} /> {t('允许修改和构建', 'Allow edits and builds')}</label>
+                <button className="btn" disabled={pending || !label.trim()} onClick={() => void issue()}>{t('签发访问令牌', 'Issue access token')}</button>
+              </div>
+              {secret && <label>{t('访问令牌', 'Access token')}
+                <input readOnly value={secret.token} onFocus={(event) => event.currentTarget.select()} />
+              </label>}
+            </details>
+            {connections.grants?.map((grant) => (
               <div key={grant.id} className="setting-row">
                 <span>{grant.label} · {grant.write ? t('读写', 'Read and write') : t('只读', 'Read only')}</span>
                 <button className="btn" disabled={pending} onClick={() => void revoke(grant.id)}>{t('撤销授权', 'Revoke grant')}</button>

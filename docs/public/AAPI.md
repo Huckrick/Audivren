@@ -6,15 +6,17 @@ AAPI automates the open project in desktop Studio. The external draft is the sam
 
 AAPI starts when desktop Studio opens and listens on IPv4 loopback. In **Settings → Automation & AAPI**, choose automatic selection or a preferred port (`53871`, `53873`, or `53879`). Studio tries the other presets if the preferred port is busy, then asks the OS for a free port. The connection URL shows the port actually in use.
 
-For a script, enter a tool name and **Issue access token**. Select **Allow edits and builds** to grant authoring access. Copy the connection URL and token to your trusted local client. Access ends when you revoke the grant, switch projects, change the preferred port, disable AAPI, or close Studio.
+Tools running under your desktop account can connect automatically. **Connection requests** shows the tool's name, access level and revocation status. Use **Automatically allow local tools to edit and build** to control whether automatic requests can receive write access. Access ends when you revoke the grant, switch projects, change the port or automatic write policy, disable AAPI, or close Studio.
 
-Set `AUDIVREN_AAPI_URL` and `AUDIVREN_AAPI_TOKEN` in a local process environment. One call from the source checkout:
+An agent or script can call the CLI from the source checkout. The CLI requests write access for edit, save and build commands. Set `AUDIVREN_AAPI_CLIENT_NAME` to identify your agent in Studio.
 
 ```sh
 pnpm audivren aapi project.get
 ```
 
 The [Python example](../../examples/aapi/author.py) creates a Play event using a Sound UUID and adds it to a Bank in one Undo entry. Work on a project copy while exploring write automation.
+
+For an explicit connection, use **Issue a token manually** in Studio and set both `AUDIVREN_AAPI_URL` and `AUDIVREN_AAPI_TOKEN`.
 
 ## API
 
@@ -51,12 +53,13 @@ See the [machine-readable request schema](AAPI.schema.json) and the [authoring d
 
 Send a WAV or FLAC to `POST /aapi/v1/media` with the same Bearer token, a `Content-Length`, a type of `audio/wav` or `audio/flac`, and `X-Audivren-Filename` such as `clip.wav`. Up to 64 MiB per upload and four staged uploads are accepted. The receipt contains the short-lived `uploadId`, source hash, sample rate, channel count and number of frames. The receipt is scoped to its grant and project session. A media receipt never treats a client file name as a file path.
 
-In Studio, select **Allow edits and builds** and choose **Generate SoundBot pairing code**. In SoundBot, choose **Audivren** in the Middleware Workspace, paste the code, and connect. Verify the project name displayed after pairing. SoundBot looks for Studio on the preset ports and uses the port embedded in the code for the exchange, including when Studio has fallen back to an OS-assigned port. You can also connect using a URL and token.
+In SoundBot, choose **Audivren** in the Middleware Workspace. SoundBot automatically connects to a running Studio under the same desktop account and displays the project name. It uses the bound port even when Studio has fallen back to an OS-assigned port. If automatic write access is disabled in Studio, the connection can browse project targets. Media delivery requires write access.
 
 Select a WorkUnit for a new asset or select an existing asset for a replacement. Add library clips or selections to the timeline, select the destination SoundBank when adding, and choose **Deliver to Audivren**. SoundBot renders a WAV using its mixer. Listen and save in Studio, or use Undo to restore the previous source.
 
-### Local discovery and pairing
+### Automatic local registration
 
 - `POST /aapi/v1/hello` returns `{"service":"audivren-aapi","version":1}` without credentials.
-- `POST /aapi/v1/pair` accepts JSON `{"code":"<port>-XXXX-XXXX"}` and returns `{"id":"…","token":"…"}`. A code expires after two minutes, one successful exchange, or five incorrect attempts. Studio chooses the grant's access level when the code is generated. SoundBot keeps the token in memory.
-- Pairing failures include `AAPI_PAIRING_INVALID` (HTTP 403) and `AAPI_PAIRING_INACTIVE` (HTTP 409). All routes require the matching loopback Host header and reject browser-origin requests. Project and media routes require a grant.
+- The local registry is `com.astresonic.audivren.studio/aapi` under `~/Library/Application Support` on macOS, `%LOCALAPPDATA%` on Windows, and `$XDG_DATA_HOME` or `~/.local/share` on Linux. Each `<sessionId>.json` contains `version`, `sessionId`, `endpoint`, and a private `registrationToken`. Clients try the newest reachable session first. Treat these files as credentials.
+- Send `POST /aapi/v1/connect` to that endpoint with the registration token as a Bearer header and JSON `{"sessionId":"…","clientId":"…","label":"SoundBot","write":true}`. The client ID is 32 lowercase hex characters. Reuse it for retries with the same label and requested scope. The response returns `id`, `token`, and the granted `write` scope. Use that token in memory for RPC and media requests.
+- A revoked ID returns `AAPI_ACCESS_REVOKED` for the rest of the session. All routes require the matching loopback Host and reject browser-origin requests. Project and media routes require a project grant.

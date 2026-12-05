@@ -585,6 +585,9 @@
   "{tag} Play ({name})": "{tag} 播放（{name}）",
   "Preferred port": "偏好連接埠",
   "Select a port automatically": "自動選擇連接埠",
-  "Generate SoundBot pairing code": "產生 SoundBot 配對碼",
-  "SoundBot pairing code (one use within two minutes)": "SoundBot 配對碼（兩分鐘內限用一次）"
+  "Automatically allow local tools to edit and build": "自動允許本機工具修改和建置",
+  "Connection requests": "存取請求",
+  "No connection requests in this project session.": "本次專案工作階段尚無存取請求。",
+  "Revoked": "已撤銷",
+  "Issue a token manually": "手動簽發權杖"
 }

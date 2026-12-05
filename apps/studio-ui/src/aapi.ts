@@ -5,22 +5,24 @@ export interface AapiStatus {
   enabled: boolean;
   endpoint?: string;
   sessionId?: string;
-  grants?: { id: string; label: string; write: boolean }[];
-  pairingActive?: boolean;
+  grants?: AapiGrant[];
+  requests?: (AapiGrant & { revoked: boolean })[];
   error?: string;
 }
+interface AapiGrant { id: string; label: string; write: boolean }
 
 export const aapiPorts = [53871, 53873, 53879] as const;
 export type AapiPort = typeof aapiPorts[number];
-export interface AapiPreferences { enabled: boolean; port: AapiPort | null }
+export interface AapiPreferences { enabled: boolean; port: AapiPort | null; localWrites: boolean }
 const preferencesKey = 'audivren-aapi-preferences-v1';
 
 export function loadAapiPreferences(): AapiPreferences {
   try {
     const value = JSON.parse(localStorage.getItem(preferencesKey) ?? '{}');
-    return { enabled: value?.enabled !== false, port: aapiPorts.find((port) => port === value?.port) ?? null };
+    return { enabled: value?.enabled !== false, port: aapiPorts.find((port) => port === value?.port) ?? null,
+      localWrites: value?.localWrites !== false };
   } catch {
-    return { enabled: true, port: null };
+    return { enabled: true, port: null, localWrites: true };
   }
 }
 

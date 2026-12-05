@@ -49,13 +49,14 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         .map(PathBuf::from)
         .unwrap_or(repo.join(".tools/studio-projects"));
     let frontend = repo.join("apps/studio-ui/dist");
+    let registry = base.join(".aapi");
     let host = Arc::new(StudioHost::new(
         base,
         repo.clone(),
         repo.join(".tools/studio-export"),
     )?);
     let aapi = (std::env::var_os("AUDIVREN_AAPI_TEST").is_some())
-        .then(|| Arc::new(Aapi::new(host.clone())));
+        .then(|| Arc::new(Aapi::new(host.clone(), registry)));
     let port: u16 = std::env::var("AUDIVREN_STUDIO_PORT")
         .unwrap_or("4399".into())
         .parse()?;

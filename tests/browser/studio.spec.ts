@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { spawn } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -348,32 +348,43 @@ test('AAPI authoring and SoundBot delivery share the editor, Undo and saved comp
     expect((await request.post(base + '/hello', { headers: { Origin: 'https://example.com' } })).status()).toBe(403);
     expect((await request.post(base + '/hello', { headers: { Host: 'example.com' } })).status()).toBe(403);
     expect((await request.post(base + '/rpc')).status()).toBe(401);
-    const pair = (code: string) => request.post(base + '/pair', { data: { code } });
-    expect((await pair('invalid')).status()).toBe(409);
-    const generate = async () => {
-      await page.getByRole('button', { name: 'Generate SoundBot pairing code' }).click();
-      const input = page.getByLabel('SoundBot pairing code (one use within two minutes)');
-      await expect(input).toHaveValue(/^\d{4,5}-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
-      return input.inputValue();
+    const registry = join(projectDir, '.aapi');
+    const currentRegistration = async () => {
+      const [name] = await readdir(registry);
+      if (!name) throw new Error('Studio did not publish its local registration');
+      const path = join(registry, name);
+      if (process.platform !== 'win32') {
+        expect((await stat(registry)).mode & 0o077).toBe(0);
+        expect((await stat(path)).mode & 0o077).toBe(0);
+      }
+      return JSON.parse(await readFile(path, 'utf8')) as { sessionId: string; endpoint: string; registrationToken: string };
     };
-    const discarded = await generate();
-    for (let i = 0; i < 5; i++) expect((await pair('invalid')).status()).toBe(403);
-    expect((await pair(discarded)).status()).toBe(409);
-    await expect(page.getByLabel('SoundBot pairing code (one use within two minutes)')).toHaveCount(0);
-    const code = await generate();
-    expect(code.split('-')[0]).toBe(new URL(base).port);
-    expect((await request.post(base + '/pair', { headers: { Origin: 'https://example.com' }, data: { code } })).status()).toBe(403);
-    const paired = await pair(code);
-    expect(paired.status()).toBe(200);
-    const readOnly: string = (await paired.json()).token;
-    expect(readOnly).toMatch(/^[0-9a-f]{64}$/);
-    expect((await pair(code)).status()).toBe(409);
-    await page.getByLabel('Tool name').fill('AAPI tests');
-    await page.getByLabel('Allow edits and builds').check();
-    await page.getByRole('button', { name: 'Issue access token' }).click();
-    await expect(page.getByLabel('Access token')).toHaveValue(/^[0-9a-f]{64}$/);
-    const token = await page.getByLabel('Access token').inputValue();
+    const registration = await currentRegistration();
+    expect(registration.endpoint).toBe(base);
+    const reader = { sessionId: registration.sessionId, clientId: crypto.randomUUID().replaceAll('-', ''), label: 'Local Agent' };
+    const writer = { sessionId: registration.sessionId, clientId: crypto.randomUUID().replaceAll('-', ''), label: 'AAPI tests', write: true };
+    const register = (data: object, authorization = registration.registrationToken, origin?: string) =>
+      request.post(base + '/connect', { data, headers: {
+        Authorization: `Bearer ${authorization}`, ...(origin ? { Origin: origin } : {}),
+      } });
+    expect((await register(reader, '0'.repeat(64))).status()).toBe(401);
+    expect((await register(writer, registration.registrationToken, 'https://example.com')).status()).toBe(403);
+    expect((await register({ ...reader, sessionId: crypto.randomUUID() })).status()).toBe(409);
+    expect(await (await request.post(base + '/rpc', {
+      headers: { Authorization: `Bearer ${registration.registrationToken}` },
+    })).status()).toBe(401);
+    const readGrant = await (await register(reader)).json();
+    expect(readGrant.token).toMatch(/^[0-9a-f]{64}$/);
+    expect(readGrant.write).toBe(false);
+    expect((await register({ ...reader, write: true })).status()).toBe(409);
+    const readOnly: string = readGrant.token;
+    const grant = await (await register(writer)).json();
+    expect(grant.write).toBe(true);
+    expect(await (await register(writer)).json()).toEqual(grant);
+    const token: string = grant.token;
     expect(token).toMatch(/^[0-9a-f]{64}$/);
+    await expect(page.getByText('Local Agent · Read only')).toBeVisible();
+    await expect(page.getByText('AAPI tests · Read and write')).toBeVisible();
     const rpc = async (method: string, params: Record<string, unknown> = {}, bearer = token) => {
       const response = await request.post(base + '/rpc', {
         headers: { Authorization: `Bearer ${bearer}` },
@@ -454,22 +465,37 @@ test('AAPI authoring and SoundBot delivery share the editor, Undo and saved comp
     expect((await rpc('object.get', { kind: 'assets', uuid: assetId })).result.object.sourceHash).toBe(media.sourceHash);
     const latest = (await rpc('project.get')).result;
     await rpc('project.save', { sessionId: initial.sessionId, revision: latest.revision, operationId: 'save-restored-audio' });
-    const savedProjects = await Promise.all((await readdir(projectDir)).map(async (folder) =>
+    const savedProjects = await Promise.all((await readdir(projectDir)).filter((folder) => !folder.startsWith('.')).map(async (folder) =>
       JSON.parse(await readFile(join(projectDir, folder, 'project.audivren.json'), 'utf8'))));
     const savedProject = savedProjects.find((candidate) => candidate.projectId === initial.projectId);
     expect(savedProject?.assets.find((asset: { uuid: string }) => asset.uuid === assetId)?.sourceHash).toBe(media.sourceHash);
     await page.getByRole('button', { name: 'Project Settings', exact: true }).click();
     await page.getByRole('button', { name: 'Automation & AAPI' }).click();
     await page.getByText('AAPI tests · Read and write').locator('..').getByRole('button', { name: 'Revoke grant' }).click();
+    await expect(page.getByText('AAPI tests · Revoked')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Revoke grant' })).toHaveCount(1);
     expect((await request.post(base + '/rpc', { headers: { Authorization: `Bearer ${token}` } })).status()).toBe(401);
+    expect((await (await register(writer)).json()).error.code).toBe('AAPI_ACCESS_REVOKED');
     const preferred = Number(new URL(base).port) === 53873 ? '53879' : '53873';
     await page.getByLabel('Preferred port').selectOption(preferred);
     await expect(page.getByLabel('Connection URL')).not.toHaveValue(base);
     await expect(page.getByRole('button', { name: 'Revoke grant' })).toHaveCount(0);
+    const autoWrite = page.getByLabel('Automatically allow local tools to edit and build');
+    const writeSession = (await currentRegistration()).sessionId;
+    await autoWrite.uncheck();
+    await expect.poll(async () => (await readdir(registry)).some((file) => file.endsWith('.json') && file !== writeSession + '.json')).toBe(true);
+    const restricted = await currentRegistration();
+    const accepted = await request.post(restricted.endpoint + '/connect', {
+      headers: { Authorization: `Bearer ${restricted.registrationToken}` },
+      data: { ...writer, sessionId: restricted.sessionId },
+    });
+    expect(accepted.status()).toBe(200);
+    expect((await accepted.json()).write).toBe(false);
+    await expect(page.getByText('AAPI tests · Read only')).toBeVisible();
     await page.getByRole('button', { name: 'Disable AAPI' }).click();
     await expect(page.getByRole('button', { name: 'Enable AAPI' })).toBeVisible();
     await expect(page.getByLabel('Connection URL')).toHaveCount(0);
+    expect(await readdir(registry)).toEqual([]);
     await page.reload();
     await page.getByRole('button', { name: 'Project Settings', exact: true }).click();
     await page.getByRole('button', { name: 'Automation & AAPI' }).click();

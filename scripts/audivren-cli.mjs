@@ -5,8 +5,11 @@
  * Machine-readable JSON subcommands for inspecting, auditing, validating,
  * compiling, and scaffolding Audivren audio projects without launching Studio.
  */
-import { access, cp, mkdir, mkdtemp, rm, readFile, writeFile } from 'node:fs/promises';
+import { access, cp, lstat, mkdir, mkdtemp, readdir, rm, readFile, writeFile } from 'node:fs/promises';
 import { existsSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { homedir } from 'node:os';
+import { request as httpRequest } from 'node:http';
 import { build } from 'esbuild';
 import { dirname, relative, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -287,23 +290,95 @@ function cmdSchema() {
   });
 }
 
-async function cmdAapi(method, paramsFile) {
-  const base = process.env.AUDIVREN_AAPI_URL?.replace(/\/$/, '') ?? '';
-  const token = process.env.AUDIVREN_AAPI_TOKEN ?? '';
-  if (!/^http:\/\/127\.0\.0\.1:\d{1,5}\/aapi\/v1$/.test(base) || !/^[a-f0-9]{64}$/.test(token)) {
-    throw new Error('Set AUDIVREN_AAPI_URL and AUDIVREN_AAPI_TOKEN from Studio Settings.');
+const aapiEndpoint = /^http:\/\/127\.0\.0\.1:(\d{1,5})\/aapi\/v1$/;
+const aapiToken = /^[a-f0-9]{64}$/;
+const aapiEntry = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.json$/;
+
+function validAapiEndpoint(endpoint) {
+  const match = typeof endpoint === 'string' && aapiEndpoint.exec(endpoint);
+  return match && Number(match[1]) >= 1024 && Number(match[1]) <= 65535;
+}
+
+function postAapi(url, token, data, timeout, responseLimit) {
+  const body = JSON.stringify(data);
+  return new Promise((done, fail) => {
+    const request = httpRequest(url, {
+      method: 'POST',
+      agent: false,
+      signal: AbortSignal.timeout(timeout),
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
+    }, async (response) => {
+      try {
+        const chunks = [];
+        let size = 0;
+        for await (const chunk of response) {
+          size += chunk.length;
+          if (size > responseLimit) throw new Error('AAPI_RESPONSE_TOO_LARGE');
+          chunks.push(chunk);
+        }
+        done({ status: response.statusCode, body: JSON.parse(Buffer.concat(chunks).toString('utf8')) });
+      } catch (error) {
+        fail(error);
+      }
+    });
+    request.on('error', fail);
+    request.end(body);
+  });
+}
+
+async function localAapiGrant(method) {
+  const directories = {
+    darwin: resolve(homedir(), 'Library', 'Application Support'),
+    win32: process.env.LOCALAPPDATA,
+    linux: process.env.XDG_DATA_HOME || resolve(homedir(), '.local', 'share'),
+  };
+  const root = directories[process.platform];
+  const registry = process.env.AUDIVREN_AAPI_REGISTRY || (root && resolve(root, 'com.astresonic.audivren.studio', 'aapi'));
+  const isPrivate = (status) => !process.getuid || (status.uid === process.getuid() && (status.mode & 0o077) === 0);
+  const directory = registry && await lstat(registry).catch(() => undefined);
+  if (!directory?.isDirectory() || !isPrivate(directory)) throw new Error('AAPI_STUDIO_UNAVAILABLE');
+
+  const entries = [];
+  for (const name of await readdir(registry)) {
+    if (!aapiEntry.test(name)) continue;
+    const file = resolve(registry, name);
+    const status = await lstat(file).catch(() => undefined);
+    if (status?.isFile() && status.size <= 1024 && isPrivate(status)) entries.push({ file, name, time: status.mtimeMs });
   }
+  entries.sort((left, right) => right.time - left.time);
+  const label = process.env.AUDIVREN_AAPI_CLIENT_NAME?.trim() || 'Audivren CLI';
+  const write = ['edit.apply', 'project.save', 'build.start', 'build.cancel'].includes(method);
+  for (const { file, name } of entries.slice(0, 32)) {
+    const entry = await readFile(file, 'utf8').then(JSON.parse).catch(() => undefined);
+    if (entry?.version !== 1 || entry.sessionId + '.json' !== name ||
+        !validAapiEndpoint(entry.endpoint) || !aapiToken.test(entry.registrationToken ?? '')) continue;
+    const clientId = createHash('sha256')
+      .update(JSON.stringify(['audivren-cli', entry.registrationToken, label, write]))
+      .digest('hex').slice(0, 32);
+    const response = await postAapi(entry.endpoint + '/connect', entry.registrationToken,
+      { sessionId: entry.sessionId, clientId, label, write }, 2000, 4096).catch(() => undefined);
+    if (!response || response.status === 401 || response.status === 404) continue;
+    const receipt = response.body;
+    if (response.status !== 200 || !aapiToken.test(receipt?.token ?? '')) {
+      throw new Error(receipt?.error?.code ?? 'AAPI_CONNECTION_FAILED');
+    }
+    return { base: entry.endpoint, token: receipt.token };
+  }
+  throw new Error('AAPI_STUDIO_UNAVAILABLE');
+}
+
+async function cmdAapi(method, paramsFile) {
   if (!method || !/^[a-z]+\.[a-z]+$/i.test(method)) throw new Error('Usage: audivren aapi <method> [params.json]');
   const params = paramsFile ? JSON.parse(await readFile(paramsFile, 'utf8')) : {};
-  const response = await fetch(base + '/rpc', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 'audivren-cli', method, params }),
-    redirect: 'error',
-    signal: AbortSignal.timeout(35000),
-  });
-  const body = await response.json();
-  printJson(body, response.ok && !body.error ? 0 : 1);
+  const endpoint = process.env.AUDIVREN_AAPI_URL?.replace(/\/$/, '');
+  const explicitToken = process.env.AUDIVREN_AAPI_TOKEN;
+  if ((endpoint || explicitToken) && (!validAapiEndpoint(endpoint) || !aapiToken.test(explicitToken ?? ''))) {
+    throw new Error('Supply both AUDIVREN_AAPI_URL and AUDIVREN_AAPI_TOKEN for a manual connection.');
+  }
+  const { base, token } = endpoint ? { base: endpoint, token: explicitToken } : await localAapiGrant(method);
+  const { status, body } = await postAapi(base + '/rpc', token,
+    { jsonrpc: '2.0', id: 'audivren-cli', method, params }, 35000, 32 * 1024 * 1024);
+  printJson(body, status === 200 && body && !body.error ? 0 : 1);
 }
 
 function cmdHelp() {

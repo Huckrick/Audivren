@@ -585,6 +585,9 @@
   "{tag} Play ({name})": "{tag} 재생({name})",
   "Preferred port": "우선 포트",
   "Select a port automatically": "포트 자동 선택",
-  "Generate SoundBot pairing code": "SoundBot 페어링 코드 생성",
-  "SoundBot pairing code (one use within two minutes)": "SoundBot 페어링 코드(2분 이내에 한 번만 사용 가능)"
+  "Automatically allow local tools to edit and build": "로컬 도구의 편집 및 빌드를 자동으로 허용",
+  "Connection requests": "연결 요청",
+  "No connection requests in this project session.": "이 프로젝트 세션에는 아직 연결 요청이 없습니다.",
+  "Revoked": "취소됨",
+  "Issue a token manually": "토큰 수동 발급"
 }

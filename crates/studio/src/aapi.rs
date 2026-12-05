@@ -1,5 +1,8 @@
 //! Project-scoped authoring transport. The renderer owns the live draft.
+mod discovery;
+
 use super::{bytes, leaf, lock, sha256, uuid, Outcome, StudioHost};
+use discovery::Discovery;
 use http_body_util::{BodyExt, Full, Limited};
 use hyper::{
     body::{Bytes, Incoming},
@@ -30,9 +33,8 @@ const MAX_OPERATIONS: usize = 1024;
 const MAX_EVENTS: usize = 256;
 const UPLOAD_TTL: Duration = Duration::from_secs(600);
 const PORTS: [u16; 3] = [53871, 53873, 53879];
-const PAIR_TTL: Duration = Duration::from_secs(120);
-const PAIR_ATTEMPTS: u8 = 5;
-const PAIR_ALPHABET: &[u8; 32] = b"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+const MAX_CLIENTS: usize = 64;
+const MAX_GRANTS: usize = 16;
 const AAPI_SCHEMA: &str = include_str!("../../../docs/public/AAPI.schema.json");
 static REQUEST_SCHEMA: OnceLock<Result<jsonschema::Validator, String>> = OnceLock::new();
 
@@ -68,13 +70,11 @@ pub enum Control {
     Start {
         project_id: String,
         preferred_port: Option<u16>,
+        local_writes: bool,
     },
     Stop,
     Issue {
         label: String,
-        write: bool,
-    },
-    Pairing {
         write: bool,
     },
     Revoke {
@@ -141,17 +141,27 @@ struct Grant {
     write: bool,
 }
 
-struct Pairing {
-    fingerprint: String,
+#[derive(Clone, Serialize)]
+struct GrantReceipt {
+    id: String,
+    token: String,
     write: bool,
-    expires: Instant,
-    remaining: u8,
+}
+
+struct Registration {
+    label: String,
+    requested_write: bool,
+    receipt: GrantReceipt,
 }
 
 #[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct PairRequest {
-    code: String,
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct RegisterRequest {
+    session_id: String,
+    client_id: String,
+    label: String,
+    #[serde(default)]
+    write: bool,
 }
 
 struct Upload {
@@ -185,7 +195,7 @@ struct Operation {
 struct State {
     closed: bool,
     grants: BTreeMap<String, Grant>,
-    pairing: Option<Pairing>,
+    registrations: BTreeMap<String, Registration>,
     pending: BTreeMap<String, Pending>,
     queue: VecDeque<Dispatch>,
     operations: VecDeque<Operation>,
@@ -199,8 +209,9 @@ struct Live {
     project_id: String,
     root: PathBuf,
     address: String,
-    port: u16,
     preferred_port: Option<u16>,
+    local_writes: bool,
+    discovery: Discovery,
     host: Arc<StudioHost>,
     state: Mutex<State>,
     changed: Notify,
@@ -211,14 +222,16 @@ struct Live {
 
 pub struct Aapi {
     host: Arc<StudioHost>,
+    registry: PathBuf,
     live: Mutex<Option<Arc<Live>>>,
     configuration: Mutex<()>,
 }
 
 impl Aapi {
-    pub fn new(host: Arc<StudioHost>) -> Self {
+    pub fn new(host: Arc<StudioHost>, registry: PathBuf) -> Self {
         Self {
             host,
+            registry,
             live: Mutex::new(None),
             configuration: Mutex::new(()),
         }
@@ -234,7 +247,8 @@ impl Aapi {
             let mut state = lock(&live.state)?;
             state.closed = true;
             state.grants.clear();
-            state.pairing = None;
+            state.registrations.clear();
+            live.discovery.remove();
             for (_, pending) in std::mem::take(&mut state.pending) {
                 pending
                     .reply
@@ -264,21 +278,36 @@ impl Aapi {
             return Ok(json!({"enabled": false}));
         };
         let state = lock(&live.state)?;
-        let pairing_active = state
-            .pairing
-            .as_ref()
-            .is_some_and(|pair| pair.expires > Instant::now());
+        let requests: Vec<_> = state
+            .registrations
+            .values()
+            .map(|client| {
+                json!({"id":client.receipt.id,"label":client.label,"write":client.receipt.write,
+                "revoked":!state.grants.contains_key(&client.receipt.id)})
+            })
+            .collect();
         let grants: Vec<_> = state
             .grants
             .iter()
+            .filter(|(id, _)| {
+                !state
+                    .registrations
+                    .values()
+                    .any(|client| &client.receipt.id == *id)
+            })
             .map(|(id, grant)| json!({"id":id,"label":grant.label,"write":grant.write}))
             .collect();
         Ok(
-            json!({"enabled":true,"sessionId":live.id,"endpoint":format!("http://{}/aapi/v1", live.address),"grants":grants,"pairingActive":pairing_active}),
+            json!({"enabled":true,"sessionId":live.id,"endpoint":format!("http://{}/aapi/v1", live.address),"grants":grants,"requests":requests}),
         )
     }
 
-    fn start(&self, project_id: String, preferred_port: Option<u16>) -> Outcome<Value> {
+    fn start(
+        &self,
+        project_id: String,
+        preferred_port: Option<u16>,
+        local_writes: bool,
+    ) -> Outcome<Value> {
         let _configuration = lock(&self.configuration)?;
         if preferred_port.is_some_and(|port| !PORTS.contains(&port)) {
             return Err("AAPI_INVALID_PORT".into());
@@ -288,6 +317,7 @@ impl Aapi {
             live.project_id == project_id
                 && live.root == root
                 && live.preferred_port == preferred_port
+                && live.local_writes == local_writes
         });
         if unchanged {
             return self.status();
@@ -306,20 +336,26 @@ impl Aapi {
         listener
             .set_nonblocking(true)
             .map_err(|_| "AAPI_BIND_FAILED")?;
-        let address = listener.local_addr().map_err(|_| "AAPI_BIND_FAILED")?;
+        let address = listener
+            .local_addr()
+            .map_err(|_| "AAPI_BIND_FAILED")?
+            .to_string();
         let (shutdown, rx) = watch::channel(false);
         let (finished, stopped) = mpsc::sync_channel(1);
         let runtime = tokio::runtime::Builder::new_current_thread()
             .enable_all()
             .build()
             .map_err(|_| "AAPI_BIND_FAILED")?;
+        let id = uuid()?;
+        let discovery = Discovery::publish(&self.registry, &id, &address)?;
         let live = Arc::new(Live {
-            id: uuid()?,
+            id,
             project_id,
             root,
-            address: address.to_string(),
-            port: address.port(),
+            address,
             preferred_port,
+            local_writes,
+            discovery,
             host: self.host.clone(),
             state: Mutex::default(),
             shutdown,
@@ -345,49 +381,29 @@ impl Aapi {
             Control::Start {
                 project_id,
                 preferred_port,
-            } => self.start(project_id, preferred_port),
+                local_writes,
+            } => self.start(project_id, preferred_port, local_writes),
             Control::Stop => {
                 self.stop()?;
                 self.status()
             }
             Control::Issue { label, write } => {
                 let live = lock(&self.live)?.clone().ok_or("AAPI_DISABLED")?;
-                let label = label.trim();
-                if label.is_empty() || label.len() > 64 || label.chars().any(char::is_control) {
-                    return Err("AAPI_INVALID_LABEL".into());
-                }
                 let mut state = lock(&live.state)?;
-                state.issue(label, write)
-            }
-            Control::Pairing { write } => {
-                let live = lock(&self.live)?.clone().ok_or("AAPI_DISABLED")?;
-                let mut state = lock(&live.state)?;
-                if state.closed {
-                    return Err("SESSION_REVOKED".into());
-                }
-                if state.grants.len() >= 16 {
-                    return Err("AAPI_GRANT_LIMIT".into());
-                }
-                let mut random = [0u8; 8];
-                getrandom::fill(&mut random).map_err(|_| "ENTROPY_FAILED")?;
-                let characters: String = random
-                    .iter()
-                    .map(|byte| PAIR_ALPHABET[usize::from(byte & 31)] as char)
-                    .collect();
-                let code = format!("{}-{}-{}", live.port, &characters[..4], &characters[4..]);
-                state.pairing = Some(Pairing {
-                    fingerprint: sha256(code.as_bytes()),
-                    write,
-                    expires: Instant::now() + PAIR_TTL,
-                    remaining: PAIR_ATTEMPTS,
-                });
-                Ok(json!({"code":code,"expiresIn":PAIR_TTL.as_secs()}))
+                Ok(json!(state.issue(&label, write)?))
             }
             Control::Revoke { grant_id } => {
                 let live = lock(&self.live)?.clone().ok_or("AAPI_DISABLED")?;
                 {
                     let mut state = lock(&live.state)?;
                     state.grants.remove(&grant_id);
+                    if let Some(client) = state
+                        .registrations
+                        .values_mut()
+                        .find(|client| client.receipt.id == grant_id)
+                    {
+                        client.receipt.token.clear();
+                    }
                     state.uploads.retain(|_, upload| upload.grant != grant_id);
                     state.operations.retain(|op| op.grant != grant_id);
                     state.pending.retain(|_, pending| {
@@ -542,17 +558,32 @@ impl Drop for Aapi {
     }
 }
 
+fn random_token() -> Outcome<String> {
+    let mut secret = [0u8; 32];
+    getrandom::fill(&mut secret).map_err(|_| "ENTROPY_FAILED")?;
+    Ok(secret.iter().map(|byte| format!("{byte:02x}")).collect())
+}
+
+fn is_token(text: &str, length: usize) -> bool {
+    text.len() == length
+        && text
+            .bytes()
+            .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
+}
+
 impl State {
-    fn issue(&mut self, label: &str, write: bool) -> Outcome<Value> {
+    fn issue(&mut self, label: &str, write: bool) -> Outcome<GrantReceipt> {
         if self.closed {
             return Err("SESSION_REVOKED".into());
         }
-        if self.grants.len() >= 16 {
+        let label = label.trim();
+        if label.is_empty() || label.len() > 64 || label.chars().any(char::is_control) {
+            return Err("AAPI_INVALID_LABEL".into());
+        }
+        if self.grants.len() >= MAX_GRANTS {
             return Err("AAPI_GRANT_LIMIT".into());
         }
-        let mut secret = [0u8; 32];
-        getrandom::fill(&mut secret).map_err(|_| "ENTROPY_FAILED")?;
-        let token: String = secret.iter().map(|byte| format!("{byte:02x}")).collect();
+        let token = random_token()?;
         let id = uuid()?;
         self.grants.insert(
             id.clone(),
@@ -562,34 +593,39 @@ impl State {
                 write,
             },
         );
-        Ok(json!({"id":id,"token":token}))
+        Ok(GrantReceipt { id, token, write })
     }
 
-    fn exchange(&mut self, code: &str) -> Response<Full<Bytes>> {
-        let Some(mut pairing) = self
-            .pairing
-            .take()
-            .filter(|pair| pair.expires > Instant::now())
-        else {
-            return response(
-                StatusCode::CONFLICT,
-                json!({"error":{"code":"AAPI_PAIRING_INACTIVE"}}),
-            );
-        };
-        if pairing.fingerprint != sha256(code.as_bytes()) {
-            pairing.remaining -= 1;
-            if pairing.remaining > 0 {
-                self.pairing = Some(pairing);
+    fn register(&mut self, request: RegisterRequest, local_writes: bool) -> Outcome<GrantReceipt> {
+        if self.closed {
+            return Err("SESSION_REVOKED".into());
+        }
+        if !is_token(&request.client_id, 32) {
+            return Err("INVALID_PARAMS".into());
+        }
+        let label = request.label.trim();
+        if let Some(client) = self.registrations.get(&request.client_id) {
+            if client.receipt.token.is_empty() {
+                return Err("AAPI_ACCESS_REVOKED".into());
             }
-            return response(
-                StatusCode::FORBIDDEN,
-                json!({"error":{"code":"AAPI_PAIRING_INVALID"}}),
-            );
+            if client.label != label || client.requested_write != request.write {
+                return Err("AAPI_CLIENT_ID_REUSED".into());
+            }
+            return Ok(client.receipt.clone());
         }
-        match self.issue("SoundBot", pairing.write) {
-            Ok(grant) => response(StatusCode::OK, grant),
-            Err(code) => response(StatusCode::CONFLICT, json!({"error":{"code":code}})),
+        if self.registrations.len() >= MAX_CLIENTS {
+            return Err("AAPI_GRANT_LIMIT".into());
         }
+        let receipt = self.issue(label, request.write && local_writes)?;
+        self.registrations.insert(
+            request.client_id,
+            Registration {
+                label: label.into(),
+                requested_write: request.write,
+                receipt: receipt.clone(),
+            },
+        );
+        Ok(receipt)
     }
 
     fn expire(&mut self) {
@@ -693,18 +729,39 @@ impl Live {
                     json!({"service":"audivren-aapi","version":1}),
                 );
             }
-            "/aapi/v1/pair" => {
+            "/aapi/v1/connect" => {
+                let registration_token = headers
+                    .get(header::AUTHORIZATION)
+                    .and_then(|value| value.to_str().ok())
+                    .and_then(|value| value.strip_prefix("Bearer "));
+                if !registration_token.is_some_and(|token| {
+                    is_token(token, 64) && sha256(token.as_bytes()) == self.discovery.fingerprint
+                }) {
+                    return response(
+                        StatusCode::UNAUTHORIZED,
+                        json!({"error":{"code":"FORBIDDEN_CAPABILITY"}}),
+                    );
+                }
                 if content_type(&request) != Some("application/json") {
                     return response(StatusCode::UNSUPPORTED_MEDIA_TYPE, Value::Null);
                 }
-                let Some(body) = read_body(request, 256, Duration::from_secs(3)).await else {
+                let Some(body) = read_body(request, 1024, Duration::from_secs(3)).await else {
                     return response(StatusCode::BAD_REQUEST, Value::Null);
                 };
-                let Ok(PairRequest { code }) = serde_json::from_slice(&body) else {
+                let Ok(registration) = serde_json::from_slice::<RegisterRequest>(&body) else {
                     return response(StatusCode::BAD_REQUEST, Value::Null);
                 };
+                if registration.session_id != self.id {
+                    return response(
+                        StatusCode::CONFLICT,
+                        json!({"error":{"code":"SESSION_REVOKED"}}),
+                    );
+                }
                 return match lock(&self.state) {
-                    Ok(mut state) => state.exchange(&code),
+                    Ok(mut state) => match state.register(registration, self.local_writes) {
+                        Ok(receipt) => response(StatusCode::OK, json!(receipt)),
+                        Err(code) => response(StatusCode::CONFLICT, json!({"error":{"code":code}})),
+                    },
                     Err(_) => response(StatusCode::SERVICE_UNAVAILABLE, Value::Null),
                 };
             }

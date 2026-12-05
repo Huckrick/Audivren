@@ -585,6 +585,9 @@
   "{tag} Play ({name})": "{tag} 再生（{name}）",
   "Preferred port": "優先ポート",
   "Select a port automatically": "ポートを自動選択",
-  "Generate SoundBot pairing code": "SoundBot のペアリングコードを生成",
-  "SoundBot pairing code (one use within two minutes)": "SoundBot のペアリングコード（2 分以内に 1 回のみ有効）"
+  "Automatically allow local tools to edit and build": "ローカルツールによる編集とビルドを自動で許可",
+  "Connection requests": "接続リクエスト",
+  "No connection requests in this project session.": "このプロジェクトセッションに接続リクエストはありません。",
+  "Revoked": "取り消し済み",
+  "Issue a token manually": "トークンを手動で発行"
 }

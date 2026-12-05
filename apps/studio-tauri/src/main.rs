@@ -166,7 +166,10 @@ fn main() {
             let base = app.path().app_data_dir()?.join("projects");
             let host = StudioHost::new(base, toolchain_root, export_site)?;
             let host = Arc::new(host);
-            app.manage(Aapi::new(host.clone()));
+            app.manage(Aapi::new(
+                host.clone(),
+                app.path().app_local_data_dir()?.join("aapi"),
+            ));
             app.manage(host);
             Ok(())
         })
