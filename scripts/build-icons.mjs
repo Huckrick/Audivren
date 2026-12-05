@@ -1,6 +1,4 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
-import { tmpdir } from 'node:os';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import { root } from './rust-env.mjs';
@@ -56,6 +54,25 @@ function buildIcns(entries) {
   return Buffer.concat([fileHeader, ...chunks]);
 }
 
+/** Finder's 16/32 px 1× slots use planar RGB with a separate alpha mask. */
+function smallIcnsEntries(pixels, size, rgbType, maskType) {
+  const pixelCount = size * size;
+  const rgb = [];
+  for (let channel = 0; channel < 3; channel++) {
+    // ICNS planar RGB accepts literal packets of up to 128 samples.
+    for (let start = 0; start < pixelCount; start += 128) {
+      const count = Math.min(128, pixelCount - start);
+      const packet = Buffer.alloc(count + 1);
+      packet[0] = count - 1;
+      for (let i = 0; i < count; i++) packet[i + 1] = pixels[(start + i) * 4 + channel];
+      rgb.push(packet);
+    }
+  }
+  const alpha = Buffer.alloc(pixelCount);
+  for (let i = 0; i < pixelCount; i++) alpha[i] = pixels[i * 4 + 3];
+  return [{ type: rgbType, data: Buffer.concat(rgb) }, { type: maskType, data: alpha }];
+}
+
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 1024, height: 1024 }, deviceScaleFactor: 1 });
@@ -88,26 +105,25 @@ try {
   );
   await writeFile(resolve(iconDir, 'icon.ico'), ico);
 
-  // Use Apple's encoder on macOS for the Dock and Finder representations.
-  const iconPath = resolve(iconDir, 'icon.icns');
-  if (process.platform === 'darwin') {
-    const temp = await mkdtemp(resolve(tmpdir(), 'audivren-icon-'));
-    try {
-      const iconset = resolve(temp, 'Audivren.iconset');
-      await mkdir(iconset);
-      for (const size of [16, 32, 128, 256, 512]) {
-        await writeFile(resolve(iconset, `icon_${size}x${size}.png`), pngBySize.get(size));
-        await writeFile(resolve(iconset, `icon_${size}x${size}@2x.png`), pngBySize.get(size * 2));
-      }
-      execFileSync('iconutil', ['-c', 'icns', '-o', iconPath, iconset]);
-    } finally {
-      await rm(temp, { recursive: true, force: true });
-    }
-  } else {
-    await writeFile(iconPath, buildIcns([
-    { type: 'icp4', data: pngBySize.get(16) },
-    { type: 'icp5', data: pngBySize.get(32) },
-    { type: 'icp6', data: pngBySize.get(64) },
+  async function readRgba(size) {
+    return page.evaluate(async ({ size, data }) => {
+      const image = new globalThis.Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = globalThis.document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Could not decode icon pixels');
+      context.drawImage(image, 0, 0);
+      return Array.from(context.getImageData(0, 0, size, size).data);
+    }, { size, data: pngBySize.get(size).toString('base64') });
+  }
+
+  const [pixels16, pixels32] = await Promise.all([readRgba(16), readRgba(32)]);
+  await writeFile(resolve(iconDir, 'icon.icns'), buildIcns([
+    ...smallIcnsEntries(pixels16, 16, 'is32', 's8mk'),
+    ...smallIcnsEntries(pixels32, 32, 'il32', 'l8mk'),
     { type: 'ic07', data: pngBySize.get(128) },
     { type: 'ic08', data: pngBySize.get(256) },
     { type: 'ic09', data: pngBySize.get(512) },
@@ -116,8 +132,7 @@ try {
     { type: 'ic12', data: pngBySize.get(64) },
     { type: 'ic13', data: pngBySize.get(256) },
     { type: 'ic14', data: pngBySize.get(512) },
-    ]));
-  }
+  ]));
 
   // Render crisp Brand & App Icon preview sheet for visual inspection
   await page.setViewportSize({ width: 1200, height: 680 });
