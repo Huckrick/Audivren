@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createProfilerReceiver, createProfilerSender, DEFAULT_PROFILER_CHANNEL } from '../../packages/host-web/src/telemetry.js';
 import type { TelemetryMessage } from '../../packages/host-web/src/telemetry.js';
+import type { EmitterConfig, Pose, SpatialRuntimeControl } from '../../packages/contracts/src/index.js';
+import { createSpatialTracker, isSpatialCapture } from '../../packages/host-web/src/spatial-capture.js';
 
 describe('host-web BroadcastChannel profiler telemetry', () => {
   it('delivers event and metrics messages across sender and receiver and cleans up on dispose', () => {
@@ -92,4 +94,34 @@ describe('host-web BroadcastChannel profiler telemetry', () => {
       globalThis.BroadcastChannel = prev;
     }
   });
+});
+
+it('reports only accepted game poses and drops removed emitters from valid snapshots', () => {
+  const control: SpatialRuntimeControl = {
+    createEmitter: () => ({ ok: true, value: 43 }),
+    setEmitter: () => ({ ok: true, value: undefined }),
+    setListener: (pose) => Number.isFinite(pose.position[0])
+      ? { ok: true, value: undefined } : { ok: false, error: { code: 'INVALID_ARGUMENT' } },
+    removeEmitter: () => {},
+  };
+  const tracker = createSpatialTracker(control, 'Test game', 'session-42');
+  const config: EmitterConfig = { model: 'hrtf', refDistance: 1, maxDistance: 30, rolloff: 1 };
+  const pose: Pose = { position: [7, 2, -3], forward: [1, 0, 0], up: [0, 1, 0] };
+  tracker.control.createEmitter(config);
+  tracker.control.setListener({ ...pose, position: [NaN, 0, 0] });
+  expect(tracker.capture()).toMatchObject({ listener: null, emitters: [] });
+
+  tracker.control.setEmitter(43, pose);
+  tracker.nameEmitter(43, 'Torch');
+  tracker.control.setListener({ ...pose, position: [10, 4, 12] });
+  tracker.nameListener('Player camera');
+  const frame = tracker.capture();
+  expect(isSpatialCapture(frame)).toBe(true);
+  expect(frame.listener).toMatchObject({ name: 'Player camera', position: [10, 4, 12] });
+  expect(frame.emitters).toMatchObject([{ id: 43, name: 'Torch', position: [7, 2, -3], maxDistance: 30 }]);
+  expect(isSpatialCapture({ ...frame, emitters: [...frame.emitters, ...frame.emitters] })).toBe(false);
+  tracker.control.removeEmitter(43);
+  expect(tracker.capture().emitters).toEqual([]);
+  tracker.clear();
+  expect(tracker.capture().listener).toBeNull();
 });

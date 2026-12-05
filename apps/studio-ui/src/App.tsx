@@ -21,7 +21,7 @@ import { createProfilerReceiver } from '@audivren/host-web';
 import type { TelemetryMetricsMessage } from '@audivren/host-web';
 import { Audition, unwrap } from './player.js';
 import type { SpatialAuditionState } from './player.js';
-import { CENTER_SOURCE, RESET_SCENE_POSE } from './preview-spatial.js';
+import { CENTER_SOURCE, DEFAULT_SPATIAL_PREVIEW } from './preview-spatial.js';
 import type { SourceDirection } from './preview-spatial.js';
 import {
   evaluateCurve,
@@ -29,12 +29,14 @@ import {
   RtpcCurveChart,
   RuntimeCoordinateChart,
   Select,
-  SpatialView,
   TextField,
   TransportClock,
   VirtualRows,
   Waveform,
 } from './components.js';
+import { SourceDirectionPad, SpatialView } from './spatial-view.js';
+import { GameObjectView } from './game-object-view.js';
+import { BusFader, LevelMeter } from './mixer-controls.js';
 import type { RuntimeSample, Translate } from './components.js';
 import { loadStudioLocale, saveStudioLocale, studioTranslate } from './localization.js';
 import type { StudioLocale, StudioMessage } from './localization.js';
@@ -246,17 +248,13 @@ export function App({ initial }: { initial: Snapshot }) {
   const [mixerAssetId, setMixerAssetId] = useState('');
   const [sourceDirections, setSourceDirections] = useState<Record<string, SourceDirection>>({});
   const [sceneEventId, setSceneEventId] = useState('');
-  const [spatial, setSpatial] = useState<SpatialAuditionState>({
-    ...RESET_SCENE_POSE,
-    model: 'hrtf',
-    loop: true,
-  });
+  const [sceneMode, setSceneMode] = useState<'game' | 'audition'>('game');
+  const [previewListenerPlaced, setPreviewListenerPlaced] = useState(false);
+  const [sceneRtpcId, setSceneRtpcId] = useState('');
+  const [spatial, setSpatial] = useState(DEFAULT_SPATIAL_PREVIEW);
   const updateSpatial = (patch: Partial<SpatialAuditionState>) => {
-    setSpatial((prev) => {
-      const next = { ...prev, ...patch };
-      player.syncSpatial(next, tab === 'spatial');
-      return next;
-    });
+    if ('listenerX' in patch || 'listenerY' in patch || 'listenerZ' in patch) setPreviewListenerPlaced(true);
+    setSpatial((prev) => ({ ...prev, ...patch }));
   };
 
   const serverRevision = useRef(initial.revision);
@@ -267,6 +265,9 @@ export function App({ initial }: { initial: Snapshot }) {
   const projectEpoch = useRef(0);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
   const player = useRef(new Audition()).current;
+  useEffect(() => player.syncSpatial(spatial, tab === 'spatial'), [player, spatial, tab]);
+  useEffect(() => player.configureMixer(p), [player, p]);
+  useEffect(() => player.applyDirectSync(p, liveSyncs), [player, p, liveSyncs]);
   const fileInput = useRef<HTMLInputElement>(null);
   const relink = useRef<string | undefined>(undefined);
   const importTargetWu = useRef<string | undefined>(undefined);
@@ -317,6 +318,8 @@ export function App({ initial }: { initial: Snapshot }) {
   const sceneEvents = tab === 'spatial' ? p.events.filter((item) => !isMediaEvent(p, item)) : [];
   const sceneEvent = sceneEvents.find((item) => item.uuid === sceneEventId) ??
     sceneEvents.find((item) => item.uuid === event?.uuid) ?? sceneEvents[0];
+  const sceneRtpcs = p.params.filter((item) => item.type === 'rtpc');
+  const sceneRtpc = sceneRtpcs.find((item) => item.uuid === sceneRtpcId) ?? sceneRtpcs[0];
   const setSourceDirection = (direction: SourceDirection) => {
     if (!mixerAsset) return;
     setSourceDirections((prev) => ({ ...prev, [mixerAsset.uuid]: direction }));
@@ -348,7 +351,6 @@ export function App({ initial }: { initial: Snapshot }) {
     if (!pr) return;
     const nextSyncs = { ...liveSyncs, [paramUuid]: value };
     setLiveSyncs(nextSyncs);
-    player.applyDirectSync(p, nextSyncs);
     recordCapture(
       pr.type === 'rtpc' ? 'rtpc' : 'state',
       `${pr.type.toUpperCase()} · ${pr.name}`,
@@ -378,7 +380,7 @@ export function App({ initial }: { initial: Snapshot }) {
   };
 
   const pushBusGain = (busUuid: string, gainDb: number, mute: boolean) => {
-    player.setDirectBus(p, busUuid, mute ? -120 : gainDb);
+    player.setDirectBus(busUuid, mute ? -120 : gainDb);
     if (!player.runtime) return;
     const reg = build?.project.registry ?? p.registry;
     const entry = reg.entries.find((e) => !e.deleted && e.uuid === busUuid);
@@ -708,7 +710,10 @@ export function App({ initial }: { initial: Snapshot }) {
     setMixerAssetId('');
     setSourceDirections({});
     setSceneEventId('');
-    setSpatial((previous) => ({ ...previous, ...RESET_SCENE_POSE }));
+    setSceneMode('game');
+    setPreviewListenerPlaced(false);
+    setSceneRtpcId('');
+    setSpatial(DEFAULT_SPATIAL_PREVIEW);
     const initSyncs: Record<string, string | number> = {};
     for (const pr of next.project.params) initSyncs[pr.uuid] = pr.default;
     setLiveSyncs(initSyncs);
@@ -873,7 +878,7 @@ export function App({ initial }: { initial: Snapshot }) {
 
   /** Selection-driven instant in-memory audition: Spacebar & Play NEVER trigger compiler builds or profiling! */
   const auditionLabel =
-    tab === 'spatial' ? sceneEvent?.uniqueName ?? ''
+    tab === 'spatial' ? sceneMode === 'audition' && previewListenerPlaced ? sceneEvent?.uniqueName ?? '' : ''
       : tab === 'mixer' ? mixerAsset ? `ASSET · ${nameOf(mixerAsset)}` : ''
       : selection.kind === 'assets' && selected
       ? `ASSET · ${nameOf(selected)}`
@@ -892,6 +897,7 @@ export function App({ initial }: { initial: Snapshot }) {
       return;
     }
     const inSpatial = tab === 'spatial';
+    if (inSpatial && (sceneMode !== 'audition' || !previewListenerPlaced)) return;
     const inMixer = tab === 'mixer';
     try {
       // 1. Selected Audio Asset -> instant LRU-cached direct playback (0 build, 0 busy lock, 0 profiling!)
@@ -905,6 +911,7 @@ export function App({ initial }: { initial: Snapshot }) {
         } else {
           await player.previewRawSource(a.uuid, a.loop ? { ...a.loop, sampleRateHz: a.sampleRateHz } : null, a.trimDb ?? 0, {
             cacheKey: `${a.uuid}:${a.sourceHash}`, sourcePositioning: inMixer, forceLoop: inMixer, asset: a,
+            ...(inMixer ? { project: p } : {}),
           });
         }
         recordCapture('voice', 'AUDITION_ASSET', nameOf(a));
@@ -933,7 +940,7 @@ export function App({ initial }: { initial: Snapshot }) {
         buildVersion.current === model.version &&
         player.preparedEvent === auditionEvent.uniqueName
       ) {
-        player.play(auditionEvent.uniqueName, false, spatial);
+        player.play(auditionEvent.uniqueName);
         recordCapture('voice', 'POST_EVENT', `${auditionEvent.uniqueName} (Compiled Runtime)`);
         setStatus(["正在播放编译产物 {name}", "Playing compiled runtime {name}", { name: auditionEvent.uniqueName }]);
         return;
@@ -1516,30 +1523,40 @@ export function App({ initial }: { initial: Snapshot }) {
               <IconPlus size={14} /> {t("总线", "Bus")}
             </button>
           </div>
+          <section className="mixer-monitor section">
+            <div>
+              <h2>{t('监听输出', 'Monitor output')}</h2>
+              <p className="muted">{t('实线为 RMS，细线为保持峰值。各总线显示 Studio 试听的推子后电平。', 'Bars show RMS and markers hold peaks. Bus meters show Studio preview after the fader.')}</p>
+            </div>
+            <LevelMeter player={player} active={isPlaying} name={t('监听输出', 'Monitor output')} t={t} />
+          </section>
           <section className="positioning-tools" aria-label={t('素材定位试听', 'Source Positioning Preview')}>
             <h2>{t('素材定位试听', 'Source Positioning Preview')}</h2>
+            <div className="source-position-grid">
+              <div className="source-position-controls">
+                <Select label={t('音频素材', 'Audio asset')} value={mixerAsset?.uuid ?? ''} onChange={(uuid) => {
+                  player.stop();
+                  setMixerAssetId(uuid);
+                }}>
+                  {!mixerAsset && <option value="">{t('没有可进行定位试听的素材', 'No audio assets available for positioning')}</option>}
+                  {mixerAssets.map((item) => <option key={item.uuid} value={item.uuid}>{nameOf(item)}</option>)}
+                </Select>
+                {mixerAsset && <>
+                  <div className="positioning-fields">
+                    <NumberField label={t('方位角', 'Azimuth')} value={sourceDirection.azimuth} min={-180} max={180} step={1} unit="°"
+                      onChange={(azimuth) => setSourceDirection({ ...sourceDirection, azimuth })} />
+                    <NumberField label={t('仰角', 'Elevation')} value={sourceDirection.elevation} min={-90} max={90} step={1} unit="°"
+                      onChange={(elevation) => setSourceDirection({ ...sourceDirection, elevation })} />
+                  </div>
+                  <div className="button-row">
+                    <button className="btn compact primary" onClick={() => void toggleSmartAudition()}>{isPlaying ? t('停止试听', 'Stop Audition') : t('试听素材定位', 'Audition Source Position')}</button>
+                    <button className="btn compact" onClick={() => setSourceDirection(CENTER_SOURCE)}>{t('复位位置', 'Reset Position')}</button>
+                  </div>
+                </>}
+              </div>
+              {mixerAsset && <SourceDirectionPad direction={sourceDirection} onChange={setSourceDirection} t={t} />}
+            </div>
             <p className="muted">{t('用耳机试听素材在听者周围的方位。试听采用固定距离，设置仅在 Studio 中生效。', 'Use headphones to preview the source direction around the listener at a fixed distance. These settings apply only in Studio.')}</p>
-            <Select label={t('音频素材', 'Audio asset')} value={mixerAsset?.uuid ?? ''} onChange={(uuid) => {
-              player.stop();
-              setMixerAssetId(uuid);
-            }}>
-              {!mixerAsset && <option value="">{t('没有可进行定位试听的素材', 'No audio assets available for positioning')}</option>}
-              {mixerAssets.map((item) => <option key={item.uuid} value={item.uuid}>{nameOf(item)}</option>)}
-            </Select>
-            {mixerAsset && (
-              <>
-                <div className="positioning-fields">
-                  <NumberField label={t('方位角', 'Azimuth')} value={sourceDirection.azimuth} min={-180} max={180} step={1} unit="°"
-                    onChange={(azimuth) => setSourceDirection({ ...sourceDirection, azimuth })} />
-                  <NumberField label={t('仰角', 'Elevation')} value={sourceDirection.elevation} min={-90} max={90} step={1} unit="°"
-                    onChange={(elevation) => setSourceDirection({ ...sourceDirection, elevation })} />
-                </div>
-                <div className="button-row">
-                  <button className="btn compact primary" onClick={() => void toggleSmartAudition()}>{isPlaying ? t('停止试听', 'Stop Audition') : t('试听素材定位', 'Audition Source Position')}</button>
-                  <button className="btn compact" onClick={() => setSourceDirection(CENTER_SOURCE)}>{t('复位位置', 'Reset Position')}</button>
-                </div>
-              </>
-            )}
           </section>
           <div className="mixer">
             {p.buses.map((bus) => (
@@ -1555,20 +1572,14 @@ export function App({ initial }: { initial: Snapshot }) {
                   <strong>{bus.name}</strong>
                   <span className="muted">{p.buses.find((b) => b.uuid === bus.parentId)?.name ?? 'OUTPUT'}</span>
                 </div>
-                <div className="fader-track">
-                  <input
-                    type="range"
-                    aria-label={`${bus.name} gain`}
-                    min={-60}
-                    max={12}
-                    step={0.5}
-                    value={bus.gainDb}
-                    onChange={(e) => {
-                      const nextGain = Number(e.target.value);
-                      update('buses', bus.uuid, { gainDb: nextGain });
-                      pushBusGain(bus.uuid, nextGain, bus.mute);
-                    }}
-                  />
+                <div className="mixer-strip-controls">
+                  <LevelMeter player={player} active={isPlaying} bus={bus.uuid} name={bus.name} vertical t={t} />
+                  <BusFader name={bus.name} gainDb={bus.gainDb}
+                    onPreview={(db) => pushBusGain(bus.uuid, db, bus.mute)}
+                    onCommit={(db) => {
+                      update('buses', bus.uuid, { gainDb: db });
+                      pushBusGain(bus.uuid, db, bus.mute);
+                    }} />
                 </div>
                 <NumberField
                   label={`${bus.name} dB`}
@@ -1647,10 +1658,22 @@ export function App({ initial }: { initial: Snapshot }) {
           <div className="editor-heading">
             <div>
               <small>{t("空间试听", "SPATIAL AUDITION")}</small>
-              <h1>{t('游戏场景 3D 试听', 'Game Scene 3D Audition')}</h1>
+              <h1>{sceneMode === 'game' ? t('游戏对象', 'Game Objects') : t('游戏场景 3D 试听', 'Game Scene 3D Audition')}</h1>
             </div>
-            <span className="chip blue">{spatial.model === 'hrtf' ? 'HRTF · Binaural 3D' : 'Equalpower · Stereo Pan'}</span>
+            {sceneMode === 'audition' && <span className="chip blue">{spatial.model === 'hrtf' ? 'HRTF · Binaural 3D' : 'Equalpower · Stereo Pan'}</span>}
           </div>
+          <div className="spatial-toolbar">
+            <div className="button-row">
+              <button className="btn compact" aria-pressed={sceneMode === 'game'} onClick={() => { player.stop(); setSceneMode('game'); }}>
+                {t('游戏对象', 'Game Objects')}
+              </button>
+              <button className="btn compact" aria-pressed={sceneMode === 'audition'} onClick={() => setSceneMode('audition')}>
+                {t('事件试听', 'Event Audition')}
+              </button>
+            </div>
+          </div>
+          {sceneMode === 'game' ? <GameObjectView t={t}
+            {...(!native && build ? { previewUrl: assetURL(`build/${build.buildId}/index.html`) } : {})} /> : <>
           <div className="spatial-toolbar">
             <Select label={t('场景事件', 'Scene Event')} value={sceneEvent?.uuid ?? ''} onChange={(uuid) => {
               player.stop();
@@ -1659,22 +1682,51 @@ export function App({ initial }: { initial: Snapshot }) {
               {!sceneEvent && <option value="">{t('没有可用于 3D 试听的事件', 'No events available for 3D audition')}</option>}
               {sceneEvents.map((item) => <option key={item.uuid} value={item.uuid}>{item.uniqueName}</option>)}
             </Select>
-            {p.params.some((item) => item.type === 'rtpc') && (
-              <button className="btn compact" onClick={() => select('params', p.params.find((item) => item.type === 'rtpc')!.uuid)}>
-                {t('查看 RTPC 曲线', 'View RTPC Curves')}
-              </button>
-            )}
           </div>
           <SpatialView
             player={player}
             spatial={spatial}
-            runtimeVersion={player.runtimeVersion}
+            listenerPlaced={previewListenerPlaced}
             isPlaying={isPlaying}
             targetLabel={sceneEvent?.uniqueName}
             onChange={updateSpatial}
             onTogglePlay={() => void toggleSmartAudition()}
             t={t}
+            rtpcPanel={sceneRtpc && (
+              <section className="section scene-rtpc">
+                <div className="spatial-toolbar">
+                  <Select label={t('RTPC 曲线', 'RTPC curve')} value={sceneRtpc.uuid} onChange={setSceneRtpcId}>
+                    {sceneRtpcs.map((item) => <option key={item.uuid} value={item.uuid}>{item.name}</option>)}
+                  </Select>
+                  <button className="btn compact" onClick={() => select('params', sceneRtpc.uuid)}>
+                    {t('参数与曲线', 'Parameter & Curve')}
+                  </button>
+                </div>
+                <RtpcCurveChart key={sceneRtpc.uuid} curve={sceneRtpc.curve} minInput={sceneRtpc.range.min} maxInput={sceneRtpc.range.max}
+                  previewInput={Number(liveSyncs[sceneRtpc.uuid] ?? sceneRtpc.default)} unit={sceneRtpc.unit} t={t}
+                  onOpenMenu={openMenu} onPreviewChange={(value) => applyLiveSync(sceneRtpc.uuid, value)}
+                  onCommitCurve={(curve) => edit('RTPC curve', (draft) => {
+                    const selected = draft.params.find((item) => item.uuid === sceneRtpc.uuid);
+                    if (selected?.type === 'rtpc') selected.curve = normalizeCurve(curve, selected.range.min, selected.range.max);
+                  })}
+                />
+                <div className="two-columns">
+                  <NumberField label={t('输入最小值', 'Input minimum')} value={sceneRtpc.range.min} max={sceneRtpc.range.max - 0.001} step={0.1}
+                    onChange={(value) => edit('Edit RTPC range', (draft) => setRtpcRange(draft, sceneRtpc.uuid, value, sceneRtpc.range.max))} />
+                  <NumberField label={t('输入最大值', 'Input maximum')} value={sceneRtpc.range.max} min={sceneRtpc.range.min + 0.001} step={0.1}
+                    onChange={(value) => edit('Edit RTPC range', (draft) => setRtpcRange(draft, sceneRtpc.uuid, sceneRtpc.range.min, value))} />
+                </div>
+                <label className="field">
+                  <span>{t('RTPC 试听', 'RTPC audition')}</span>
+                  <input type="range" min={sceneRtpc.range.min} max={sceneRtpc.range.max}
+                    step={(sceneRtpc.range.max - sceneRtpc.range.min) / 1000}
+                    value={clamp(Number(liveSyncs[sceneRtpc.uuid] ?? sceneRtpc.default), sceneRtpc.range.min, sceneRtpc.range.max)}
+                    onChange={(event) => applyLiveSync(sceneRtpc.uuid, Number(event.target.value))} />
+                </label>
+              </section>
+            )}
           />
+          </>}
         </>
       );
     }
@@ -1851,7 +1903,7 @@ export function App({ initial }: { initial: Snapshot }) {
             sync(() => {
               const target = tab === 'spatial' ? sceneEvent : event;
               if (target) {
-                player.play(target.uniqueName, tab === 'spatial', spatial);
+                player.play(target.uniqueName, tab === 'spatial');
                 recordCapture('voice', 'POST_EVENT', `${target.uniqueName} (Profiler)`);
               }
             })
@@ -4379,6 +4431,25 @@ function SoundEditor({
   );
 }
 
+function setRtpcRange(project: Project, uuid: string, min: number, max: number) {
+  const parameter = project.params.find((item) => item.uuid === uuid);
+  if (parameter?.type !== 'rtpc' || !Number.isFinite(min) || !Number.isFinite(max) || min >= max) return;
+  const previous = parameter.curve;
+  if (parameter.range.min === min && parameter.range.max === max) return;
+  parameter.range = { min, max };
+  parameter.default = clamp(parameter.default, min, max);
+  parameter.curve = normalizeCurve([
+    { input: min, output: evaluateCurve(previous, min) },
+    ...previous.filter((point) => point.input > min && point.input < max),
+    { input: max, output: evaluateCurve(previous, max) },
+  ], min, max);
+  for (const event of project.events) {
+    for (const action of event.actions) {
+      if (action.op === 'setRTPC' && action.parameterId === uuid) action.value = clamp(action.value, min, max);
+    }
+  }
+}
+
 function ParameterEditor({
   param,
   edit,
@@ -4464,6 +4535,7 @@ function ParameterEditor({
           {param.type === 'rtpc' ? (
             <>
               <RtpcCurveChart
+                key={param.uuid}
                 curve={param.curve}
                 minInput={param.range.min}
                 maxInput={param.range.max}
@@ -4471,6 +4543,7 @@ function ParameterEditor({
                 unit={param.unit}
                 t={t}
                 onOpenMenu={onOpenMenu}
+                onPreviewChange={previewValue}
                 onCommitCurve={(next) =>
                   change((p) => {
                     if (p.type === 'rtpc') {
@@ -4510,21 +4583,7 @@ function ParameterEditor({
                   max={param.range.max - 0.001}
                   step={0.1}
                   onChange={(v) =>
-                    edit('Edit RTPC range', (d) => {
-                      const p = d.params.find((item) => item.uuid === param.uuid);
-                      if (p?.type === 'rtpc') {
-                        p.range.min = v;
-                        p.default = clamp(p.default, p.range.min, p.range.max);
-                        p.curve = normalizeCurve(p.curve, p.range.min, p.range.max);
-                        for (const ev of d.events) {
-                          for (const act of ev.actions) {
-                            if (act.op === 'setRTPC' && act.parameterId === p.uuid) {
-                              act.value = clamp(act.value, p.range.min, p.range.max);
-                            }
-                          }
-                        }
-                      }
-                    })
+                    edit('Edit RTPC range', (d) => setRtpcRange(d, param.uuid, v, param.range.max))
                   }
                 />
                 <NumberField
@@ -4533,21 +4592,7 @@ function ParameterEditor({
                   min={param.range.min + 0.001}
                   step={0.1}
                   onChange={(v) =>
-                    edit('Edit RTPC range', (d) => {
-                      const p = d.params.find((item) => item.uuid === param.uuid);
-                      if (p?.type === 'rtpc') {
-                        p.range.max = v;
-                        p.default = clamp(p.default, p.range.min, p.range.max);
-                        p.curve = normalizeCurve(p.curve, p.range.min, p.range.max);
-                        for (const ev of d.events) {
-                          for (const act of ev.actions) {
-                            if (act.op === 'setRTPC' && act.parameterId === p.uuid) {
-                              act.value = clamp(act.value, p.range.min, p.range.max);
-                            }
-                          }
-                        }
-                      }
-                    })
+                    edit('Edit RTPC range', (d) => setRtpcRange(d, param.uuid, param.range.min, v))
                   }
                 />
                 <NumberField

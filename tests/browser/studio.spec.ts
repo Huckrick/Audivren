@@ -190,8 +190,11 @@ test('WP06 Studio end-to-end: starter project, edit, build, audition, and static
 
     // Check 3D Spatial Audition tab renders both 2D radar and three.js WebGL canvas
     await page.getByRole('button', { name: /3D 试听|3D Audition/ }).click();
-    await expect(page.locator('.radar-stage svg')).toBeVisible();
-    await expect(page.locator('.scene-wrap canvas')).toBeVisible();
+    await expect(page.getByText('No listener reported', { exact: true })).toBeVisible();
+    await expect(page.locator('[data-game-listener]')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Event Audition', exact: true }).click();
+    await expect(page.locator('.radar-stage')).toBeVisible();
+    await page.locator('.spatial-grid .spatial-stage-panel').last().getByRole('button', { name: 'Distance range' }).click();
     await expect(page.getByRole('img', { name: 'Scene Distance Attenuation Curve' })).toBeVisible();
     const listenerYaw = page.getByRole('slider', { name: /Listener Yaw/ });
     await listenerYaw.fill('45');
@@ -262,8 +265,32 @@ test('WP06 Studio end-to-end: starter project, edit, build, audition, and static
     await expect(exportPage.locator('#event-select option')).toHaveCount(5, { timeout: 10000 });
     await exportPage.locator('#unlock-btn').click();
     await expect(exportPage.locator('#status')).toContainText('Playing', { timeout: 10000 });
+
+    // The same-origin Studio monitor sees the actual registered game rig and emitter.
+    await page.getByRole('button', { name: '3D Audition', exact: true }).click();
+    await page.getByRole('button', { name: 'Game Objects', exact: true }).click();
+    await expect(page.getByText('Live game data', { exact: true })).toBeVisible();
+    await expect(page.locator('[data-game-listener]')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Scene Emitter', exact: true })).toBeVisible();
+    const marker = page.locator('[data-game-listener] circle');
+    await expect(marker).toHaveAttribute('cx', '0');
+    await exportPage.getByRole('slider', { name: 'Listener X', exact: true }).fill('4.2');
+    await expect(page.locator('[data-listener-coordinates]')).toHaveText('4.20 / 0.50 / 0.00 m');
+    await expect(marker).not.toHaveAttribute('cx', '0');
+    const reportDir = resolve(root, 'reports/local');
+    await mkdir(reportDir, { recursive: true });
+    await page.screenshot({ path: join(reportDir, 'studio-live-game-objects.png') });
+    const downloaded = exportPage.waitForEvent('download');
+    await exportPage.getByRole('button', { name: 'Download Scene Snapshot' }).click();
+    const snapshot = await (await downloaded).path();
+    expect(snapshot).toBeTruthy();
     await exportPage.locator('#dispose-btn').click();
     await expect(exportPage.locator('#status')).toContainText('Released');
+    await expect(page.locator('[data-game-listener]')).toHaveCount(0, { timeout: 4500 });
+    await page.getByRole('region', { name: 'Game object map' }).locator('input[type=file]').setInputFiles({
+      name: 'audivren-spatial-snapshot.json', mimeType: 'application/json', buffer: await readFile(snapshot!),
+    });
+    await expect(page.locator('[data-listener-coordinates]')).toHaveText('4.20 / 0.50 / 0.00 m');
     await exportPage.close();
 
     expect(consoleErrors).toEqual([]);
@@ -339,6 +366,109 @@ test('Studio drop, explicit Bank membership, repeatable Event deletion and unsav
   }
 });
 
+test('Studio spatial editing moves the listener, auditions coverage, and drives real mixer meters', async ({ page }) => {
+  const projectDir = await mkdtemp(join(tmpdir(), 'audivren-studio-spatial-'));
+  const port = 4400 + Math.floor(Math.random() * 500);
+  const server = await startStudioServer(port, projectDir);
+  const reportDir = resolve(root, 'reports/local');
+  try {
+    await page.setViewportSize({ width: 1490, height: 1040 });
+    await page.goto(`http://127.0.0.1:${port}/`);
+    await page.getByRole('button', { name: 'Load CC0 Starter' }).click();
+    await expect(page.locator('.project-title strong')).toHaveText('Station_01.audproj');
+    const explorer = page.locator('.explorer').first();
+    await explorer.getByRole('button', { name: 'A Syncs' }).click();
+    await explorer.getByRole('button', { name: 'Import A' }).click();
+    await expect(page.locator('.editor-heading h1')).toHaveText('RTPC_4');
+
+    await page.getByRole('button', { name: '3D Audition', exact: true }).click();
+    await page.getByRole('button', { name: 'Event Audition', exact: true }).click();
+    await page.getByRole('combobox', { name: 'Scene Event' }).selectOption({ label: 'sfx.spatial_ping' });
+    await page.getByRole('combobox', { name: 'View scale' }).selectOption('15');
+    const plane = page.getByRole('application', { name: 'Top view · X/Z' });
+    await plane.scrollIntoViewIfNeeded();
+    await expect(page.getByRole('button', { name: 'Audition sfx.spatial_ping (Space)' })).toBeDisabled();
+    await plane.click({ position: { x: 110, y: 95 } });
+    const listener = await plane.locator('[data-spatial-handle="listener"]').boundingBox();
+    expect(listener).not.toBeNull();
+    const x = listener!.x + listener!.width / 2;
+    const y = listener!.y + listener!.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 34, y + 19, { steps: 4 });
+    await page.mouse.up();
+    await page.getByText('Coordinates', { exact: true }).click();
+    await expect(page.getByLabel('Listener X')).not.toHaveValue('0');
+    await expect(page.getByLabel('Listener Z')).not.toHaveValue('0');
+
+    await page.getByRole('button', { name: 'Side view · Y/Z' }).click();
+    await expect(page.getByRole('application', { name: 'Side view · Y/Z' })).toBeVisible();
+    await page.getByLabel('Falloff limit').fill('20');
+    await page.getByLabel('Falloff limit').press('Enter');
+    await expect(page.getByLabel('Falloff limit')).toHaveValue('20');
+    await page.getByLabel('Listener Y', { exact: true }).fill('-2');
+    await page.getByLabel('Listener Y', { exact: true }).press('Enter');
+    await page.getByRole('combobox', { name: 'Emitter coverage' }).selectOption('lower');
+    await page.getByRole('button', { name: 'Audition sfx.spatial_ping (Space)' }).click();
+    const output = page.locator('[data-meter="Monitor output"]');
+    await expect(output).toHaveAttribute('data-signal', 'true');
+    await page.getByRole('combobox', { name: 'Emitter coverage' }).selectOption('upper');
+    await expect(output).toHaveAttribute('data-signal', 'false');
+    await page.getByRole('combobox', { name: 'Emitter coverage' }).selectOption('lower');
+    await expect(output).toHaveAttribute('data-signal', 'true');
+    await page.getByRole('button', { name: 'Stop 3D (Space)' }).click();
+
+    await page.getByRole('button', { name: 'View RTPC Curves' }).click();
+    const rtpc = page.getByRole('combobox', { name: 'RTPC curve' });
+    await rtpc.selectOption({ label: 'RTPC_4' });
+    await page.getByRole('combobox', { name: 'Curve view range' }).selectOption('upper');
+    await page.getByRole('slider', { name: 'RTPC audition', exact: true }).first().fill('75');
+    await expect(page.locator('.scene-rtpc .curve-toolbar output')).toContainText('75.00');
+    await page.getByLabel('Input maximum').fill('70');
+    await page.getByLabel('Input maximum').press('Enter');
+    await expect(page.locator('.scene-rtpc .curve-toolbar output')).toContainText('70.00');
+    await rtpc.selectOption({ label: 'RTPC_Distance' });
+    await expect(page.getByRole('combobox', { name: 'Curve view range' })).toHaveValue('full');
+    await expect(page.getByLabel('Input maximum')).toHaveValue('100');
+    await page.locator('.editor-scroll').evaluate((element) => element.scrollTo(0, 0));
+    await mkdir(reportDir, { recursive: true });
+    await page.screenshot({ path: join(reportDir, 'studio-spatial-controls.png') });
+
+    await page.getByRole('button', { name: 'Mixer', exact: true }).click();
+    await page.getByRole('combobox', { name: 'Audio asset' }).selectOption({ label: 'UI_Click_01.wav' });
+    await page.getByRole('button', { name: 'Audition Source Position' }).click();
+    const strip = page.locator('.mixer-strip').filter({ has: page.locator('[data-meter="UI"]') });
+    await expect(strip.locator('[data-meter="UI"]')).toHaveAttribute('data-signal', 'true');
+    await expect(page.locator('[data-meter="Master"]')).toHaveAttribute('data-signal', 'true');
+    await expect(page.locator('[data-meter="Music"]')).toHaveAttribute('data-signal', 'false');
+    await strip.getByRole('button', { name: 'Mute', exact: true }).click();
+    await expect(strip.locator('[data-meter="UI"]')).toHaveAttribute('data-signal', 'false');
+    await expect(output).toHaveAttribute('data-signal', 'false');
+    await strip.getByRole('button', { name: 'MUTED', exact: true }).click();
+    await expect(strip.locator('[data-meter="UI"]')).toHaveAttribute('data-signal', 'true');
+    const fader = strip.getByRole('slider', { name: 'UI gain' });
+    await fader.scrollIntoViewIfNeeded();
+    const box = await fader.boundingBox();
+    expect(box).not.toBeNull();
+    const center = box!.x + box!.width / 2;
+    await page.mouse.move(center, box!.y + 22);
+    await page.mouse.down();
+    await page.mouse.move(center, box!.y + box!.height - 9, { steps: 6 });
+    await page.mouse.up();
+    await expect(fader).not.toHaveValue('-1');
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(fader).toHaveValue('-1');
+    await page.getByRole('combobox', { name: 'Audio asset' }).selectOption({ label: 'Amb_Station_Hum.wav' });
+    await page.getByRole('button', { name: 'Audition Source Position' }).click();
+    await expect(page.locator('[data-meter="Music"]')).toHaveAttribute('data-signal', 'true');
+    await page.locator('.editor-scroll').evaluate((element) => element.scrollTo(0, 0));
+    await page.screenshot({ path: join(reportDir, 'studio-mixer-meters.png') });
+  } finally {
+    server.kill();
+    await rm(projectDir, { recursive: true, force: true });
+  }
+});
+
 test('Studio desktop quit dialog cancels, waits for save, and passes explicit discard to the host', async ({ page }) => {
   const projectDir = await mkdtemp(join(tmpdir(), 'audivren-studio-quit-'));
   const port = 4400 + Math.floor(Math.random() * 500);
@@ -389,6 +519,8 @@ test('Studio desktop quit dialog cancels, waits for save, and passes explicit di
     await addWorkUnit();
     await requestQuit();
     await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveCSS('background-color', 'rgb(20, 20, 20)');
+    expect(await dialog.evaluate((node) => getComputedStyle(node, '::backdrop').backgroundColor)).toBe('rgba(0, 0, 0, 0.82)');
     await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
     await expect(dialog).toHaveCount(0);
     await expect(page.locator('body')).not.toHaveAttribute('data-quit-payload');

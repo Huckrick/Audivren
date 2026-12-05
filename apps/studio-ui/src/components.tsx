@@ -1,5 +1,5 @@
 import { evaluateCurve as interpolateCurve } from '@audivren/runtime-core';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type {
   DragEvent as ReactDragEvent,
   MouseEvent as ReactMouseEvent,
@@ -7,9 +7,7 @@ import type {
   ReactNode,
   RefObject,
 } from 'react';
-import { createScene } from './scene.js';
-import type { Audition, SpatialAuditionState } from './player.js';
-import { RESET_SCENE_POSE, SCENE_ATTENUATION, sceneDistance, sceneDistanceGain } from './preview-spatial.js';
+import type { Audition } from './player.js';
 import type { Peaks } from './host.js';
 import type { MenuItem } from './interactions.js';
 
@@ -358,6 +356,7 @@ export function RtpcCurveChart({
   unit,
   onCommitCurve,
   onOpenMenu,
+  onPreviewChange,
   t,
 }: {
   curve: { input: number; output: number }[];
@@ -367,6 +366,7 @@ export function RtpcCurveChart({
   unit: string;
   onCommitCurve?: (next: { input: number; output: number }[]) => void;
   onOpenMenu?: (x: number, y: number, items: MenuItem[]) => void;
+  onPreviewChange?: (input: number) => void;
   t: Translate;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -380,27 +380,35 @@ export function RtpcCurveChart({
   const plotW = Math.max(100, svgW - padL - padR);
   const plotH = Math.max(60, svgH - padT - padB);
   const [draft, setDraft] = useState<{ input: number; output: number }[] | null>(null);
+  const [view, setView] = useState('full');
+  const draftRef = useRef<typeof draft>(null);
   const dragIndex = useRef<number | null>(null);
+  const scrubbing = useRef(false);
+  const gradientId = useId();
+  const clipId = useId();
   const active = draft ?? curve;
 
   const indexed = active.map((pt, index) => ({ ...pt, index })).sort((a, b) => a.input - b.input);
-  const rawMinY = Math.min(...indexed.map((v) => v.output));
-  const rawMaxY = Math.max(...indexed.map((v) => v.output));
+  const rawMinY = Math.min(...curve.map((v) => v.output));
+  const rawMaxY = Math.max(...curve.map((v) => v.output));
   const padY = Math.max(2, (rawMaxY - rawMinY) * 0.12);
   const minY = rawMinY - padY;
   const maxY = rawMaxY + padY;
   const ySpan = Math.max(0.001, maxY - minY);
-  const xSpan = Math.max(0.001, maxInput - minInput);
-  const toX = (n: number) => padL + ((n - minInput) / xSpan) * plotW;
+  const midpoint = minInput + (maxInput - minInput) / 2;
+  const viewMin = view === 'upper' ? midpoint : minInput;
+  const viewMax = view === 'lower' ? midpoint : maxInput;
+  const xSpan = viewMax - viewMin;
+  const toX = (n: number) => padL + ((n - viewMin) / xSpan) * plotW;
   const toY = (n: number) => padT + plotH - ((n - minY) / ySpan) * plotH;
   const fromClient = (svg: SVGSVGElement, clientX: number, clientY: number) => {
     const rect = svg.getBoundingClientRect();
     const vx = ((clientX - rect.left) / Math.max(1, rect.width)) * svgW;
     const vy = ((clientY - rect.top) / Math.max(1, rect.height)) * svgH;
-    const input = Math.max(minInput, Math.min(maxInput, minInput + ((vx - padL) / plotW) * xSpan));
-    const output = minY + ((padT + plotH - vy) / plotH) * ySpan;
+    const input = Math.max(viewMin, Math.min(viewMax, viewMin + ((vx - padL) / plotW) * xSpan));
+    const output = Math.max(minY, Math.min(maxY, minY + ((padT + plotH - vy) / plotH) * ySpan));
     return {
-      input: Math.round(input * 100) / 100,
+      input: Number(input.toPrecision(8)),
       output: Math.round(output * 100) / 100,
     };
   };
@@ -417,27 +425,51 @@ export function RtpcCurveChart({
 
   return (
     <div className="curve-box" ref={boxRef}>
+      <div className="curve-toolbar">
+        <Select label={t('曲线显示范围', 'Curve view range')} value={view} onChange={setView}>
+          <option value="full">{t('完整范围', 'Full range')}</option>
+          <option value="lower">{t('前半段', 'Lower half')}</option>
+          <option value="upper">{t('后半段', 'Upper half')}</option>
+        </Select>
+        <output className="mono">{clamped.toFixed(2)} {unit} → {evalOut.toFixed(2)}</output>
+      </div>
       <svg
         width={svgW}
         height={svgH}
         viewBox={`0 0 ${svgW} ${svgH}`}
         aria-label={t("RTPC 曲线", "RTPC curve")}
+        onPointerDown={(e) => {
+          if (e.button !== 0 || !onPreviewChange) return;
+          scrubbing.current = true;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          onPreviewChange(fromClient(e.currentTarget, e.clientX, e.clientY).input);
+        }}
         onPointerMove={(e) => {
-          if (dragIndex.current === null) return;
+          if (dragIndex.current === null && !scrubbing.current) return;
           const pt = fromClient(e.currentTarget, e.clientX, e.clientY);
-          const next = (draft ?? curve).map((item, idx) => (idx === dragIndex.current ? pt : item));
+          if (scrubbing.current) { onPreviewChange?.(pt.input); return; }
+          const next = curve.map((item, idx) => (idx === dragIndex.current ? pt : item));
+          draftRef.current = next;
           setDraft(next);
         }}
         onPointerUp={() => {
-          if (dragIndex.current !== null && draft && onCommitCurve) {
-            onCommitCurve([...draft].sort((a, b) => a.input - b.input));
+          if (dragIndex.current !== null && draftRef.current) {
+            onCommitCurve?.([...draftRef.current].sort((a, b) => a.input - b.input));
           }
           dragIndex.current = null;
+          draftRef.current = null;
+          scrubbing.current = false;
           setDraft(null);
         }}
-        onPointerCancel={() => {
+        onLostPointerCapture={() => {
           dragIndex.current = null;
+          draftRef.current = null;
+          scrubbing.current = false;
           setDraft(null);
+        }}
+        onDoubleClick={(e) => {
+          if (!onCommitCurve || (e.target as SVGElement).closest('[data-curve-point]')) return;
+          onCommitCurve([...curve, fromClient(e.currentTarget, e.clientX, e.clientY)]);
         }}
         onContextMenu={(e) => {
           if (!onOpenMenu || !onCommitCurve) return;
@@ -452,7 +484,8 @@ export function RtpcCurveChart({
         }}
       >
         <defs>
-          <linearGradient id="rtpc-fill" x1="0" y1="0" x2="0" y2="1">
+          <clipPath id={clipId}><rect x={padL - 8} y={padT - 8} width={plotW + 16} height={plotH + 16} /></clipPath>
+          <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#2f9bff" stopOpacity="0.28" />
             <stop offset="100%" stopColor="#2f9bff" stopOpacity="0.02" />
           </linearGradient>
@@ -469,14 +502,19 @@ export function RtpcCurveChart({
         })}
         <text x={padL - 6} y={padT + 4} textAnchor="end" fill="#8b8b8b" fontSize="10" fontFamily="monospace">{maxY.toFixed(1)}</text>
         <text x={padL - 6} y={padT + plotH + 3} textAnchor="end" fill="#8b8b8b" fontSize="10" fontFamily="monospace">{minY.toFixed(1)}</text>
-        <text x={padL} y={svgH - 6} fill="#8b8b8b" fontSize="10" fontFamily="monospace">{minInput} {unit}</text>
-        <text x={padL + plotW} y={svgH - 6} textAnchor="end" fill="#8b8b8b" fontSize="10" fontFamily="monospace">{maxInput} {unit}</text>
-        {areaPath && <path d={areaPath} fill="url(#rtpc-fill)" />}
+        <text x={padL} y={svgH - 6} fill="#8b8b8b" fontSize="10" fontFamily="monospace">{viewMin} {unit}</text>
+        <text x={padL + plotW} y={svgH - 6} textAnchor="end" fill="#8b8b8b" fontSize="10" fontFamily="monospace">{viewMax} {unit}</text>
+        <g clipPath={`url(#${clipId})`}>
+        {areaPath && <path d={areaPath} fill={`url(#${gradientId})`} />}
         <polyline points={linePoints} fill="none" stroke="#2f9bff" strokeWidth="2.4" strokeLinejoin="round" />
-        <circle cx={toX(clamped)} cy={toY(evalOut)} r="5.5" fill="rgb(47 155 255 / 0.35)" stroke="#ffffff" strokeWidth="1.5" />
-        {indexed.map((v) => (
+        {clamped >= viewMin && clamped <= viewMax && <>
+          <line x1={toX(clamped)} x2={toX(clamped)} y1={padT} y2={padT + plotH} className="spatial-connector" />
+          <circle cx={toX(clamped)} cy={toY(evalOut)} r="5.5" fill="rgb(47 155 255 / 0.35)" stroke="#ffffff" strokeWidth="1.5" />
+        </>}
+        {indexed.filter((item) => item.input >= viewMin && item.input <= viewMax).map((v) => (
           <circle
             key={v.index}
+            data-curve-point=""
             cx={toX(v.input)}
             cy={toY(v.output)}
             r="6"
@@ -488,7 +526,6 @@ export function RtpcCurveChart({
               if (!onCommitCurve || e.button !== 0) return;
               e.stopPropagation();
               dragIndex.current = v.index;
-              setDraft([...curve]);
               (e.currentTarget.ownerSVGElement as SVGSVGElement | null)?.setPointerCapture(e.pointerId);
             }}
             onContextMenu={(e) => {
@@ -506,298 +543,12 @@ export function RtpcCurveChart({
             }}
           />
         ))}
+        </g>
       </svg>
       <div className="muted" style={{ fontSize: 10.5, marginTop: 4 }}>
         {t('提示：左键直接拖动控制点调整曲线，右键空白处添加点，右键控制点删除。', 'Tip: Drag points to shape the curve. Right-click canvas to add, or right-click a point to delete.')}
       </div>
     </div>
-  );
-}
-
-const distanceCurveY = (distance: number) => 12 - 2.2 * 20 * Math.log10(sceneDistanceGain(distance));
-const distanceCurve = Array.from({ length: 61 }, (_, index) => {
-  const distance = index * SCENE_ATTENUATION.maxDistance / 60;
-  return `${24 + 8 * distance},${distanceCurveY(distance)}`;
-}).join(' ');
-
-export function SpatialView({
-  player,
-  spatial,
-  runtimeVersion,
-  isPlaying,
-  targetLabel,
-  onChange,
-  onTogglePlay,
-  t,
-}: {
-  player: Audition;
-  spatial: SpatialAuditionState;
-  runtimeVersion: number;
-  isPlaying: boolean;
-  targetLabel: string | undefined;
-  onChange(patch: Partial<SpatialAuditionState>): void;
-  onTogglePlay(): void;
-  t: Translate;
-}) {
-  const { x, y, z, yawDeg, model, loop } = spatial;
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const radarRef = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<ReturnType<typeof createScene> | undefined>(undefined);
-  const { w: radarW, h: radarH } = useElementSize(radarRef, 320, 280);
-  const [error, setError] = useState('');
-  const [dragging, setDragging] = useState(false);
-  const leftBarRef = useRef<HTMLDivElement>(null);
-  const rightBarRef = useRef<HTMLDivElement>(null);
-  const leftDbRef = useRef<HTMLSpanElement>(null);
-  const rightDbRef = useRef<HTMLSpanElement>(null);
-  const pendingDragRef = useRef<{ x: number; z: number } | null>(null);
-  const dragRafRef = useRef<number>(0);
-
-  useEffect(() => {
-    if (!canvas.current) return;
-    try {
-      const scene = createScene(canvas.current);
-      sceneRef.current = scene;
-      scene.move(x, z, y, yawDeg);
-      return () => {
-        sceneRef.current = undefined;
-        scene.dispose();
-      };
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'WebGL unavailable');
-    }
-  }, []);
-
-  useEffect(() => {
-    sceneRef.current?.move(x, z, y, yawDeg);
-    player.syncSpatial(spatial, true);
-  }, [x, y, z, yawDeg, model, loop, runtimeVersion, player]);
-
-  useEffect(() => {
-    return () => {
-      if (dragRafRef.current) cancelAnimationFrame(dragRafRef.current);
-    };
-  }, []);
-
-  // Zero-React-churn 24fps GPU-transform stereo L/R balance meters ONLY while audio is playing!
-  useEffect(() => {
-    const apply = (leftDb: number, rightDb: number) => {
-      const lScale = Math.max(0, Math.min(1, (leftDb + 60) / 60));
-      const rScale = Math.max(0, Math.min(1, (rightDb + 60) / 60));
-      if (leftBarRef.current) leftBarRef.current.style.transform = `scaleX(${lScale.toFixed(3)})`;
-      if (rightBarRef.current) rightBarRef.current.style.transform = `scaleX(${rScale.toFixed(3)})`;
-      if (leftDbRef.current) leftDbRef.current.textContent = leftDb <= -119 ? '-∞' : `${leftDb.toFixed(1)} dB`;
-      if (rightDbRef.current) rightDbRef.current.textContent = rightDb <= -119 ? '-∞' : `${rightDb.toFixed(1)} dB`;
-    };
-    if (!isPlaying) {
-      apply(-120, -120);
-      return;
-    }
-    let raf = 0;
-    let lastSample = 0;
-    const poll = (now: number) => {
-      if (now - lastSample >= 42) {
-        lastSample = now;
-        const m = player.sampleMeters();
-        apply(m.leftDb, m.rightDb);
-      }
-      raf = requestAnimationFrame(poll);
-    };
-    raf = requestAnimationFrame(poll);
-    return () => cancelAnimationFrame(raf);
-  }, [isPlaying, player]);
-
-  const distance = sceneDistance(x, y, z);
-  const worldAzimuth = (Math.atan2(x, -z) * 180) / Math.PI;
-  const relAzimuth = (((worldAzimuth - yawDeg + 540) % 360) - 180);
-  const attenDb = 20 * Math.log10(sceneDistanceGain(distance));
-
-  // True 1:1 square centered radar coordinates (circles NEVER stretch when panel widens!)
-  const cx = radarW / 2;
-  const cy = radarH / 2;
-  const maxR = Math.max(48, Math.min(radarW, radarH) * 0.42);
-  const rx = cx + (x / 15) * maxR;
-  const ry = cy + (z / 15) * maxR;
-
-  const yawRad = (yawDeg * Math.PI) / 180;
-  const coneLen = 30;
-  const coneSpread = 0.48;
-  const coneA = { x: cx + Math.sin(yawRad - coneSpread) * coneLen, y: cy - Math.cos(yawRad - coneSpread) * coneLen };
-  const coneB = { x: cx + Math.sin(yawRad + coneSpread) * coneLen, y: cy - Math.cos(yawRad + coneSpread) * coneLen };
-  const nose = { x: cx + Math.sin(yawRad) * 18, y: cy - Math.cos(yawRad) * 18 };
-
-  const mapPointer = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = e.clientX - rect.left;
-    const py = e.clientY - rect.top;
-    const nextX = Math.max(-15, Math.min(15, Math.round(((px - cx) / maxR) * 150) / 10));
-    const nextZ = Math.max(-15, Math.min(15, Math.round(((py - cy) / maxR) * 150) / 10));
-    // Zero-latency direct audio + WebGL update; coalesce React state to 1 per animation frame!
-    player.syncSpatial({ x: nextX, z: nextZ }, true);
-    sceneRef.current?.move(nextX, nextZ, y, yawDeg);
-    pendingDragRef.current = { x: nextX, z: nextZ };
-    if (!dragRafRef.current) {
-      dragRafRef.current = requestAnimationFrame(() => {
-        dragRafRef.current = 0;
-        const next = pendingDragRef.current;
-        pendingDragRef.current = null;
-        if (next) onChange(next);
-      });
-    }
-  };
-
-  const resetPose = () => {
-    if (dragRafRef.current) cancelAnimationFrame(dragRafRef.current);
-    dragRafRef.current = 0;
-    pendingDragRef.current = null;
-    setDragging(false);
-    onChange(RESET_SCENE_POSE);
-  };
-
-  return (
-    <>
-      <div className="spatial-toolbar">
-        <div className="button-row">
-          <button type="button" className={`btn compact ${isPlaying ? 'danger' : 'primary'}`} onClick={onTogglePlay} disabled={!targetLabel && !isPlaying}>
-            {isPlaying ? t('停止 3D 试听 (Space)', 'Stop 3D (Space)') : t("3D 试听 {target}（空格）", "Audition {target} (Space)", { target: targetLabel ?? '' })}
-          </button>
-          <button type="button" className="btn compact" onClick={resetPose}>{t('复位位置', 'Reset Position')}</button>
-          <label className="check" style={{ margin: 0, fontSize: 11.5 }}>
-            <input type="checkbox" checked={loop} onChange={(e) => onChange({ loop: e.target.checked })} />
-            {t('循环连续试听（便于拖动听声像）', 'Loop preview (drag live)')}
-          </label>
-        </div>
-        <div className="button-row">
-          <button
-            type="button"
-            className={`btn compact ${model === 'hrtf' ? 'blue' : ''}`}
-            onClick={() => onChange({ model: 'hrtf' })}
-          >
-            HRTF ({t('双耳 3D', 'Binaural')})
-          </button>
-          <button
-            type="button"
-            className={`btn compact ${model === 'equalpower' ? 'blue' : ''}`}
-            onClick={() => onChange({ model: 'equalpower' })}
-          >
-            Equalpower ({t('左右声像', 'Stereo Pan')})
-          </button>
-        </div>
-      </div>
-
-      <div className="spatial-grid">
-        <div
-          ref={radarRef}
-          className="radar-stage"
-          role="application"
-          tabIndex={0}
-          aria-label={t('2D 空间声源平面（拖动或方向键移动）', '2D spatial stage (drag or arrow keys)')}
-          onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
-            setDragging(true);
-            mapPointer(e);
-          }}
-          onPointerMove={(e) => {
-            if (dragging) mapPointer(e);
-          }}
-          onPointerUp={() => setDragging(false)}
-          onPointerCancel={() => setDragging(false)}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowLeft') { e.preventDefault(); onChange({ x: Math.max(-15, +(x - 0.5).toFixed(1)) }); }
-            if (e.key === 'ArrowRight') { e.preventDefault(); onChange({ x: Math.min(15, +(x + 0.5).toFixed(1)) }); }
-            if (e.key === 'ArrowUp') { e.preventDefault(); onChange({ z: Math.max(-15, +(z - 0.5).toFixed(1)) }); }
-            if (e.key === 'ArrowDown') { e.preventDefault(); onChange({ z: Math.min(15, +(z + 0.5).toFixed(1)) }); }
-          }}
-        >
-          <svg width={radarW} height={radarH} viewBox={`0 0 ${radarW} ${radarH}`}>
-            {[1 / 3, 2 / 3, 1].map((frac, idx) => (
-              <g key={idx}>
-                <circle cx={cx} cy={cy} r={maxR * frac} fill="none" stroke="rgb(47 155 255 / 0.22)" strokeWidth="1" />
-                <text x={cx + 4} y={cy - maxR * frac + 10} fill="#6f7c8a" fontSize="9" fontFamily="monospace">
-                  {(idx + 1) * 5}m
-                </text>
-              </g>
-            ))}
-            <line x1={cx} y1={cy - maxR - 10} x2={cx} y2={cy + maxR + 10} stroke="rgb(255 255 255 / 0.06)" />
-            <line x1={cx - maxR - 10} y1={cy} x2={cx + maxR + 10} y2={cy} stroke="rgb(255 255 255 / 0.06)" />
-            <path d={`M ${cx} ${cy} L ${coneA.x} ${coneA.y} L ${coneB.x} ${coneB.y} Z`} fill="rgb(56 189 248 / 0.16)" />
-            <line x1={cx} y1={cy} x2={nose.x} y2={nose.y} stroke="#dbeafe" strokeWidth="2" strokeLinecap="round" />
-            <line x1={cx} y1={cy} x2={rx} y2={ry} stroke="#2f9bff" strokeDasharray="4 3" strokeWidth="1.5" />
-            <circle cx={cx} cy={cy} r="7" fill="#181b20" stroke="#f2f2f2" strokeWidth="2" />
-            <text x={cx} y={cy + 20} textAnchor="middle" fill="#8b8b8b" fontSize="9.5">{t('听者', 'Listener')}</text>
-            <circle cx={rx} cy={ry} r="9" fill="rgb(47 155 255 / 0.28)" stroke="#66b7ff" strokeWidth="2" />
-            <circle cx={rx} cy={ry} r="3.5" fill="#ffffff" />
-            <text x={cx} y={Math.max(12, cy - maxR - 6)} textAnchor="middle" fill="#6f7c8a" fontSize="9">-Z ({t('前', 'Front')})</text>
-            <text x={Math.min(radarW - 6, cx + maxR + 8)} y={cy - 4} textAnchor="end" fill="#6f7c8a" fontSize="9">+X ({t('右', 'R')})</text>
-            <text x={Math.max(6, cx - maxR - 8)} y={cy - 4} textAnchor="start" fill="#6f7c8a" fontSize="9">-X ({t('左', 'L')})</text>
-          </svg>
-          <div className="scene-badge">{t('点击/拖动声源 · 方向键微调', 'Click/drag emitter · Arrow keys')}</div>
-        </div>
-        <div className="scene-wrap">
-          <canvas ref={canvas} aria-label={t("three.js 空间试听", "three.js spatial audition")} />
-          <div className="scene-badge">{t('three.js WebGL · 1 单位 = 1 米', 'three.js WebGL · 1 unit = 1 m')}</div>
-          {error && <p className="error-text" style={{ padding: 10 }}>{error}</p>}
-        </div>
-      </div>
-
-      {/* Live L / R Output Stereo Balance Meter (GPU scaleX, zero React re-renders) */}
-      <div className="stereo-meter" aria-label={t('实时左右声道电平', 'Live L/R stereo output meter')}>
-        <div className="stereo-meter-row">
-          <span className="mono">{t('左', 'L')}</span>
-          <div className="stereo-meter-track">
-            <div ref={leftBarRef} className="stereo-meter-fill" />
-          </div>
-          <span ref={leftDbRef} className="mono stereo-meter-db">-∞</span>
-        </div>
-        <div className="stereo-meter-row">
-          <span className="mono">{t('右', 'R')}</span>
-          <div className="stereo-meter-track">
-            <div ref={rightBarRef} className="stereo-meter-fill" />
-          </div>
-          <span ref={rightDbRef} className="mono stereo-meter-db">-∞</span>
-        </div>
-      </div>
-
-      <div className="metadata">
-        <div>{t('距离', 'Distance')}<strong>{distance.toFixed(2)} m</strong></div>
-        <div>{t('相对方位角', 'Rel. Azimuth')}<strong>{Math.round(relAzimuth)}°</strong></div>
-        <div>{t('Core 距离衰减', 'Core attenuation')}<strong>{attenDb.toFixed(1)} dB</strong></div>
-        <div>{t('空间模型', 'Model')}<strong>{model === 'hrtf' ? 'HRTF (Point)' : 'Equalpower (Point)'}</strong></div>
-      </div>
-
-      <div className="three-columns">
-        <NumberField label={t('声源 X (左/右)', 'Emitter X')} value={x} min={-15} max={15} step={0.2} unit="m" onChange={(v) => onChange({ x: v })} />
-        <NumberField label={t('声源 Y (高度)', 'Emitter Y')} value={y} min={-10} max={10} step={0.2} unit="m" onChange={(v) => onChange({ y: v })} />
-        <NumberField label={t('声源 Z (前/后)', 'Emitter Z')} value={z} min={-15} max={15} step={0.2} unit="m" onChange={(v) => onChange({ z: v })} />
-      </div>
-      <label className="field" style={{ marginTop: 6 }}>
-        <span>
-          {t('听者朝向角 (Listener Yaw)', 'Listener Yaw')}
-          <small className="mono">{yawDeg}°</small>
-        </span>
-        <input
-          type="range"
-          min={-180}
-          max={180}
-          step={1}
-          value={yawDeg}
-          onChange={(e) => onChange({ yawDeg: Number(e.target.value) })}
-        />
-      </label>
-      <figure className="scene-distance-curve">
-        <figcaption>{t('场景距离衰减曲线', 'Scene Distance Attenuation Curve')}</figcaption>
-        <svg viewBox="0 0 282 99" role="img" aria-label={t('场景距离衰减曲线', 'Scene Distance Attenuation Curve')}>
-          <path d="M24 12 V78 H264 M24 45 H264 M104 12 V78 M184 12 V78 M264 12 V78" fill="none" stroke="currentColor" opacity="0.18" />
-          <polyline points={distanceCurve} fill="none" stroke="#66b7ff" strokeWidth="2" />
-          <circle cx={24 + Math.min(SCENE_ATTENUATION.maxDistance, distance) * 8} cy={distanceCurveY(distance)} r="3" fill="#fff" />
-          <g fill="currentColor" fontSize="8">
-            <text x="0" y="15">0 dB</text><text x="0" y="80">−30</text>
-            <text x="24" y="92">0 m</text><text x="100" y="92">10</text>
-            <text x="180" y="92">20</text><text x="252" y="92">30 m</text>
-          </g>
-        </svg>
-      </figure>
-    </>
   );
 }
 

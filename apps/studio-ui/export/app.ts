@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { createSpatialMediaAudioRuntime } from '@audivren/runtime-web/standard-spatial-media';
 import type { SpatialMediaAudioRuntime } from '@audivren/runtime-web/standard-spatial-media';
 import { createThreeAdapter } from '@audivren/adapter-three';
-import { FetchAssetProvider, createProfilerSender } from '@audivren/host-web';
+import { FetchAssetProvider, createProfilerSender, createSpatialTracker } from '@audivren/host-web';
 import { CancellationSource } from '@audivren/runtime-core';
 import type { PreparationHandle, Result, RuntimeBank, RuntimeManifest, StandardEventHandle } from '@audivren/contracts';
 
@@ -26,6 +26,9 @@ const volRange = document.getElementById('user-vol') as HTMLInputElement;
 const xVal = document.getElementById('emitter-x-val') as HTMLElement;
 const zVal = document.getElementById('emitter-z-val') as HTMLElement;
 const volVal = document.getElementById('user-vol-val') as HTMLElement;
+const listenerX = document.getElementById('listener-x') as HTMLInputElement;
+const listenerZ = document.getElementById('listener-z') as HTMLInputElement;
+const captureBtn = document.getElementById('capture-btn') as HTMLButtonElement;
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -43,7 +46,7 @@ scene.add(dir);
 const listenerObj = new THREE.Object3D();
 listenerObj.position.set(0, 0.5, 0);
 scene.add(listenerObj);
-scene.add(new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0.2, 0), 1.4, 0xdbeafe));
+listenerObj.add(new THREE.ArrowHelper(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0.2, 0), 1.4, 0xdbeafe));
 
 const emitterMesh = new THREE.Mesh(
   new THREE.IcosahedronGeometry(0.45, 1),
@@ -70,6 +73,8 @@ let emitterId: number | undefined;
 let lease: PreparationHandle | undefined;
 let handle: StandardEventHandle | undefined;
 let adapter: ReturnType<typeof createThreeAdapter> | undefined;
+let tracker: ReturnType<typeof createSpatialTracker> | undefined;
+const session = globalThis.crypto?.randomUUID?.() ?? `preview-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 const telemetry = createProfilerSender('Exported three.js App');
 
 async function initManifest() {
@@ -97,14 +102,25 @@ function syncEmitter() {
   xVal.textContent = `${x.toFixed(1)} m`;
   zVal.textContent = `${z.toFixed(1)} m`;
   emitterMesh.position.set(x, 0.5, z);
+  listenerObj.position.x = Number(listenerX.value);
+  listenerObj.position.z = Number(listenerZ.value);
   render();
-  if (runtime && emitterId !== undefined) {
-    runtime.setEmitter(emitterId, { position: [x, 0.5, z], forward: [0, 0, -1], up: [0, 1, 0] });
-  }
+  if (adapter) unwrap(adapter.update());
 }
 
 xRange.addEventListener('input', syncEmitter);
 zRange.addEventListener('input', syncEmitter);
+listenerX.addEventListener('input', syncEmitter);
+listenerZ.addEventListener('input', syncEmitter);
+captureBtn.addEventListener('click', () => {
+  if (!tracker) return;
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([JSON.stringify(tracker.capture(), null, 2)], { type: 'application/json' }));
+  link.href = url;
+  link.download = 'audivren-spatial-snapshot.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
 volRange.addEventListener('input', () => {
   const db = Number(volRange.value);
   volVal.textContent = `${db} dB`;
@@ -133,10 +149,14 @@ unlockBtn.addEventListener('click', () => {
         unwrap(await runtime.unlock());
         unwrap(runtime.setUserVolume(Number(volRange.value)));
         for (const bank of banks) unwrap(await runtime.loadBank(bank.id));
-        emitterId = unwrap(runtime.createEmitter({ model: 'equalpower', refDistance: 1, maxDistance: 30, rolloff: 1 }));
-        adapter = createThreeAdapter(runtime);
+        tracker = createSpatialTracker(runtime, 'Exported three.js App', session);
+        adapter = createThreeAdapter(tracker.control);
         unwrap(adapter.bindListener(listenerObj));
+        tracker.nameListener('Listener Rig');
+        emitterId = unwrap(adapter.bindEmitter(emitterMesh, { model: 'equalpower', refDistance: 1, maxDistance: 30, rolloff: 1 })).id;
+        tracker.nameEmitter(emitterId, 'Scene Emitter');
         syncEmitter();
+        captureBtn.disabled = false;
       }
       const eventName = eventSelect.value;
       if (!eventName) throw new Error('NO_EVENT');
@@ -165,8 +185,11 @@ stopBtn.addEventListener('click', () => {
 async function releaseAll() {
   lease?.release();
   lease = undefined;
-  adapter?.unbindListener();
+  adapter?.dispose();
   adapter = undefined;
+  tracker?.clear();
+  tracker = undefined;
+  captureBtn.disabled = true;
   if (runtime) await runtime.dispose();
   if (context && context.state !== 'closed') await context.close();
   runtime = undefined;
@@ -192,6 +215,7 @@ const metricsTimer = setInterval(() => {
       peakManagedPcm: s.resources.peakManagedPcm,
       loadedBanks: s.banks.filter((b) => b.state === 'Ready').length,
       sampleRateHz: context?.sampleRate ?? 48000,
+      ...(tracker ? { spatial: tracker.capture() } : {}),
     });
   } else {
     metricsEl.textContent = 'Voices: 0 · PCM: 0 KiB';

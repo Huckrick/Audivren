@@ -20,6 +20,7 @@
         <button id="unlock-btn" class="primary">Unlock &amp; Play</button>
         <button id="stop-btn">Stop</button>
         <button id="dispose-btn">Release</button>
+        <button id="capture-btn" disabled>Download Scene Snapshot</button>
       </div>
       <div class="export-status" id="status">Click Unlock &amp; Play to start Web Audio</div>
     </header>
@@ -28,6 +29,8 @@
       <div class="export-hud">
         <label>Emitter X <input id="emitter-x" type="range" min="-12" max="12" step="0.2" value="3"><span id="emitter-x-val">3.0 m</span></label>
         <label>Emitter Z <input id="emitter-z" type="range" min="-12" max="12" step="0.2" value="0"><span id="emitter-z-val">0.0 m</span></label>
+        <label>Listener X <input id="listener-x" type="range" min="-12" max="12" step="0.2" value="0"></label>
+        <label>Listener Z <input id="listener-z" type="range" min="-12" max="12" step="0.2" value="0"></label>
         <label>User Volume <input id="user-vol" type="range" min="-60" max="0" step="1" value="-6"><span id="user-vol-val">-6 dB</span></label>
         <div class="export-metrics" id="metrics">Voices: 0 · PCM: 0 KiB</div>
       </div>

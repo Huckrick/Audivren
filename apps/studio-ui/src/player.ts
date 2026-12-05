@@ -7,31 +7,16 @@ import { PreviewClock } from './preview-clock.js';
 import { PreviewSelection } from './preview-selection.js';
 import { assetURL, documents, StudioAssets } from './host.js';
 import type { Asset, Event, Project, Sound } from './model.js';
-import { CENTER_SOURCE, listenerPose, RESET_SCENE_POSE, SCENE_ATTENUATION, sceneDistance, sceneDistanceGain, sourcePosition } from './preview-spatial.js';
-import type { SourceDirection } from './preview-spatial.js';
+import { CENTER_SOURCE, DEFAULT_SPATIAL_PREVIEW, emitterConfig, emitterPose, listenerPose, RESET_SCENE_POSE, sameEmitterConfig, scenePreviewGain, sourcePosition } from './preview-spatial.js';
+import type { SourceDirection, SpatialAuditionState } from './preview-spatial.js';
+import { PreviewMixer, SILENT_STEREO, StereoTap } from './preview-mixer.js';
+
+export type { SpatialAuditionState } from './preview-spatial.js';
 
 export const unwrap = <T>(r: Result<T>): T => {
   if (!r.ok) throw new Error(r.error.code);
   return r.value;
 };
-
-export interface SpatialAuditionState {
-  x: number;
-  y: number;
-  z: number;
-  yawDeg: number;
-  model: 'hrtf' | 'equalpower';
-  loop: boolean;
-}
-
-export interface StereoMeters {
-  leftPeak: number;
-  rightPeak: number;
-  leftRms: number;
-  rightRms: number;
-  leftDb: number;
-  rightDb: number;
-}
 
 interface DirectVoice {
   source: AudioBufferSourceNode;
@@ -43,7 +28,6 @@ interface DirectVoice {
   sourcePanner?: PannerNode;
   baseGainDb: number;
   basePitchSemitones: number;
-  busChain: string[];
   bindings: NonNullable<Sound['bindings']>;
   stateOffsets: NonNullable<Sound['stateOffsets']>;
 }
@@ -57,8 +41,6 @@ const dbToLin = (db: number): number => {
   const clamped = Number.isFinite(db) ? Math.max(-120, Math.min(24, db)) : 0;
   return clamped <= -120 ? 0 : Math.pow(10, clamped / 20);
 };
-
-const linToDb = (v: number): number => (v <= 1e-6 ? -120 : Math.max(-120, 20 * Math.log10(v)));
 
 /** WebKit/WKWebView-safe smooth AudioParam update (no cancel races, zero zipper noise on 120Hz drags). */
 function setParamSmoothTarget(param: AudioParam, value: number, now: number, timeConstant = 0.012) {
@@ -86,14 +68,13 @@ export class Audition {
   private pendingDirectActions = 0;
   private cancellation = new CancellationSource();
   private mediaMode: 'direct' | 'blob' = 'direct';
-  private runtimeSpatialModel: 'hrtf' | 'equalpower' = 'hrtf';
+  private runtimeSpatialSettings = DEFAULT_SPATIAL_PREVIEW;
+  private runtimeSceneActive = false;
 
   private masterTap: GainNode | undefined;
   private directUserGain: GainNode | undefined;
-  private analyserL: AnalyserNode | undefined;
-  private analyserR: AnalyserNode | undefined;
-  private meterBufL = new Float32Array(256);
-  private meterBufR = new Float32Array(256);
+  private outputMeter: StereoTap | undefined;
+  private previewMixer: PreviewMixer | undefined;
   private userVolDb = -6;
 
   private bufferCache = new PreviewCache();
@@ -103,14 +84,9 @@ export class Audition {
   private directPaused = false;
   private selection: PreviewSelection | undefined;
   private currentSync: Record<string, string | number> = {};
-  private busLevels = new Map<string, number>();
   private listeners = new Set<() => void>();
 
-  private spatial: SpatialAuditionState = {
-    ...RESET_SCENE_POSE,
-    model: 'hrtf',
-    loop: true,
-  };
+  private spatial = DEFAULT_SPATIAL_PREVIEW;
   private sourceDirection = CENTER_SOURCE;
 
   /** Subscribe to discrete playback state transitions (start / stop / pause / resume / dispose). */
@@ -132,26 +108,17 @@ export class Audition {
       this.context = ctx;
       this.bufferCache = new PreviewCache();
       const tap = ctx.createGain();
-      tap.gain.value = 1;
+      tap.channelCount = 2;
+      tap.channelCountMode = 'explicit';
       const directUser = ctx.createGain();
       directUser.gain.value = dbToLin(this.userVolDb);
       directUser.connect(tap);
 
-      const splitter = ctx.createChannelSplitter(2);
-      const aL = ctx.createAnalyser();
-      const aR = ctx.createAnalyser();
-      aL.fftSize = 256;
-      aR.fftSize = 256;
-      aL.smoothingTimeConstant = 0.55;
-      aR.smoothingTimeConstant = 0.55;
       tap.connect(ctx.destination);
-      tap.connect(splitter);
-      splitter.connect(aL, 0);
-      splitter.connect(aR, 1);
       this.masterTap = tap;
       this.directUserGain = directUser;
-      this.analyserL = aL;
-      this.analyserR = aR;
+      this.outputMeter = new StereoTap(tap);
+      this.previewMixer = new PreviewMixer(ctx, directUser);
     }
     return this.context;
   }
@@ -185,27 +152,14 @@ export class Audition {
 
   /** Update live 3D emitter position, listener yaw, and spatial model immediately for BOTH runtime & direct voices. */
   syncSpatial(next: Partial<SpatialAuditionState>, activeInSpatialTab = true) {
-    const prevModel = this.spatial.model;
     this.spatial = { ...this.spatial, ...next };
-    const { x, y, z, yawDeg, model } = this.spatial;
-    const lPose = listenerPose(yawDeg);
+    const { x, y, z, model } = this.spatial;
+    const lPose = listenerPose(this.spatial);
 
-    // 1. Update live formal runtime (if active)
-    if (this.runtime) {
-      if (prevModel !== model && this.emitterId !== undefined) {
-        this.runtime.removeEmitter(this.emitterId);
-        const created = this.runtime.createEmitter({ model, ...SCENE_ATTENUATION });
-        if (created.ok) {
-          this.emitterId = created.value;
-          this.runtimeSpatialModel = model;
-        }
-      }
-      if (activeInSpatialTab) {
-        this.runtime.setListener(lPose);
-        if (this.emitterId !== undefined) {
-          this.runtime.setEmitter(this.emitterId, { position: [x, y, z], forward: [0, 0, -1], up: [0, 1, 0] });
-        }
-      }
+    // A compiled emitter's coverage/rolloff is fixed for its current post.
+    if (this.runtime && activeInSpatialTab && this.runtimeSceneActive && this.emitterId !== undefined) {
+      this.runtime.setListener(lPose);
+      this.runtime.setEmitter(this.emitterId, emitterPose({ ...this.spatial, coverage: this.runtimeSpatialSettings.coverage }));
     }
 
     // 2. Update any live direct 3D preview voices + Web Audio listener smoothly (WebKit-safe setTargetAtTime)
@@ -233,7 +187,7 @@ export class Audition {
           lPose.up[2],
         );
       }
-      const atten = sceneDistanceGain(sceneDistance(x, y, z));
+      const atten = scenePreviewGain(this.spatial);
       for (const v of this.directVoices) {
         if (v.panner) {
           const desiredModel: PanningModelType = model === 'hrtf' ? 'HRTF' : 'equalpower';
@@ -270,35 +224,13 @@ export class Audition {
     }
   }
 
-  /** Sample live stereo output meters (zero heap allocations). */
-  sampleMeters(): StereoMeters {
-    if (!this.analyserL || !this.analyserR || !this.isAnyPlaying) {
-      return { leftPeak: 0, rightPeak: 0, leftRms: 0, rightRms: 0, leftDb: -120, rightDb: -120 };
-    }
-    this.analyserL.getFloatTimeDomainData(this.meterBufL);
-    this.analyserR.getFloatTimeDomainData(this.meterBufR);
-    let lp = 0, rp = 0, ls = 0, rs = 0;
-    const n = this.meterBufL.length;
-    for (let i = 0; i < n; i++) {
-      const l = this.meterBufL[i]!;
-      const r = this.meterBufR[i]!;
-      const al = Math.abs(l);
-      const ar = Math.abs(r);
-      if (al > lp) lp = al;
-      if (ar > rp) rp = ar;
-      ls += l * l;
-      rs += r * r;
-    }
-    const leftRms = Math.sqrt(ls / n);
-    const rightRms = Math.sqrt(rs / n);
-    return {
-      leftPeak: lp,
-      rightPeak: rp,
-      leftRms,
-      rightRms,
-      leftDb: linToDb(leftRms),
-      rightDb: linToDb(rightRms),
-    };
+  sampleMeters(bus?: string) {
+    if (!this.isAnyPlaying) return SILENT_STEREO;
+    return (bus ? this.previewMixer?.sample(bus) : this.outputMeter?.sample()) ?? SILENT_STEREO;
+  }
+
+  configureMixer(project: Project) {
+    this.previewMixer?.configure(project.buses);
   }
 
   /** Apply live RTPC / State changes to active in-memory preview voices immediately. */
@@ -314,18 +246,13 @@ export class Audition {
     }
   }
 
-  setDirectBus(project: Project, bus: string, db: number) {
-    this.busLevels.set(bus,db);
-    this.applyDirectSync(project,this.currentSync);
+  setDirectBus(bus: string, db: number, rampMs?: number) {
+    this.previewMixer?.setLevel(bus, db, rampMs);
   }
 
-  private mix(project: Project, leaf: Pick<DirectVoice,'baseGainDb'|'basePitchSemitones'|'bindings'|'stateOffsets'|'busChain'>, sync: Record<string,string|number>) {
+  private mix(project: Project, leaf: Pick<DirectVoice,'baseGainDb'|'basePitchSemitones'|'bindings'|'stateOffsets'>, sync: Record<string,string|number>) {
     let gainDb = leaf.baseGainDb, pitchSemitones = leaf.basePitchSemitones;
     let filterHz: number | undefined;
-    for (const uuid of leaf.busChain) {
-      const bus = project.buses.find((b) => b.uuid === uuid);
-      gainDb += this.busLevels.get(uuid) ?? (bus?.mute ? -120 : bus?.gainDb ?? 0);
-    }
     for (const off of leaf.stateOffsets) {
       const p = project.params.find((p) => p.uuid === off.parameterId);
       if (p && (sync[p.uuid] ?? p.default) === off.value) gainDb += off.gainDb;
@@ -355,7 +282,8 @@ export class Audition {
       forceLoop?: boolean;
       spatial?: boolean;
       sourcePositioning?: boolean;
-      busChain?: string[];
+      busId?: string;
+      routeToMixer?: boolean;
       bindings?: NonNullable<Sound['bindings']>;
       stateOffsets?: NonNullable<Sound['stateOffsets']>;
       basePitchSemitones?: number;
@@ -403,7 +331,7 @@ export class Audition {
     gain.connect(instanceGain);
     tail = instanceGain;
 
-    const dest: AudioNode = this.directUserGain ?? this.masterTap ?? ctx.destination;
+    const dest = (options.routeToMixer ? this.previewMixer?.input(options.busId) : this.directUserGain) ?? ctx.destination;
     const voice: DirectVoice = {
       source: src,
       gain,
@@ -411,17 +339,16 @@ export class Audition {
       ...(filter ? { filter } : {}),
       baseGainDb: options.baseGainDb ?? options.gainDb,
       basePitchSemitones: options.basePitchSemitones ?? options.pitchSemitones ?? 0,
-      busChain: options.busChain ?? [],
       bindings: options.bindings ?? [],
       stateOffsets: options.stateOffsets ?? [],
     };
 
     if (options.spatial || options.sourcePositioning) {
-      const { yawDeg, model } = this.spatial;
+      const { model } = this.spatial;
       const [x, y, z] = options.spatial
         ? [this.spatial.x, this.spatial.y, this.spatial.z] as const
         : sourcePosition(this.sourceDirection);
-      const lPose = listenerPose(options.spatial ? yawDeg : 0);
+      const lPose = listenerPose(options.spatial ? this.spatial : RESET_SCENE_POSE);
       const listener = ctx.listener;
       if (listener.positionX && listener.forwardX && listener.upX) {
         listener.positionX.setValueAtTime(lPose.position[0], now);
@@ -462,7 +389,7 @@ export class Audition {
       }
       if (options.spatial) {
         const distGain = ctx.createGain();
-        distGain.gain.value = sceneDistanceGain(sceneDistance(x, y, z));
+        distGain.gain.value = scenePreviewGain(this.spatial);
         tail.connect(distGain);
         tail = distGain;
         voice.distGain = distGain;
@@ -531,7 +458,7 @@ export class Audition {
     assetUuid: string,
     loop?: { startFrame: number; endFrame: number; sampleRateHz: number } | null,
     gainDb = 0,
-    options: { cacheKey?: string; sourcePositioning?: boolean; forceLoop?: boolean; asset?: Asset } = {},
+    options: { cacheKey?: string; sourcePositioning?: boolean; forceLoop?: boolean; asset?: Asset; project?: Project } = {},
   ) {
     this.stop();
     const gen = ++this.directGeneration;
@@ -540,6 +467,7 @@ export class Audition {
       return;
     }
     const ctx = this.ensureContext();
+    if (options.project) this.configureMixer(options.project);
     const stale = () => gen !== this.directGeneration || (ctx.state as AudioContextState) === 'closed';
     await ctx.resume();
     if (stale()) return;
@@ -556,6 +484,7 @@ export class Audition {
       loop: loop ?? null,
       forceLoop: Boolean(options.forceLoop),
       sourcePositioning: Boolean(options.sourcePositioning),
+      routeToMixer: Boolean(options.project),
     });
   }
 
@@ -573,6 +502,10 @@ export class Audition {
     });
   }
 
+  private mediaBusGain(busChain: string[]): number {
+    return busChain.reduce((db, bus) => db + (this.previewMixer?.level(bus) ?? 0), 0);
+  }
+
   /** Instant direct audition for ANY Sound / Container (Single, Random, Sequence, Layer, Switch) — zero compile! */
   async previewSound(
     project: Project,
@@ -585,6 +518,7 @@ export class Audition {
     this.userVolDb = userVolDb;
     const gen = ++this.directGeneration;
     const ctx = this.ensureContext();
+    this.configureMixer(project);
     if (this.directUserGain) this.directUserGain.gain.value = dbToLin(userVolDb);
     const stale = () => gen !== this.directGeneration || (ctx.state as AudioContextState) === 'closed';
     await ctx.resume();
@@ -600,7 +534,7 @@ export class Audition {
       const bufferLeaves = leaves.filter((l) => l.asset.playbackMode !== 'media');
 
       for (const leaf of mediaLeaves) {
-        await this.spawnDirectMedia(leaf.asset, leaf.gainDb, Boolean(options.forceLoop));
+        await this.spawnDirectMedia(leaf.asset, leaf.gainDb + this.mediaBusGain(leaf.busChain), Boolean(options.forceLoop));
         if (stale()) return;
       }
 
@@ -622,7 +556,8 @@ export class Audition {
           loop: leaf.asset.loop ? { ...leaf.asset.loop, sampleRateHz: leaf.asset.sampleRateHz } : null,
           forceLoop: Boolean(options.forceLoop),
           sourcePositioning: Boolean(options.sourcePositioning),
-          busChain: leaf.busChain,
+          routeToMixer: true,
+          ...(leaf.busChain[0] ? { busId: leaf.busChain[0] } : {}),
           bindings: leaf.bindings, stateOffsets: leaf.stateOffsets, basePitchSemitones: leaf.basePitchSemitones,
         });
       }
@@ -655,6 +590,7 @@ export class Audition {
     this.userVolDb = userVolDb;
     const gen = ++this.directGeneration;
     const ctx = this.ensureContext();
+    this.configureMixer(project);
     if (this.directUserGain) this.directUserGain.gain.value = dbToLin(userVolDb);
     const stale = () => gen !== this.directGeneration || (ctx.state as AudioContextState) === 'closed';
     await ctx.resume();
@@ -720,7 +656,7 @@ export class Audition {
               v.instanceGain.gain.linearRampToValueAtTime(lin, now + fadeSec);
             }
           } else if (action.busId) {
-            this.setDirectBus(project, action.busId, action.gainDb);
+            this.setDirectBus(action.busId, action.gainDb, action.fadeMs);
           }
           triggerList(graph.start[idx], graph.end[idx]);
           return;
@@ -787,7 +723,7 @@ export class Audition {
           if (stale()) return;
 
           for (const leaf of mediaLeaves) {
-            await this.spawnDirectMedia(leaf.asset, leaf.gainDb + instanceGainDb, shouldForceLoop, markOneDone);
+            await this.spawnDirectMedia(leaf.asset, leaf.gainDb + this.mediaBusGain(leaf.busChain) + instanceGainDb, shouldForceLoop, markOneDone);
             if (stale()) return;
           }
           for (const { leaf, buf } of decoded) {
@@ -805,7 +741,8 @@ export class Audition {
                     : null,
               forceLoop: shouldForceLoop,
               spatial: Boolean(options.spatial),
-              busChain: leaf.busChain,
+              routeToMixer: true,
+              ...(leaf.busChain[0] ? { busId: leaf.busChain[0] } : {}),
               bindings: leaf.bindings, stateOffsets: leaf.stateOffsets, basePitchSemitones: leaf.basePitchSemitones,
               instanceGainDb,
               onEnded: () => {
@@ -859,7 +796,7 @@ export class Audition {
     this.pendingDirectActions = 0;
     this.directPaused = false;
     this.activeDirectEvent = '';
-    this.busLevels.clear();
+    this.previewMixer?.resetLevels();
     this.directTimers.clear();
 
     const now = this.context?.currentTime ?? 0;
@@ -965,14 +902,15 @@ export class Audition {
         lease.release();
         throw new Error('CANCELLED');
       }
-      const model = this.spatial.model;
+      const emitter = unwrap(next.createEmitter(emitterConfig(DEFAULT_SPATIAL_PREVIEW)));
       this.runtime = next;
       this.lease = lease;
       this.preparedEvent = event;
+      this.runtimeSpatialSettings = DEFAULT_SPATIAL_PREVIEW;
+      this.runtimeSceneActive = false;
+      this.emitterId = emitter;
       this.buildId = buildId;
       this.mediaMode = mediaMode;
-      this.runtimeSpatialModel = model;
-      this.emitterId = unwrap(next.createEmitter({ model, ...SCENE_ATTENUATION }));
       this.runtimeVersion++;
       this.notify();
     } catch (error) {
@@ -981,31 +919,22 @@ export class Audition {
     }
   }
 
-  play(event: string, spatial = false, position?: { x: number; y?: number; z: number; yawDeg?: number }) {
+  play(event: string, spatial = false) {
     this.stopDirectVoices();
     if (!this.runtime || this.preparedEvent !== event) throw new Error('Prepare the selected event first');
-    if (this.emitterId !== undefined) {
-      if (spatial) {
-        const x = position?.x ?? this.spatial.x;
-        const y = position?.y ?? this.spatial.y;
-        const z = position?.z ?? this.spatial.z;
-        const yawDeg = position?.yawDeg ?? this.spatial.yawDeg;
-        if (this.runtimeSpatialModel !== this.spatial.model) {
-          this.runtime.removeEmitter(this.emitterId);
-          this.emitterId = unwrap(
-            this.runtime.createEmitter({ model: this.spatial.model, ...SCENE_ATTENUATION }),
-          );
-          this.runtimeSpatialModel = this.spatial.model;
-        }
-        this.runtime.setListener(listenerPose(yawDeg));
-        this.runtime.setEmitter(this.emitterId, { position: [x, y, z], forward: [0, 0, -1], up: [0, 1, 0] });
-      } else {
-        this.runtime.setListener({ position: [0, 0.5, 0], forward: [0, 0, -1], up: [0, 1, 0] });
-        this.runtime.setEmitter(this.emitterId, { position: [0, 0.5, 0], forward: [0, 0, -1], up: [0, 1, 0] });
-      }
+    const desired = spatial ? this.spatial : DEFAULT_SPATIAL_PREVIEW;
+    if (this.emitterId === undefined || !sameEmitterConfig(this.runtimeSpatialSettings, desired)) {
+      if (this.emitterId !== undefined) this.runtime.removeEmitter(this.emitterId);
+      this.emitterId = undefined;
+      this.emitterId = unwrap(this.runtime.createEmitter(emitterConfig(desired)));
+      this.runtimeSpatialSettings = desired;
     }
+    this.runtimeSceneActive = spatial;
+    const pose = listenerPose(desired);
+    unwrap(this.runtime.setListener(pose));
+    unwrap(this.runtime.setEmitter(this.emitterId, spatial ? emitterPose(desired) : pose));
     this.handle = unwrap(
-      this.runtime.postEvent(event, this.emitterId !== undefined ? { emitterId: this.emitterId } : {}),
+      this.runtime.postEvent(event, { emitterId: this.emitterId }),
     );
     this.notify();
     return this.handle;
@@ -1063,11 +992,14 @@ export class Audition {
     this.context = undefined;
     this.masterTap = undefined;
     this.directUserGain = undefined;
-    this.analyserL = undefined;
-    this.analyserR = undefined;
+    this.outputMeter?.dispose();
+    this.outputMeter = undefined;
+    this.previewMixer?.dispose();
+    this.previewMixer = undefined;
     this.bufferCache = new PreviewCache();
     this.handle = undefined;
     this.emitterId = undefined;
+    this.runtimeSceneActive = false;
     this.preparedEvent = '';
     this.buildId = '';
     this.runtimeVersion++;

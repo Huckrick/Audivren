@@ -3,6 +3,8 @@
  * Lets exported static Web/HTML5 games stream live Event/Voice/RTPC/Memory telemetry
  * directly into Audivren Studio's Profiler Mode with zero network server overhead.
  */
+import type { SpatialCapture } from './spatial-capture.js';
+
 export type TelemetryCategory = 'event' | 'voice' | 'rtpc' | 'state' | 'media' | 'error';
 
 export interface TelemetryEventMessage {
@@ -25,6 +27,7 @@ export interface TelemetryMetricsMessage {
   peakManagedPcm: number;
   loadedBanks: number;
   sampleRateHz: number;
+  spatial?: SpatialCapture;
 }
 
 export type TelemetryMessage = TelemetryEventMessage | TelemetryMetricsMessage;
