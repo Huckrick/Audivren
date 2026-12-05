@@ -53,9 +53,11 @@ See the [machine-readable request schema](AAPI.schema.json) and the [authoring d
 
 Send a WAV or FLAC to `POST /aapi/v1/media` with the same Bearer token, a `Content-Length`, a type of `audio/wav` or `audio/flac`, and `X-Audivren-Filename` such as `clip.wav`. Up to 64 MiB per upload and four staged uploads are accepted. The receipt contains the short-lived `uploadId`, source hash, sample rate, channel count and number of frames. The receipt is scoped to its grant and project session. A media receipt never treats a client file name as a file path.
 
+Read an Asset's original WAV or FLAC with `POST /aapi/v1/media/read`, a project grant, and the JSON body `{"assetId":"…","expectedSourceHash":"…"}`. Studio resolves the Asset in the live draft and verifies the source hash before returning its bytes. Reads are limited to 256 MiB and can use a read-only grant. A stale hash returns `SOURCE_CHANGED`.
+
 In SoundBot, choose **Audivren** in the Middleware Workspace. SoundBot automatically connects to a running Studio under the same desktop account and displays the project name. It uses the bound port even when Studio has fallen back to an OS-assigned port. If automatic write access is disabled in Studio, the connection can browse project targets. Media delivery requires write access.
 
-Select a WorkUnit for a new asset or select an existing asset for a replacement. Add library clips or selections to the timeline, select the destination SoundBank when adding, and choose **Deliver to Audivren**. SoundBot renders a WAV using its mixer. Listen and save in Studio, or use Undo to restore the previous source.
+Select **Add asset** under a WorkUnit to start a new delivery, or select an existing Asset to load its original audio and waveform into the timeline. Edit or add clips, select the destination SoundBank when adding, and choose **Deliver to Audivren**. SoundBot renders a WAV using its mixer. Listen and save in Studio, or use Undo to restore the previous source.
 
 ### Automatic local registration
 

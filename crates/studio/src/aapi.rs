@@ -23,7 +23,7 @@ use std::{
     sync::{mpsc, Arc, Mutex, OnceLock},
     time::{Duration, Instant},
 };
-use tokio::sync::{watch, Notify, Semaphore};
+use tokio::sync::{watch, Notify, OwnedSemaphorePermit, Semaphore};
 
 const JSON_LIMIT: usize = 1024 * 1024;
 const MEDIA_LIMIT: usize = 64 * 1024 * 1024;
@@ -164,6 +164,24 @@ struct RegisterRequest {
     write: bool,
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct ReadSource {
+    asset_id: String,
+    expected_source_hash: String,
+}
+
+struct SourceBytes {
+    data: Vec<u8>,
+    _slot: OwnedSemaphorePermit,
+}
+
+impl AsRef<[u8]> for SourceBytes {
+    fn as_ref(&self) -> &[u8] {
+        &self.data
+    }
+}
+
 struct Upload {
     grant: String,
     temp: PathBuf,
@@ -217,7 +235,7 @@ struct Live {
     changed: Notify,
     shutdown: watch::Sender<bool>,
     stopped: Mutex<mpsc::Receiver<()>>,
-    upload_slot: Semaphore,
+    media_slot: Arc<Semaphore>,
 }
 
 pub struct Aapi {
@@ -361,7 +379,7 @@ impl Aapi {
             shutdown,
             stopped: Mutex::new(stopped),
             changed: Notify::new(),
-            upload_slot: Semaphore::new(1),
+            media_slot: Arc::new(Semaphore::new(1)),
         });
         let server = live.clone();
         std::thread::Builder::new()
@@ -816,6 +834,20 @@ impl Live {
                     Err(code) => response(StatusCode::BAD_REQUEST, json!({"error":{"code":code}})),
                 }
             }
+            "/aapi/v1/media/read" => match self.read_source(&grant, request).await {
+                Ok((media, mime)) => {
+                    let mut reply = Response::new(Full::new(media));
+                    reply
+                        .headers_mut()
+                        .insert(header::CONTENT_TYPE, header::HeaderValue::from_static(mime));
+                    reply.headers_mut().insert(
+                        header::CACHE_CONTROL,
+                        header::HeaderValue::from_static("no-store"),
+                    );
+                    reply
+                }
+                Err(code) => response(StatusCode::BAD_REQUEST, json!({"error":{"code":code}})),
+            },
             _ => response(StatusCode::NOT_FOUND, Value::Null),
         }
     }
@@ -844,7 +876,7 @@ impl Live {
         }
         let reply = match method {
             "api.discover" => Reply::Ok {
-                value: json!({"version":1,"methods":METHODS,"media":"/aapi/v1/media","write":write}),
+                value: json!({"version":1,"methods":METHODS,"media":"/aapi/v1/media","mediaRead":"/aapi/v1/media/read","write":write}),
             },
             "events.poll" => self.poll(grant, params).await.unwrap_or_else(Reply::error),
             _ => self
@@ -1006,6 +1038,67 @@ impl Live {
         }
     }
 
+    async fn read_source(
+        &self,
+        grant: &str,
+        request: Request<Incoming>,
+    ) -> Outcome<(Bytes, &'static str)> {
+        if content_type(&request) != Some("application/json") {
+            return Err("INVALID_CONTENT_TYPE".into());
+        }
+        let body = read_body(request, 1024, Duration::from_secs(3))
+            .await
+            .ok_or("INVALID_PARAMS")?;
+        let source: ReadSource = serde_json::from_slice(&body).map_err(|_| "INVALID_PARAMS")?;
+        if source.asset_id.len() != 36 || !is_token(&source.expected_source_hash, 64) {
+            return Err("INVALID_PARAMS".into());
+        }
+        let slot = self
+            .media_slot
+            .clone()
+            .try_acquire_owned()
+            .map_err(|_| "AAPI_BUSY")?;
+        let asset = match self
+            .dispatch(
+                grant,
+                "object.get",
+                json!({"kind":"assets","uuid":source.asset_id}),
+            )
+            .await?
+        {
+            Reply::Ok { value } => value,
+            Reply::Error { code, .. } => return Err(code),
+        };
+        if asset["object"]["sourceHash"].as_str() != Some(&source.expected_source_hash) {
+            return Err("SOURCE_CHANGED".into());
+        }
+        let root = self.root.clone();
+        let (media, mime) = tokio::task::spawn_blocking(move || {
+            let relative = asset["object"]["path"].as_str().ok_or("INVALID_PATH")?;
+            let path =
+                super::project_path(&root, relative, false).map_err(|_| "SOURCE_UNAVAILABLE")?;
+            let data = super::read_bounded(&path, super::MAX_IMPORT)?;
+            if sha256(&data) != source.expected_source_hash {
+                return Err("SOURCE_HASH_MISMATCH".into());
+            }
+            let mime = if data.starts_with(b"RIFF") && data.get(8..12) == Some(b"WAVE") {
+                "audio/wav"
+            } else if data.starts_with(b"fLaC") {
+                "audio/flac"
+            } else {
+                return Err("LOSSLESS_WAV_FLAC_REQUIRED".into());
+            };
+            Ok::<_, String>((Bytes::from_owner(SourceBytes { data, _slot: slot }), mime))
+        })
+        .await
+        .map_err(|_| "HOST_TASK_FAILED")??;
+        let state = lock(&self.state)?;
+        if state.closed || !state.grants.contains_key(grant) {
+            return Err("SESSION_REVOKED".into());
+        }
+        Ok((media, mime))
+    }
+
     async fn upload(&self, grant: String, request: Request<Incoming>) -> Outcome<Value> {
         if !matches!(
             content_type(&request),
@@ -1027,7 +1120,7 @@ impl Live {
             .and_then(|v| v.parse::<usize>().ok())
             .filter(|n| *n > 0 && *n <= MEDIA_LIMIT)
             .ok_or("INPUT_TOO_LARGE")?;
-        let _slot = self.upload_slot.try_acquire().map_err(|_| "AAPI_BUSY")?;
+        let _slot = self.media_slot.try_acquire().map_err(|_| "AAPI_BUSY")?;
         {
             let mut state = lock(&self.state)?;
             state.expire();

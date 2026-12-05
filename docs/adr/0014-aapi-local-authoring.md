@@ -10,6 +10,8 @@ The desktop user can see and revoke registrations. A revoked client ID remains b
 
 The native bridge dispatches typed AAPI methods into the existing CommandModel. Rust owns media files, document validation and compilation. The AAPI version is independent of the authoring and runtime document versions.
 
+SoundBot can read an existing Asset for its timeline. The binary read endpoint resolves the Asset UUID against the live draft and requires its expected source hash. Studio verifies the bytes within the project before returning them with read authorization. SoundBot stages one selection in a temporary folder and feeds its original WAV or FLAC to the existing waveform, audition and mixer paths.
+
 Use the workspace-locked Hyper 1.13.0, Hyper Util 0.1.21, HTTP Body Util 0.1.5 and Tokio 1.54.1 with the HTTP/1 server, I/O and synchronization features. Use workspace-locked JSON Schema 0.33.0 to validate the public request schema. These crates already appear in Cargo.lock. Their existing MIT or Apache-2.0 notices apply to the Studio package. Validate the changed feature graph and record package measurements in DEV_LOG. SoundBot accesses the published local protocol using its existing HTTP client and WAV renderer.
 
 Acceptance covers T12, T13, T14 and T15. Test the live editor, atomic revision checks, capability revocation, media recovery and the unchanged static runtime boundaries.

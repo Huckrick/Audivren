@@ -403,6 +403,14 @@ test('AAPI authoring and SoundBot delivery share the editor, Undo and saved comp
     const cursor = (await rpc('events.poll')).result.cursor;
     const [sounds, banks, workUnits, assets] = await Promise.all(['sounds', 'banks', 'workUnits', 'assets'].map(async (kind) =>
       (await rpc('object.list', { kind })).result.items));
+    const readSource = (assetId: string, expectedSourceHash: string, bearer = readOnly) =>
+      request.post(base + '/media/read', {
+        data: { assetId, expectedSourceHash },
+        headers: { Authorization: `Bearer ${bearer}` },
+      });
+    expect((await rpc('api.discover', {}, readOnly)).result.mediaRead).toBe('/aapi/v1/media/read');
+    expect((await readSource(assets[0].uuid, assets[0].object.sourceHash, '0'.repeat(64))).status()).toBe(401);
+    expect((await (await readSource(crypto.randomUUID(), assets[0].object.sourceHash)).json()).error.code).toBe('OBJECT_NOT_FOUND');
     const eventId = crypto.randomUUID();
     const edit = { sessionId: initial.sessionId, revision: initial.revision, operationId: 'create-event', operations: [
       { type: 'event.create', uuid: eventId, uniqueName: 'aapi.test', busId: sounds[0].object.busId, actions: [{ op: 'play', soundId: sounds[0].uuid }] },
@@ -447,6 +455,10 @@ test('AAPI authoring and SoundBot delivery share the editor, Undo and saved comp
     }))).result;
     const assetId = imported.results[0].uuid;
     expect((await rpc('object.get', { kind: 'assets', uuid: assetId })).result.object.sourceHash).toBe(media.sourceHash);
+    const original = await readSource(assetId, media.sourceHash);
+    expect(original.status()).toBe(200);
+    expect(original.headers()['content-type']).toBe('audio/wav');
+    expect((await original.body()).equals(sound)).toBe(true);
     // Change one PCM sample while preserving the entire format and duration.
     const replacement = Buffer.from(sound);
     replacement[replacement.length - 2] = (replacement[replacement.length - 2] ?? 0) ^ 1;
@@ -461,8 +473,13 @@ test('AAPI authoring and SoundBot delivery share the editor, Undo and saved comp
     }))).result;
     expect(replaced.revision).toBe(imported.revision + 1);
     expect((await rpc('object.get', { kind: 'assets', uuid: assetId })).result.object.sourceHash).toBe(updated.sourceHash);
+    const readChanged = await readSource(assetId, media.sourceHash);
+    expect(readChanged.status()).toBe(400);
+    expect((await readChanged.json()).error.code).toBe('SOURCE_CHANGED');
+    expect((await (await readSource(assetId, updated.sourceHash)).body()).equals(replacement)).toBe(true);
     await page.locator('button[title^="Undo"]').first().click();
     expect((await rpc('object.get', { kind: 'assets', uuid: assetId })).result.object.sourceHash).toBe(media.sourceHash);
+    expect((await (await readSource(assetId, media.sourceHash)).body()).equals(sound)).toBe(true);
     const latest = (await rpc('project.get')).result;
     await rpc('project.save', { sessionId: initial.sessionId, revision: latest.revision, operationId: 'save-restored-audio' });
     const savedProjects = await Promise.all((await readdir(projectDir)).filter((folder) => !folder.startsWith('.')).map(async (folder) =>
