@@ -35,17 +35,6 @@ export interface SceneSnapshot {
   layers: SceneLayers;
 }
 
-export interface ProjectedLabel {
-  key: string;
-  kind: 'listener' | 'emitter';
-  name: string;
-  detail?: string;
-  selected?: boolean;
-  x: number;
-  y: number;
-  visible: boolean;
-}
-
 export interface SpatialViewport {
   readonly webgl: boolean;
   update(snapshot: SceneSnapshot): void;
@@ -60,5 +49,7 @@ export function createSpatialViewport(
   options?: {
     labelOverlay?: HTMLElement | null;
     onSelectEmitter?: (id: number | string) => void;
+    onDragObject?: (target: 'emitter' | 'listener', position: readonly [number, number, number]) => void;
+    onGroundClick?: (xz: readonly [number, number]) => void;
   },
 ): SpatialViewport;

@@ -6,6 +6,8 @@
 
 AuthoringProject 保存 UUID、母版相对路径、来源 Hash、质量和许可引用、工作单元、声音、事件、参数、Bus 和 Bank。RuntimeManifest 保存数字 ID、相对产物 URL、变体、features 和版本；RuntimeBank 保存当前 build 的资产/事件/依赖 ID。WorkUnit 只管组织，Bank 管加载生命周期。dynamicKeep 在此基线引用 Asset UUID。
 
+Asset 的 `spatial` 是 v0.2.2 加入的可选布尔字段。作者工程缺省为 2D，编译器为新产物写入明确的路由值。旧运行时产物省略该字段时，更新后的 Web Runtime 仍按发声体决定空间路由。Media 只支持 2D。[ADR 0015](../adr/0015-asset-spatial-routing.md)
+
 统一 uint32 ID 命名空间（1..4294967295），0 保留；registry 的 deleted 条目不回收，nextId 必须大于历史最大值。稳定 UUID 不因改名变化。跨 build 混装拒绝；未知 schemaVersion/必要 feature 明确拒绝，兼容扩展字段允许忽略。
 
 runtimeRange 使用空格分隔的 semver 比较器交集，例如 `>=0.1.0 <0.2.0`，也可使用单个 semver 比较范围；当前不支持 npm OR/hyphen 等扩展。Compiler/迁移后续扩展时补充 fixture。当前开发 Runtime 版本为 0.1.0，识别 feature 名称不代表相应功能已经实现。

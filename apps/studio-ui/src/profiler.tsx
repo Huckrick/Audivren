@@ -49,6 +49,7 @@ export function ProfilerWorkspace({
   player,
   targetEvent,
   audioReady,
+  busy,
   isPlaying,
   handleState,
   history,
@@ -70,6 +71,7 @@ export function ProfilerWorkspace({
   player: Audition;
   targetEvent: Event | undefined;
   audioReady: boolean;
+  busy?: boolean;
   isPlaying: boolean;
   handleState: string;
   history: RuntimeSample[];
@@ -273,13 +275,17 @@ export function ProfilerWorkspace({
                 </span>
               </div>
               <div className="button-row">
-                <button className="btn compact blue" disabled={!activeEvent} onClick={onPrepare}>
+                <button className="btn compact blue" disabled={!activeEvent || busy} onClick={onPrepare}>
                   {t('准备试听', 'Prepare')}
                 </button>
-                <button className="btn compact primary" disabled={!audioReady} onClick={onPlay}>
+                <button className="btn compact primary" disabled={!audioReady || busy} onClick={onPlay}>
                   <IconPlay size={12} /> {t('播放', 'Play')}
                 </button>
-                <button className="btn compact" disabled={!player.handle} onClick={onStop}>
+                <button
+                  className="btn compact"
+                  disabled={!isPlaying && handleState !== 'Paused' && !player.handle}
+                  onClick={onStop}
+                >
                   <IconStop size={11} /> {t('停止', 'Stop')}
                 </button>
               </div>

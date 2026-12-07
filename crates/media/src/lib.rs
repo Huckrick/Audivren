@@ -23,6 +23,15 @@ pub struct LoopFrames {
     pub start_frame: u64,
     pub end_frame: u64,
 }
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ChannelMixMode {
+    Average,
+    Left,
+    Right,
+    DualMono,
+}
+
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Codec {
@@ -300,6 +309,76 @@ fn measure_ebu_r128(
     };
     (true_peak, integrated, lra)
 }
+pub fn convert_channels(
+    audio: &Audio,
+    target_channels: u16,
+    mode: ChannelMixMode,
+) -> Outcome<Audio> {
+    if !(1..=2).contains(&target_channels) {
+        return Err("UNSUPPORTED_CHANNELS".into());
+    }
+    let src_ch = audio.channels as usize;
+    if !(1..=2).contains(&src_ch) || !audio.samples.len().is_multiple_of(src_ch) {
+        return Err("INVALID_AUDIO_CHANNELS".into());
+    }
+    if audio.channels == target_channels {
+        return Ok(audio.clone());
+    }
+    let frames = audio.samples.len() / src_ch;
+    let samples = match (audio.channels, target_channels) {
+        (2, 1) => {
+            let mut out = Vec::with_capacity(frames);
+            for frame in 0..frames {
+                let l = audio.samples[frame * 2];
+                let r = audio.samples[frame * 2 + 1];
+                let sample = match mode {
+                    ChannelMixMode::Left => l,
+                    ChannelMixMode::Right => r,
+                    ChannelMixMode::Average | ChannelMixMode::DualMono => {
+                        ((f64::from(l) + f64::from(r)) * 0.5) as f32
+                    }
+                };
+                out.push(sample);
+            }
+            out
+        }
+        (1, 2) => {
+            let mut out = Vec::with_capacity(frames * 2);
+            for &m in &audio.samples {
+                out.push(m);
+                out.push(m);
+            }
+            out
+        }
+        _ => return Err("UNSUPPORTED_CHANNELS".into()),
+    };
+    validate_meta(audio.rate, target_channels, samples.len() as u64)?;
+    Ok(Audio {
+        rate: audio.rate,
+        channels: target_channels,
+        samples,
+    })
+}
+
+pub fn encode_wav_bytes(audio: &Audio) -> Outcome<Vec<u8>> {
+    let mut buffer = Vec::new();
+    let spec = hound::WavSpec {
+        channels: audio.channels,
+        sample_rate: audio.rate,
+        bits_per_sample: 32,
+        sample_format: hound::SampleFormat::Float,
+    };
+    {
+        let mut writer = hound::WavWriter::new(std::io::Cursor::new(&mut buffer), spec)
+            .map_err(|_| "WRITE_FAILED")?;
+        for &s in &audio.samples {
+            writer.write_sample(s).map_err(|_| "WRITE_FAILED")?;
+        }
+        writer.finalize().map_err(|_| "WRITE_FAILED")?;
+    }
+    Ok(buffer)
+}
+
 pub fn write_wav(path: &Path, audio: &Audio) -> Outcome<()> {
     let file = File::options()
         .create_new(true)
@@ -607,4 +686,42 @@ pub fn build_with_toolchain(
     }
     // One immutable media file; report is returned to the caller, who chooses its report path.
     Ok(report)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn converts_between_stereo_and_mono_losslessly() {
+        let stereo = Audio {
+            rate: 48000,
+            channels: 2,
+            samples: vec![0.8, 0.2, -0.6, 0.2, 1.0, -1.0],
+        };
+        let avg = convert_channels(&stereo, 1, ChannelMixMode::Average).unwrap();
+        assert_eq!(avg.channels, 1);
+        assert_eq!(avg.samples.len(), 3);
+        assert!((avg.samples[0] - 0.5).abs() < 1e-6);
+        assert!((avg.samples[1] - -0.2).abs() < 1e-6);
+        assert!((avg.samples[2] - 0.0).abs() < 1e-6);
+
+        let left = convert_channels(&stereo, 1, ChannelMixMode::Left).unwrap();
+        assert_eq!(left.samples, vec![0.8, -0.6, 1.0]);
+        let right = convert_channels(&stereo, 1, ChannelMixMode::Right).unwrap();
+        assert_eq!(right.samples, vec![0.2, 0.2, -1.0]);
+
+        let back = convert_channels(&avg, 2, ChannelMixMode::DualMono).unwrap();
+        assert_eq!(back.channels, 2);
+        assert_eq!(back.samples.len(), 6);
+        assert!((back.samples[0] - 0.5).abs() < 1e-6);
+        assert!((back.samples[1] - 0.5).abs() < 1e-6);
+
+        let wav = encode_wav_bytes(&avg).unwrap();
+        let decoded = decode_lossless(&wav).unwrap();
+        assert_eq!(decoded.channels, 1);
+        assert_eq!(decoded.rate, 48000);
+        assert_eq!(decoded.samples.len(), 3);
+        assert!((decoded.samples[0] - 0.5).abs() < 1e-6);
+    }
 }

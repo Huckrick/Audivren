@@ -121,8 +121,9 @@ export class PreviewMixer {
     const now = this.context.currentTime;
     if (typeof parameter.cancelAndHoldAtTime === 'function') parameter.cancelAndHoldAtTime(now);
     else {
+      const current = parameter.value;
       parameter.cancelScheduledValues(now);
-      parameter.setValueAtTime(parameter.value, now);
+      parameter.setValueAtTime(current, now);
     }
     parameter.linearRampToValueAtTime(toLinear(db), now + Math.max(0, rampMs) / 1000);
   }

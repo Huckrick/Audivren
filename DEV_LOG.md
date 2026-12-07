@@ -677,3 +677,12 @@
 - Verification on macOS arm64. `pnpm lint`, `pnpm typecheck`, `pnpm test` (139 tests), `pnpm build:studio`, Rust format, locked Clippy, and locked Rust tests (25 tests) exited 0. Four focused Chrome tests passed with real Studio playback, exported three.js telemetry, Bank and Event edits, and the save-on-exit workflow. Locked Cargo metadata resolves the six Rust workspace packages to 0.2.1.
 - Remaining gates. Owner listening, physical Windows verification, and M0 sign-off remain pending. Live Web telemetry requires a shared origin. Desktop Studio imports exported snapshots.
 - Rollback. The v0.2.0 desktop packages and source tag remain available. No project format migration is required.
+
+## 2026-12-07 | WP05–WP06 / AAPI | Audivren Studio v0.2.2
+
+- Scope and acceptance. T02, T03, T05, T08, T12, T13 and T15. Review and package the owner's Audio workbench, Game Syncs and State Matrix, per-Asset spatial routing, channel conversion, Event Audition and Runtime changes. Refresh the English download information, notes and screenshots.
+- Contract. Optional Asset `spatial` flag in schema v1, with a 2D authoring default and legacy compiled emitter routing when the flag is absent. A matching Web SDK applies explicit 2D/3D values. [ADR 0015](docs/adr/0015-asset-spatial-routing.md)
+- Review fixes. Recheck the project and original source before applying a completed conversion. Compute and store peaks under the same project root. A regression test covers a concurrent source replacement. Apply Rust formatting.
+- Verification on macOS arm64. Lint, strict TypeScript, generated contracts, build, size, Rust format, locked Clippy and locked Rust tests exited 0. Passed 145 conformance, 28 Rust, 32 Chrome and 4 WebKit tests. The existing Godot headless PCM smoke passed all 17 assertions.
+- Dependencies and size. No dependency or license changes. Standard gzip 20,451 → 20,479 B. Standard with spatial and three.js adapter 23,705 → 23,724 B. The temporary engineering limits pass. The original release targets remain exceeded by 4,095 B and 2,220 B, respectively.
+- Remaining gates and rollback. Physical Windows and owner listening checks remain pending. Native Godot retains emitter-based routing. Previous source and packages remain available under v0.2.1. Keep the SDK with its matching build when rolling back.

@@ -397,3 +397,70 @@ fn preflight_uses_compiler_closure_resampling_and_reviewed_rights() {
         3
     );
 }
+
+#[test]
+fn unwired_loop_does_not_leak_feature_and_zero_db_state_groups_are_pruned() {
+    let temp = Temp::new();
+    let mut project = fixture(&temp.0);
+    // Clear existing loop markers on all assets so only an unwired event play has loop=true
+    for asset in project["assets"].as_array_mut().unwrap() {
+        asset["loop"] = Value::Null;
+    }
+    let state_uuid = "00000000-0000-4000-8000-000000000999";
+    project["params"].as_array_mut().unwrap().push(json!({
+        "uuid": state_uuid,
+        "name": "State_Test",
+        "type": "state",
+        "scope": "global",
+        "smoothingMs": 500,
+        "default": "A",
+        "values": ["A", "B"]
+    }));
+    // Inert 0 dB-only state group on sound 0 should be pruned; event 0 gets an unwired loop=true play + instance setGain with stale busId
+    project["sounds"][0]["stateOffsets"] = json!([
+        { "parameterId": state_uuid, "value": "B", "gainDb": 0.0 }
+    ]);
+    let first_sound = project["sounds"][0]["uuid"].clone();
+    project["events"][0]["actions"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!({
+            "op": "play",
+            "soundId": first_sound,
+            "loop": true,
+            "unwired": true
+        }));
+    project["events"][0]["actions"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!({
+            "op": "setGain",
+            "target": "instance",
+            "busId": "00000000-0000-4000-8000-999999999999",
+            "gainDb": -3.0,
+            "fadeMs": 20
+        }));
+
+    let built = compile(&temp.0, project).unwrap();
+    let manifest: Value = serde_json::from_slice(
+        &fs::read(temp.0.join(&built.relative_path).join("manifest.json")).unwrap(),
+    )
+    .unwrap();
+    let features: Vec<&str> = manifest["requiredFeatures"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(Value::as_str)
+        .collect();
+    assert!(!features.contains(&"loop"));
+    let compiled_sound = manifest["sounds"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|s| s.get("stateOffsets").is_some())
+        .unwrap();
+    assert!(compiled_sound["stateOffsets"]
+        .as_array()
+        .unwrap()
+        .is_empty());
+}

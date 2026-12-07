@@ -3,6 +3,7 @@ export interface ActionWire {
   op: string;
   after?: { index: number; on: 'start' | 'end' };
   unwired?: boolean;
+  delayMs?: number;
 }
 
 export function wireActions(actions: readonly ActionWire[]) {
@@ -27,20 +28,16 @@ export function wireActions(actions: readonly ActionWire[]) {
 
 export function planActions(actions: readonly ActionWire[]) {
   const { roots, detached, start, end } = wireActions(actions);
-  const eager = new Set<number>();
-  // Only plays reached without a State/RTPC action can be selected before post.
-  const queue = [...roots, ...detached];
-  const lazy = new Set(detached);
+  const eager = new Set<number>(), queue = [...roots, ...detached], lazy = new Set(detached);
+  const hasParam = actions.some((a) => !a.unwired && (a.op === 'setState' || a.op === 'setRTPC'));
   for (let cursor = 0; cursor < queue.length; cursor++) {
-    const index = queue[cursor]!,
-      op = actions[index]!.op;
-    const deferred = lazy.has(index) || op === 'setState' || op === 'setRTPC';
+    const index = queue[cursor]!, act = actions[index]!, op = act.op;
+    const deferred = lazy.has(index) || hasParam || op === 'delay' || !!act.delayMs;
     if (op === 'play' && !deferred) eager.add(index);
-    for (const children of [start[index]!, end[index]!])
-      for (const child of children) {
-        if (deferred) lazy.add(child);
-        queue.push(child);
-      }
+    for (const child of [...start[index]!, ...end[index]!]) {
+      if (deferred) lazy.add(child);
+      queue.push(child);
+    }
   }
   if (queue.length !== actions.length) throw new RangeError();
   return { roots, start, end, eager };

@@ -4,7 +4,7 @@ import type { Translate } from './localization.js';
 export function objectKindLabel(t: Translate, kind: Kind): string {
   const labels = {
     assets: t('音频源', 'Audio'),
-    sounds: t('层次容器', 'Hierarchy'),
+    sounds: t('音频源', 'Audio'),
     events: t('事件', 'Events'),
     params: t('游戏同步', 'Syncs'),
     buses: t('混音', 'Mixer'),

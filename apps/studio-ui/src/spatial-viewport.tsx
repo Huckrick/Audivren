@@ -12,14 +12,21 @@ export interface SpatialViewportHandle {
 export const SpatialViewport3D = forwardRef<SpatialViewportHandle, {
   snapshot: SceneSnapshot;
   emptyHint?: string;
+  bottomHint?: string;
   onSelectEmitter?: (id: number | string) => void;
+  onDragObject?: (target: 'emitter' | 'listener', position: readonly [number, number, number]) => void;
+  onGroundClick?: (xz: readonly [number, number]) => void;
   t: Translate;
-}>(function SpatialViewport3D({ snapshot, emptyHint, onSelectEmitter, t }, ref) {
+}>(function SpatialViewport3D({ snapshot, emptyHint, bottomHint, onSelectEmitter, onDragObject, onGroundClick, t }, ref) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<SpatialViewport | null>(null);
   const selectRef = useRef(onSelectEmitter);
   selectRef.current = onSelectEmitter;
+  const dragRef = useRef(onDragObject);
+  dragRef.current = onDragObject;
+  const groundRef = useRef(onGroundClick);
+  groundRef.current = onGroundClick;
   const [webglReady, setWebglReady] = useState(true);
 
   useEffect(() => {
@@ -28,6 +35,8 @@ export const SpatialViewport3D = forwardRef<SpatialViewportHandle, {
     const viewport = createSpatialViewport(canvas, {
       labelOverlay: overlayRef.current,
       onSelectEmitter: (id) => selectRef.current?.(id),
+      ...(dragRef.current ? { onDragObject: (target, pos) => dragRef.current?.(target, pos) } : {}),
+      ...(groundRef.current ? { onGroundClick: (xz) => groundRef.current?.(xz) } : {}),
     });
     viewportRef.current = viewport;
     setWebglReady(viewport.webgl);
@@ -70,7 +79,7 @@ export const SpatialViewport3D = forwardRef<SpatialViewportHandle, {
         </div>
       </div>
       <div className="vp3d-hud-bottom">
-        <span>{t('左键拖动旋转 · 滚轮缩放 · 右键平移', 'Drag to orbit · Scroll to zoom · Right-drag to pan')}</span>
+        <span>{bottomHint ?? t('左键拖动旋转 · 滚轮缩放 · 右键平移', 'Drag to orbit · Scroll to zoom · Right-drag to pan')}</span>
         <span className="mono">{snapshot.scale} m</span>
       </div>
       {!webglReady && (

@@ -680,6 +680,10 @@ impl<'de> ::serde::Deserialize<'de> for AuthoringActionVariant4Value {
 #[doc = "      \"type\": \"string\","]
 #[doc = "      \"pattern\": \"^[0-9a-f]{64}$\""]
 #[doc = "    },"]
+#[doc = "    \"spatial\": {"]
+#[doc = "      \"default\": false,"]
+#[doc = "      \"type\": \"boolean\""]
+#[doc = "    },"]
 #[doc = "    \"trimDb\": {"]
 #[doc = "      \"type\": \"number\","]
 #[doc = "      \"maximum\": 24.0,"]
@@ -713,6 +717,8 @@ pub struct AuthoringAsset {
     pub sample_rate_hz: i64,
     #[serde(rename = "sourceHash")]
     pub source_hash: AuthoringAssetSourceHash,
+    #[serde(default)]
+    pub spatial: bool,
     #[serde(rename = "trimDb")]
     pub trim_db: f64,
     pub uuid: ::uuid::Uuid,

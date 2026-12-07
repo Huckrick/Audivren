@@ -37,6 +37,7 @@ export interface BuildOutput {
 }
 export interface Job { id: string; status: 'running' | 'succeeded' | 'failed' | 'cancelled'; stage: string; completed: number; total: number; revision: number; result: BuildOutput | null; error: string | null }
 export interface Peaks { sourceHash: string; frames: number; sampleRateHz: number; channels: [number, number][][]; bins: number }
+export interface ConvertedChannels { path: string; sourceHash: string; channels: number; sampleRateHz: number; frames: number }
 export interface Imported { asset: Asset; probe: { samplePeak: number; rms: number; durationSec: number } }
 const token = document.querySelector<HTMLMetaElement>('meta[name="audivren-session"]')?.content ?? '';
 async function response<T>(r: Response): Promise<T> { const result = await r.json() as { ok: boolean; value: T; error?: { code: string } }; if (!result.ok) throw new Error(result.error?.code ?? 'HOST_FAILED'); return result.value; }

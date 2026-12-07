@@ -22,10 +22,10 @@
     },
     {
       "name": "runtime-core",
-      "rawBytes": 116061,
-      "minifiedBytes": 69676,
-      "gzipBytes": 21645,
-      "brotliBytes": 19329,
+      "rawBytes": 115840,
+      "minifiedBytes": 69508,
+      "gzipBytes": 21745,
+      "brotliBytes": 19405,
       "inputs": [
         "packages/runtime-core/src/result.ts",
         "packages/runtime-core/src/session.ts",
@@ -68,10 +68,10 @@
     },
     {
       "name": "host-web",
-      "rawBytes": 8213,
-      "minifiedBytes": 4342,
-      "gzipBytes": 1982,
-      "brotliBytes": 1754,
+      "rawBytes": 11541,
+      "minifiedBytes": 6296,
+      "gzipBytes": 2725,
+      "brotliBytes": 2437,
       "inputs": [
         "packages/host-web/src/asset-url.ts",
         "packages/host-web/src/fetch-assets.ts",
@@ -79,6 +79,7 @@
         "packages/host-web/src/documents.ts",
         "packages/host-web/src/lifecycle.ts",
         "packages/host-web/src/telemetry.ts",
+        "packages/host-web/src/spatial-capture.ts",
         "packages/host-web/src/index.ts"
       ],
       "imports": [],
@@ -119,6 +120,7 @@
         "packages/host-web/src/documents.ts",
         "packages/host-web/src/lifecycle.ts",
         "packages/host-web/src/telemetry.ts",
+        "packages/host-web/src/spatial-capture.ts",
         "packages/host-web/src/index.ts",
         "packages/runtime-web/src/assemble.ts",
         "packages/runtime-web/src/index.ts"
@@ -132,8 +134,8 @@
       "name": "spatial",
       "rawBytes": 53627,
       "minifiedBytes": 29829,
-      "gzipBytes": 9379,
-      "brotliBytes": 8554,
+      "gzipBytes": 9384,
+      "brotliBytes": 8551,
       "inputs": [
         "packages/backend-web/src/gain.ts",
         "packages/backend-web/src/spatial.ts",
@@ -162,6 +164,7 @@
         "packages/host-web/src/documents.ts",
         "packages/host-web/src/lifecycle.ts",
         "packages/host-web/src/telemetry.ts",
+        "packages/host-web/src/spatial-capture.ts",
         "packages/host-web/src/index.ts",
         "packages/runtime-web/src/assemble.ts",
         "packages/runtime-web/src/attach-spatial.ts",
@@ -176,7 +179,7 @@
       "name": "managed",
       "rawBytes": 66998,
       "minifiedBytes": 38304,
-      "gzipBytes": 12342,
+      "gzipBytes": 12341,
       "brotliBytes": 11245,
       "inputs": [
         "packages/runtime-core/src/result.ts",
@@ -205,6 +208,7 @@
         "packages/host-web/src/documents.ts",
         "packages/host-web/src/lifecycle.ts",
         "packages/host-web/src/telemetry.ts",
+        "packages/host-web/src/spatial-capture.ts",
         "packages/host-web/src/index.ts",
         "packages/runtime-web/src/managed.ts"
       ],
@@ -215,10 +219,10 @@
     },
     {
       "name": "standard",
-      "rawBytes": 109924,
-      "minifiedBytes": 62048,
-      "gzipBytes": 20451,
-      "brotliBytes": 18507,
+      "rawBytes": 109272,
+      "minifiedBytes": 61646,
+      "gzipBytes": 20479,
+      "brotliBytes": 18547,
       "inputs": [
         "packages/runtime-core/src/result.ts",
         "packages/runtime-core/src/session.ts",
@@ -247,6 +251,7 @@
         "packages/host-web/src/documents.ts",
         "packages/host-web/src/lifecycle.ts",
         "packages/host-web/src/telemetry.ts",
+        "packages/host-web/src/spatial-capture.ts",
         "packages/host-web/src/index.ts",
         "packages/runtime-web/src/standard.ts"
       ],
@@ -257,10 +262,10 @@
     },
     {
       "name": "standard-spatial",
-      "rawBytes": 124429,
-      "minifiedBytes": 70324,
-      "gzipBytes": 22864,
-      "brotliBytes": 20517,
+      "rawBytes": 123777,
+      "minifiedBytes": 69924,
+      "gzipBytes": 22883,
+      "brotliBytes": 20586,
       "inputs": [
         "packages/runtime-core/src/result.ts",
         "packages/runtime-core/src/session.ts",
@@ -290,6 +295,7 @@
         "packages/host-web/src/documents.ts",
         "packages/host-web/src/lifecycle.ts",
         "packages/host-web/src/telemetry.ts",
+        "packages/host-web/src/spatial-capture.ts",
         "packages/host-web/src/index.ts",
         "packages/runtime-web/src/standard.ts",
         "packages/runtime-web/src/attach-spatial.ts",
@@ -302,10 +308,10 @@
     },
     {
       "name": "standard-media",
-      "rawBytes": 150852,
-      "minifiedBytes": 87737,
-      "gzipBytes": 27362,
-      "brotliBytes": 24284,
+      "rawBytes": 150631,
+      "minifiedBytes": 87574,
+      "gzipBytes": 27461,
+      "brotliBytes": 24381,
       "inputs": [
         "packages/runtime-core/src/result.ts",
         "packages/runtime-core/src/session.ts",
@@ -332,6 +338,7 @@
         "packages/host-web/src/documents.ts",
         "packages/host-web/src/lifecycle.ts",
         "packages/host-web/src/telemetry.ts",
+        "packages/host-web/src/spatial-capture.ts",
         "packages/host-web/src/index.ts",
         "packages/backend-web/src/web-audio.ts",
         "packages/backend-web/src/index.ts",
@@ -346,10 +353,10 @@
     },
     {
       "name": "standard-spatial-media",
-      "rawBytes": 167221,
-      "minifiedBytes": 97056,
-      "gzipBytes": 30086,
-      "brotliBytes": 26561,
+      "rawBytes": 167000,
+      "minifiedBytes": 96893,
+      "gzipBytes": 30196,
+      "brotliBytes": 26671,
       "inputs": [
         "packages/runtime-core/src/result.ts",
         "packages/runtime-core/src/session.ts",
@@ -377,6 +384,7 @@
         "packages/host-web/src/documents.ts",
         "packages/host-web/src/lifecycle.ts",
         "packages/host-web/src/telemetry.ts",
+        "packages/host-web/src/spatial-capture.ts",
         "packages/host-web/src/index.ts",
         "packages/backend-web/src/web-audio.ts",
         "packages/backend-web/src/index.ts",
@@ -395,8 +403,8 @@
       "name": "music",
       "rawBytes": 47141,
       "minifiedBytes": 26912,
-      "gzipBytes": 8681,
-      "brotliBytes": 7907,
+      "gzipBytes": 8680,
+      "brotliBytes": 7905,
       "inputs": [
         "packages/runtime-core/src/result.ts",
         "packages/runtime-core/src/session.ts",
@@ -425,6 +433,7 @@
         "packages/host-web/src/documents.ts",
         "packages/host-web/src/lifecycle.ts",
         "packages/host-web/src/telemetry.ts",
+        "packages/host-web/src/spatial-capture.ts",
         "packages/host-web/src/index.ts",
         "packages/runtime-web/src/music.ts"
       ],
@@ -448,7 +457,7 @@
       ]
     }
   ],
-  "optionalMusicGzipBytes": 8681,
+  "optionalMusicGzipBytes": 8680,
   "budgets": {
     "microGzipBytes": 8192,
     "standardGzipBytes": 20480,
@@ -461,10 +470,10 @@
     "ownerDecision": "允许临时预算，继续 WP06",
     "approvedOn": "2026-11-30",
     "microMeasured": 6793,
-    "managedMeasured": 12342,
-    "standardMeasured": 20451,
-    "standardSpatialWithAdapterMeasured": 23705,
-    "spatialIncrementMeasured": 2413,
+    "managedMeasured": 12341,
+    "standardMeasured": 20479,
+    "standardSpatialWithAdapterMeasured": 23724,
+    "spatialIncrementMeasured": 2404,
     "adapterMeasured": 841,
     "passed": true
   },
@@ -473,22 +482,22 @@
   "wasmBytes": 0,
   "desktopShell": "Independent desktop package, excluded from Web entry sizes",
   "originalReleaseGoals": {
-    "standardExcessBytes": 4067,
-    "standardSpatialWithAdapterExcessBytes": 2201,
+    "standardExcessBytes": 4095,
+    "standardSpatialWithAdapterExcessBytes": 2220,
     "passed": false
   },
   "optionalMediaEntries": [
     {
       "name": "standard-media",
-      "gzipBytes": 27362
+      "gzipBytes": 27461
     },
     {
       "name": "standard-spatial-media",
-      "gzipBytes": 30086
+      "gzipBytes": 30196
     },
     {
       "name": "music",
-      "gzipBytes": 8681
+      "gzipBytes": 8680
     }
   ]
 }

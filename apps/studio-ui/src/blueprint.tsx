@@ -125,6 +125,7 @@ function BpNumberInput({
   max,
   step = 1,
   ariaLabel,
+  disabled,
   onCommit,
 }: {
   value: number;
@@ -132,6 +133,7 @@ function BpNumberInput({
   max: number;
   step?: number;
   ariaLabel?: string;
+  disabled?: boolean;
   onCommit: (next: number) => void;
 }) {
   const [text, setText] = useState(String(value));
@@ -157,6 +159,7 @@ function BpNumberInput({
       min={min}
       max={max}
       step={step}
+      disabled={disabled}
       aria-label={ariaLabel}
       value={text}
       onChange={(e) => {
@@ -192,6 +195,7 @@ export function UeEventBlueprint({
   onChangeActionType,
   onDeleteAction,
   onOpenMenu,
+  onWireSelectionChange,
 }: {
   event: Event;
   project: Project;
@@ -201,7 +205,7 @@ export function UeEventBlueprint({
   t: Translate;
   onEdit: (label: string, apply: (p: Project) => void) => void;
   onSelectObject: (kind: Kind, uuid: string) => void;
-  onDropObject: (kind: Kind, uuid: string) => number | null;
+  onDropObject: (kind: Kind, uuid: string, stateValue?: string) => number | null;
   onRewireSound: (actionIndex: number, targetSoundId: string) => void;
   onRewireTrigger: (targetIndex: number, source: TriggerSource) => void;
   onDisconnectOutput: (source: OutPinSource) => void;
@@ -209,6 +213,7 @@ export function UeEventBlueprint({
   onChangeActionType: (actionIndex: number, nextMode: BlueprintActionMode) => void;
   onDeleteAction: (index: number) => void;
   onOpenMenu: (x: number, y: number, items: MenuItem[]) => void;
+  onWireSelectionChange?: (wireTargetIdx: number | null) => void;
 }) {
   const viewportRef = useRef<HTMLDivElement>(null);
 
@@ -328,6 +333,10 @@ export function UeEventBlueprint({
     setHoveredWire(null);
   }, [event.uuid]);
 
+  useEffect(() => {
+    onWireSelectionChange?.(selectedWire);
+  }, [selectedWire, onWireSelectionChange]);
+
   const persistPositions = (next: Record<string, Vec2>) => {
     setCustomPos(next);
     try {
@@ -335,6 +344,23 @@ export function UeEventBlueprint({
     } catch {
       /* ignore */
     }
+  };
+
+  const deleteActionAndRemap = (removeIdx: number) => {
+    const remapped: Record<string, Vec2> = {};
+    for (const [k, pos] of Object.entries(customPos)) {
+      if (!k.startsWith('action:')) {
+        remapped[k] = pos;
+        continue;
+      }
+      const n = Number(k.slice('action:'.length));
+      if (!Number.isInteger(n) || n === removeIdx) continue;
+      remapped[`action:${n > removeIdx ? n - 1 : n}`] = pos;
+    }
+    persistPositions(remapped);
+    setSelectedWire((prev) => (prev === null ? null : prev === removeIdx ? null : prev > removeIdx ? prev - 1 : prev));
+    onDeleteAction(removeIdx);
+    onSelectNode(null);
   };
 
   const mediaEvent = isMediaEvent(project, event);
@@ -662,8 +688,7 @@ export function UeEventBlueprint({
       if (selectedWire !== null) {
         disconnectNode(selectedWire);
       } else if (selectedNode !== null && event.actions.length > 1) {
-        onDeleteAction(selectedNode);
-        onSelectNode(null);
+        deleteActionAndRemap(selectedNode);
       }
     }
   };
@@ -822,10 +847,10 @@ export function UeEventBlueprint({
       onDrop={(e) => {
         setDragOver(false);
         const payload = readObjectDrag(e);
-        if (payload && (payload.kind === 'sounds' || payload.kind === 'assets')) {
+        if (payload && (payload.kind === 'sounds' || payload.kind === 'assets' || payload.kind === 'params')) {
           e.preventDefault();
           const dropPos = clientToGraph(e.clientX, e.clientY);
-          const createdIdx = onDropObject(payload.kind, payload.uuid);
+          const createdIdx = onDropObject(payload.kind, payload.uuid, payload.stateValue);
           if (createdIdx !== null) {
             persistPositions({
               ...customPos,
@@ -1138,8 +1163,7 @@ export function UeEventBlueprint({
                     danger: true,
                     disabled: event.actions.length <= 1,
                     onSelect: () => {
-                      onDeleteAction(idx);
-                      onSelectNode(null);
+                      deleteActionAndRemap(idx);
                     },
                   },
                 ]);
@@ -1332,6 +1356,7 @@ export function UeEventBlueprint({
                           min={0}
                           max={60000}
                           step={10}
+                          disabled={mediaEvent}
                           ariaLabel={`Play ${idx + 1} delay`}
                           value={delayValue}
                           onCommit={(v) =>
@@ -1715,6 +1740,30 @@ export function UeEventBlueprint({
           onClick={() => spawnAt('setGainBus', { from: 'none' })}
         >
           <IconVolume size={11} /> {t('+ 音量', '+ Vol')}
+        </button>
+        <button
+          className="btn compact"
+          disabled={mediaEvent || stateParams.length === 0}
+          title={
+            stateParams.length === 0
+              ? t('请先在游戏同步中创建一个 State 状态组', 'Create a State Group in Game Syncs first')
+              : t('添加未连接的 Set State 节点（切换全局状态）', 'Add unwired Set State node')
+          }
+          onClick={() => spawnAt('setState', { from: 'none' })}
+        >
+          <IconBolt size={10} /> {t('+ 状态', '+ State')}
+        </button>
+        <button
+          className="btn compact"
+          disabled={mediaEvent || rtpcParams.length === 0}
+          title={
+            rtpcParams.length === 0
+              ? t('请先在游戏同步中创建一个 RTPC 参数', 'Create an RTPC parameter in Game Syncs first')
+              : t('添加未连接的 Set RTPC 节点', 'Add unwired Set RTPC node')
+          }
+          onClick={() => spawnAt('setRTPC', { from: 'none' })}
+        >
+          <IconSliders size={10} /> {t('+ RTPC', '+ RTPC')}
         </button>
         <button
           className="btn compact"

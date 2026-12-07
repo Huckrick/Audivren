@@ -377,14 +377,24 @@ fn map_entity(value: &Value, ids: &BTreeMap<String, u32>) -> Outcome<Value> {
         }
     }
     if let Some(offsets) = object.get_mut("stateOffsets").and_then(Value::as_array_mut) {
-        for offset in offsets {
-            let source = offset.clone();
-            *offset = json!({
-                "parameterId": id(ids, &source["parameterId"])?,
-                "value": source["value"],
-                "gainDb": source["gainDb"]
-            });
+        let mut active_groups = BTreeSet::new();
+        for offset in offsets.iter() {
+            if offset["gainDb"].as_f64().unwrap_or(0.0) != 0.0 {
+                active_groups.insert(text(&offset["parameterId"]).to_string());
+            }
         }
+        let mut mapped = Vec::with_capacity(offsets.len());
+        for offset in offsets.iter() {
+            if !active_groups.contains(text(&offset["parameterId"])) {
+                continue;
+            }
+            mapped.push(json!({
+                "parameterId": id(ids, &offset["parameterId"])?,
+                "value": offset["value"],
+                "gainDb": offset["gainDb"]
+            }));
+        }
+        *offsets = mapped;
     }
     if let Some(actions) = object.get_mut("actions").and_then(Value::as_array_mut) {
         let kept = reachable_action_indices(actions);
@@ -401,8 +411,10 @@ fn map_entity(value: &Value, ids: &BTreeMap<String, u32>) -> Outcome<Value> {
                 "stopSelf" => json!({"op":"stopSelf","fadeMs":source["fadeMs"]}),
                 "setGain" => {
                     let mut obj = json!({"op":"setGain","target":source["target"],"gainDb":source["gainDb"],"fadeMs":source["fadeMs"]});
-                    if let Some(bus) = source.get("busId").filter(|v| !v.is_null()) {
-                        obj["busId"] = json!(id(ids, bus)?);
+                    if source["target"] == "bus" {
+                        if let Some(bus) = source.get("busId").filter(|v| !v.is_null()) {
+                            obj["busId"] = json!(id(ids, bus)?);
+                        }
                     }
                     obj
                 }
@@ -679,7 +691,8 @@ impl CompilerHost<'_> {
                 files::bytes(&stage.0.join(&url), &target)?;
             }
             let runtime_id = id(&ids, &asset["uuid"])?;
-            runtime_assets.push(json!({"id":runtime_id,"targetHash":r["targetHash"],"channels":asset["channels"],"frames":asset["frames"],"sampleRateHz":asset["sampleRateHz"],"loop":asset["loop"],"trimDb":asset["trimDb"],"loadPolicy":asset["loadPolicy"],"playbackMode":asset["playbackMode"],"variants":[{"url":url,"mime":r["mime"],"bytes":r["targetBytes"],"codec":codec}]}));
+            let is_spatial = asset["spatial"] == true;
+            runtime_assets.push(json!({"id":runtime_id,"targetHash":r["targetHash"],"channels":asset["channels"],"frames":asset["frames"],"sampleRateHz":asset["sampleRateHz"],"loop":asset["loop"],"trimDb":asset["trimDb"],"spatial":is_spatial,"loadPolicy":asset["loadPolicy"],"playbackMode":asset["playbackMode"],"variants":[{"url":url,"mime":r["mime"],"bytes":r["targetBytes"],"codec":codec}]}));
             media_reports.push(json!({"id":runtime_id,"codec":codec,"targetHash":r["targetHash"],"bytes":r["targetBytes"],"sourcePcm":r["sourcePcm"],"levelDeltaDb":r["levelDeltaDb"],"qc":r["qc"],"licenseRef":asset["licenseRef"]}));
         }
         let mut features: BTreeSet<String> =
@@ -710,14 +723,15 @@ impl CompilerHost<'_> {
                 map_entity(s, &ids)
             })
             .collect::<Outcome<_>>()?;
+        let runtime_events: Vec<_> = array(&project, "events")
+            .iter()
+            .filter(|e| all_events.contains(text(&e["uuid"])))
+            .map(|e| map_entity(e, &ids))
+            .collect::<Outcome<_>>()?;
         for p in array(&project, "params") {
             features.insert(text(&p["type"]).into());
         }
-        for entity in runtime_sounds.iter().chain(
-            array(&project, "events")
-                .iter()
-                .filter(|e| all_events.contains(text(&e["uuid"]))),
-        ) {
+        for entity in runtime_sounds.iter().chain(runtime_events.iter()) {
             for binding in array(entity, "bindings") {
                 features.insert("rtpc".into());
                 if binding["target"] == "filter" {
@@ -731,7 +745,7 @@ impl CompilerHost<'_> {
                 features.insert("loop".into());
             }
         }
-        let mut manifest = json!({"schemaVersion":1,"runtimeRange":">=0.1.0 <0.2.0","buildId":"pending","requiredFeatures":features,"idMapVersion":1,"mediaVariants":runtime_assets.iter().map(|a|text(&a["variants"][0]["mime"]).to_string()).collect::<BTreeSet<_>>(),"assets":sorted(runtime_assets),"sounds":sorted(runtime_sounds),"events":sorted(array(&project,"events").iter().filter(|e|all_events.contains(text(&e["uuid"]))).map(|e|map_entity(e,&ids)).collect::<Outcome<_>>()?),"params":sorted(array(&project,"params").iter().map(|p|map_entity(p,&ids)).collect::<Outcome<_>>()?),"buses":sorted(array(&project,"buses").iter().map(|b|map_entity(b,&ids)).collect::<Outcome<_>>()?),"banks":[]});
+        let mut manifest = json!({"schemaVersion":1,"runtimeRange":">=0.1.0 <0.2.0","buildId":"pending","requiredFeatures":features,"idMapVersion":1,"mediaVariants":runtime_assets.iter().map(|a|text(&a["variants"][0]["mime"]).to_string()).collect::<BTreeSet<_>>(),"assets":sorted(runtime_assets),"sounds":sorted(runtime_sounds),"events":sorted(runtime_events),"params":sorted(array(&project,"params").iter().map(|p|map_entity(p,&ids)).collect::<Outcome<_>>()?),"buses":sorted(array(&project,"buses").iter().map(|b|map_entity(b,&ids)).collect::<Outcome<_>>()?),"banks":[]});
         let site_identity: BTreeMap<_, _> = self
             .site_files
             .iter()

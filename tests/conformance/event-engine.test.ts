@@ -553,3 +553,111 @@ it('executes a protocol-limit chain without depending on the JS call-stack limit
   expect(s.engine.inspect().instances).toBe(0);
   await s.dispose();
 });
+
+it('routes spatial: true assets to emitterId while keeping spatial: false assets strictly 2D and rejecting spatial media assets', async () => {
+  const s = await setup((m) => {
+    m.assets.find((a) => a.id === 101)!.spatial = false;
+    m.assets.find((a) => a.id === 102)!.spatial = true;
+    delete m.assets.find((a) => a.id === 103)!.spatial;
+  });
+  const ok = { ok: true as const, value: undefined };
+  (s.backend as { spatialControl?: unknown }).spatialControl = {
+    setListener: () => ok,
+    setEmitterPose: () => ok,
+    setEmitterConfig: () => ok,
+    destroyEmitter: () => ok,
+  };
+  const h2d = unwrap(s.engine.postEvent(301, { emitterId: 77 }));
+  expect(s.starts().at(-1)!.spec.emitterId).toBeUndefined();
+  unwrap(h2d.stop(0));
+  s.step(0);
+
+  const h3d = unwrap(s.engine.postEvent(302, { emitterId: 77 }));
+  expect(s.starts().at(-1)!.spec.emitterId).toBe(77);
+  unwrap(h3d.stop(0));
+  s.step(0);
+
+  // Backward compatibility: legacy compiled manifests omitting `spatial` still honor emitterId
+  const hLegacy = unwrap(s.engine.postEvent(303, { emitterId: 77 }));
+  expect(s.starts().at(-1)!.spec.emitterId).toBe(77);
+  unwrap(hLegacy.stop(0));
+  s.step(0);
+
+  // Media streaming assets are strictly 2D-only
+  const badMedia = fixture();
+  badMedia.manifest.assets[0]!.playbackMode = 'media';
+  badMedia.manifest.assets[0]!.spatial = true;
+  expect(() => validateRuntimeProgram(badMedia.manifest, badMedia.banks, true)).toThrow();
+
+  await s.dispose();
+});
+
+it('evaluates parallel/delayed setState+Switch lazily, preserves suspended setState, and isolates smoothingMs per modulator', async () => {
+  const s = await setup((m) => {
+    m.params[0]!.smoothingMs = 2500; // State 501 = 2500ms slow transition
+    m.params[2]!.smoothingMs = 20;   // RTPC 503 = 20ms fast drag
+    m.sounds[0]!.stateOffsets = [{ parameterId: 501, value: 'busy', gainDb: -9 }];
+    m.sounds[0]!.bindings = [{ parameterId: 503, target: 'gain' }];
+    m.events.push(
+      {
+        id: 350,
+        uniqueName: 'sfx.parallel_state_switch',
+        busId: 2,
+        priority: 50,
+        maxInstances: 4,
+        cooldownMs: 0,
+        actions: [
+          { op: 'setState', parameterId: 501, value: 'busy' },
+          { op: 'play', soundId: 208 },
+        ],
+      },
+      {
+        id: 351,
+        uniqueName: 'sfx.delayed_switch',
+        busId: 2,
+        priority: 50,
+        maxInstances: 4,
+        cooldownMs: 0,
+        actions: [{ op: 'play', soundId: 208, delayMs: 50 }],
+      },
+    );
+  });
+
+  // 1. Parallel sibling roots [setState('busy'), play(Switch 208)] select 'busy' branch (asset 102)
+  const hPar = unwrap(s.engine.postEvent(350));
+  expect(s.starts().at(-1)!.spec.assetId).toBe(102);
+  unwrap(hPar.stop(0));
+  s.step(0);
+
+  // 2. Delayed play(Switch 208, delayMs: 50) picks up state changes occurring during the delay
+  unwrap(s.engine.setState(501, 'calm'));
+  const hDel = unwrap(s.engine.postEvent(351));
+  s.step(20);
+  unwrap(s.engine.setState(501, 'busy'));
+  s.step(30);
+  expect(s.starts().at(-1)!.spec.assetId).toBe(102);
+  unwrap(hDel.stop(0));
+  s.step(0);
+
+  // 3. Per-modulator smoothingMs isolation: RTPC 503 change uses 20ms (NOT State 501's 2500ms!)
+  unwrap(s.engine.setState(501, 'calm'));
+  const hMix = unwrap(s.engine.postEvent(301));
+  unwrap(s.engine.setRTPC(503, 50));
+  s.step(40);
+  const rtpcCmd = s.backend.commands.filter((c) => c.op === 'setVoiceGain').at(-1)!;
+  expect(rtpcCmd.args[1]).toBeCloseTo(-6, 4);
+  expect(rtpcCmd.args[3]).toBe(20);
+
+  // 4. setState while suspended is queued and flushed smoothly (2500ms) upon resume
+  s.clock.suspend();
+  unwrap(s.engine.setState(501, 'busy'));
+  s.clock.resume();
+  s.step(60);
+  const stateCmd = s.backend.commands.filter((c) => c.op === 'setVoiceGain').at(-1)!;
+  expect(stateCmd.args[1]).toBeCloseTo(-15, 4);
+  expect(stateCmd.args[3]).toBe(2500);
+
+  unwrap(hMix.stop(0));
+  s.step(0);
+  await s.dispose();
+});

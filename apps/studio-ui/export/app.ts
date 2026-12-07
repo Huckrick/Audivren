@@ -71,7 +71,38 @@ let runtime: SpatialMediaAudioRuntime | undefined;
 let context: AudioContext | undefined;
 let emitterId: number | undefined;
 let lease: PreparationHandle | undefined;
-let handle: StandardEventHandle | undefined;
+const activeHandles = new Set<StandardEventHandle>();
+let mediaHandle: StandardEventHandle | undefined;
+
+function eventTraits(eventName: string): { hasSpatial: boolean; isMedia: boolean } {
+  const ev = manifest?.events.find((e) => e.uniqueName === eventName);
+  if (!manifest || !ev) return { hasSpatial: false, isMedia: false };
+  const soundMap = new Map(manifest.sounds.map((s) => [s.id, s]));
+  const assetMap = new Map(manifest.assets.map((a) => [a.id, a]));
+  const seen = new Set<number>();
+  let hasSpatial = false;
+  let isMedia = false;
+  const walk = (sid: number) => {
+    if (seen.has(sid)) return;
+    seen.add(sid);
+    const s = soundMap.get(sid);
+    if (!s) return;
+    if (s.type === 'single') {
+      const a = assetMap.get(s.assetId);
+      if (!a) return;
+      if (a.playbackMode === 'media') isMedia = true;
+      else if (a.spatial !== false) hasSpatial = true;
+    } else if (s.type === 'switch') {
+      for (const b of s.branches) walk(b.soundId);
+    } else {
+      for (const c of s.children) walk(c);
+    }
+  };
+  for (const act of ev.actions) {
+    if (act.op === 'play') walk(act.soundId);
+  }
+  return { hasSpatial, isMedia };
+}
 let adapter: ReturnType<typeof createThreeAdapter> | undefined;
 let tracker: ReturnType<typeof createSpatialTracker> | undefined;
 const session = globalThis.crypto?.randomUUID?.() ?? `preview-${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -160,11 +191,25 @@ unlockBtn.addEventListener('click', () => {
       }
       const eventName = eventSelect.value;
       if (!eventName) throw new Error('NO_EVENT');
+      const traits = eventTraits(eventName);
+      if (traits.isMedia && mediaHandle) {
+        mediaHandle.stop(0);
+        activeHandles.delete(mediaHandle);
+        mediaHandle = undefined;
+      }
       lease?.release();
       const cancel = new CancellationSource();
       lease = unwrap(await runtime.prepareEvent(eventName, cancel.token));
-      handle = unwrap(runtime.postEvent(eventName, spatialToggle.checked && emitterId !== undefined ? { emitterId } : {}));
-      telemetry.emitEvent('voice', 'POST_EVENT', `${eventName}${spatialToggle.checked ? ' (3D)' : ''}`, context?.currentTime ?? 0);
+      const use3d = spatialToggle.checked && traits.hasSpatial && emitterId !== undefined;
+      const posted = unwrap(runtime.postEvent(eventName, use3d ? { emitterId } : {}));
+      for (const h of [...activeHandles]) {
+        if (h.state() === 'Ended' || h.state() === 'Failed' || h.state() === 'Cancelled') activeHandles.delete(h);
+      }
+      if (posted.state() !== 'Ended') {
+        activeHandles.add(posted);
+        if (traits.isMedia) mediaHandle = posted;
+      }
+      telemetry.emitEvent('voice', 'POST_EVENT', `${eventName}${use3d ? ' (3D)' : ''}`, context?.currentTime ?? 0);
       statusEl.textContent = `Playing ${eventName}`;
     } catch (e) {
       statusEl.textContent = e instanceof Error ? e.message : String(e);
@@ -176,8 +221,10 @@ unlockBtn.addEventListener('click', () => {
 });
 
 stopBtn.addEventListener('click', () => {
-  if (handle) {
-    handle.stop(50);
+  if (activeHandles.size > 0) {
+    for (const h of activeHandles) h.stop(50);
+    activeHandles.clear();
+    mediaHandle = undefined;
     statusEl.textContent = 'Stopped';
   }
 });
@@ -195,7 +242,8 @@ async function releaseAll() {
   runtime = undefined;
   context = undefined;
   emitterId = undefined;
-  handle = undefined;
+  activeHandles.clear();
+  mediaHandle = undefined;
 }
 
 disposeBtn.addEventListener('click', () => {

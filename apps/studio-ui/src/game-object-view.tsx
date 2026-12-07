@@ -302,7 +302,7 @@ export function GameObjectView({ previewUrl, t }: { previewUrl?: string; t: Tran
                       onClick={() => setEmitterId(emitter.id)}
                       onDoubleClick={() => viewportRef.current?.focus(emitter.position)}
                       onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setEmitterId(emitter.id); }
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setEmitterId(emitter.id); }
                       }}
                     >
                       <circle className="spatial-source" cx={x} cy={y} r={isSel ? 7 : 5} />
@@ -441,7 +441,7 @@ export function GameObjectView({ previewUrl, t }: { previewUrl?: string; t: Tran
                         onClick={() => setEmitterId(em.id)}
                         onDoubleClick={() => viewportRef.current?.focus(em.position)}
                         onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setEmitterId(em.id); }
+                          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setEmitterId(em.id); }
                         }}
                       >
                         <div className="gop-row-main">

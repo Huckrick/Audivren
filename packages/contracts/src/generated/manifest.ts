@@ -293,6 +293,7 @@ export interface RuntimeAsset {
    */
   variants: [MediaVariant, ...MediaVariant[]];
   trimDb?: number;
+  spatial?: boolean;
   [k: string]: unknown;
 }
 export interface LoopRegion {

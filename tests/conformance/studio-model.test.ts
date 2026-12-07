@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { CommandModel, normalizeCurve, resolveBankClosure, wouldCreateBusCycle } from '../../apps/studio-ui/src/model.js';
+import {
+  CommandModel,
+  eventAssets,
+  findAssetForSound,
+  isControlOnlyEvent,
+  normalizeCurve,
+  parentContainersOfSound,
+  resolveBankClosure,
+  wouldCreateBusCycle,
+} from '../../apps/studio-ui/src/model.js';
 import type { Project } from '../../apps/studio-ui/src/model.js';
 
 function baseProject(): Project {
@@ -127,6 +136,36 @@ describe('Studio CommandModel', () => {
     ]);
     const assetId = model.project.assets[0]!.uuid;
     expect(() => model.remove('assets', assetId)).toThrow(/referenced/i);
+  });
+
+  it('keeps a newer audio source when an earlier channel conversion completes', () => {
+    const model = new CommandModel(baseProject());
+    model.import([{
+      uuid: '00000000-0000-4000-8000-000000000210',
+      name: 'Source.wav',
+      path: 'sources/original.wav',
+      sourceHash: 'a'.repeat(64),
+      channels: 2,
+      sampleRateHz: 48000,
+      frames: 4800,
+      loop: null,
+      loadPolicy: 'on-demand',
+      playbackMode: 'buffer',
+      qualityClass: 'ordinary-sfx',
+      licenseRef: 'owner-import-unreviewed',
+      trimDb: 0,
+    }]);
+    const original = model.project.assets[0]!;
+    const replacement = { path: 'sources/replacement.wav', sourceHash: 'b'.repeat(64) };
+    model.execute('Replace source', (draft) => Object.assign(draft.assets[0]!, replacement));
+    const revision = model.version;
+
+    expect(() => model.applyAssetChannelConversion(original, {
+      path: 'sources/converted.wav', sourceHash: 'c'.repeat(64), channels: 1,
+      sampleRateHz: 48000, frames: 4800,
+    })).toThrow('STALE_REVISION');
+    expect(model.project.assets[0]).toMatchObject({ ...replacement, channels: 2 });
+    expect(model.version).toBe(revision);
   });
 
   it('supports middleware duplicate, drag-drop linking, and action reordering with undo', () => {
@@ -467,5 +506,304 @@ describe('Studio CommandModel', () => {
     expect(closure.assets.map((a) => a.uuid)).toEqual(['00000000-0000-4000-8000-000000000701']);
     // Compiler reserves two guard frames after resampling each unique resident source.
     expect(closure.estimatedPcmBytes).toBe((4800 + 2) * 4);
+  });
+
+  it('supports unified Audio Source wrapping (including Switch), in-place container conversion, and paired Sound+Asset delete/Undo', () => {
+    const model = new CommandModel(baseProject());
+    model.execute('Add switch param', (p) => {
+      p.params.push({
+        uuid: '00000000-0000-4000-8000-000000000810',
+        name: 'Switch_Surface',
+        type: 'switch',
+        scope: 'emitter',
+        smoothingMs: 0,
+        default: 'Metal',
+        values: ['Metal', 'Stone'],
+      });
+    });
+    const imported = model.import([
+      {
+        uuid: '00000000-0000-4000-8000-000000000801',
+        name: 'Footstep.wav',
+        path: 'sources/step.wav',
+        sourceHash: '8'.repeat(64),
+        channels: 1,
+        sampleRateHz: 48000,
+        frames: 4800,
+        loop: null,
+        loadPolicy: 'resident',
+        playbackMode: 'buffer',
+        qualityClass: 'ordinary-sfx',
+        licenseRef: 'owner-import-unreviewed',
+        trimDb: 0,
+      },
+    ]);
+    const soundId = imported.soundIds[0]!;
+    expect(findAssetForSound(model.project, model.project.sounds[0])?.uuid).toBe(imported.assetIds[0]);
+
+    // Wrap into Random, then convert in-place Random -> Sequence -> Layer -> Random while preserving children & bus
+    const rndId = model.wrapInContainer('sounds', soundId, 'random')!;
+    expect(parentContainersOfSound(model.project, soundId).map((c) => c.uuid)).toEqual([rndId]);
+    model.convertContainerType(rndId, 'sequence');
+    expect(model.project.sounds.find((s) => s.uuid === rndId)?.type).toBe('sequence');
+    model.convertContainerType(rndId, 'layer');
+    expect(model.project.sounds.find((s) => s.uuid === rndId)?.type).toBe('layer');
+    model.convertContainerType(rndId, 'random');
+    const backToRnd = model.project.sounds.find((s) => s.uuid === rndId)!;
+    expect(backToRnd.type === 'random' && backToRnd.children).toEqual([soundId]);
+
+    // Wrap into Switch container using existing Switch parameter
+    const swId = model.wrapInContainer('sounds', soundId, 'switch')!;
+    const sw = model.project.sounds.find((s) => s.uuid === swId)!;
+    expect(sw.type === 'switch' && sw.branches.map((b) => b.value)).toEqual(['Metal', 'Stone']);
+    expect(parentContainersOfSound(model.project, soundId)).toHaveLength(2);
+
+    // Removing the two containers leaves soundId unreferenced; deleting soundId also removes its paired Asset cleanly, and Undo restores both!
+    model.remove('sounds', swId);
+    model.remove('sounds', rndId);
+    model.remove('sounds', soundId);
+    expect(model.project.sounds).toHaveLength(0);
+    expect(model.project.assets).toHaveLength(0);
+    model.undo();
+    expect(model.project.sounds).toHaveLength(1);
+    expect(model.project.assets).toHaveLength(1);
+  });
+
+  it('supports Wwise State/Switch CRUD, reference-safe rename/remove, State Matrix offsets, Set State Events, and Blueprint sync drops', () => {
+    const model = new CommandModel(baseProject());
+    const stateId = '00000000-0000-4000-8000-000000000910';
+    const switchId = '00000000-0000-4000-8000-000000000911';
+    const rtpcId = '00000000-0000-4000-8000-000000000912';
+    model.execute('Seed syncs', (p) => {
+      p.params.push(
+        {
+          uuid: stateId,
+          name: 'State_Gameplay',
+          type: 'state',
+          scope: 'global',
+          smoothingMs: 250,
+          default: 'Explore',
+          values: ['Explore', 'Combat'],
+        },
+        {
+          uuid: switchId,
+          name: 'Switch_Surface',
+          type: 'switch',
+          scope: 'emitter',
+          smoothingMs: 0,
+          default: 'Metal',
+          values: ['Metal', 'Stone'],
+        },
+        {
+          uuid: rtpcId,
+          name: 'RTPC_Intensity',
+          type: 'rtpc',
+          scope: 'global',
+          smoothingMs: 60,
+          default: 25,
+          range: { min: 0, max: 100 },
+          unit: '%',
+          curve: [
+            { input: 0, output: -12 },
+            { input: 100, output: 0 },
+          ],
+        },
+      );
+    });
+    const imported = model.import([
+      {
+        uuid: '00000000-0000-4000-8000-000000000901',
+        name: 'Layer_Loop.wav',
+        path: 'sources/layer.wav',
+        sourceHash: '9'.repeat(64),
+        channels: 1,
+        sampleRateHz: 48000,
+        frames: 4800,
+        loop: null,
+        loadPolicy: 'resident',
+        playbackMode: 'buffer',
+        qualityClass: 'ordinary-sfx',
+        licenseRef: 'owner-import-unreviewed',
+        trimDb: 0,
+      },
+    ]);
+    const soundId = imported.soundIds[0]!;
+    const swContainerId = model.wrapInContainer('sounds', soundId, 'switch')!;
+
+    // Attach State Group and set per-state Gain offset
+    model.attachStateGroupToSound(soundId, stateId);
+    model.setSoundStateGainOffset(soundId, stateId, 'Combat', -6);
+    expect(model.project.sounds.find((s) => s.uuid === soundId)?.stateOffsets).toEqual([
+      { parameterId: stateId, value: 'Combat', gainDb: -6 },
+    ]);
+
+    // 1-click Set State Event creation
+    const evId = model.createEventForState(stateId, 'Combat')!;
+    const createdEv = model.project.events.find((e) => e.uuid === evId)!;
+    expect(createdEv.uniqueName).toBe('state.State_Gameplay.Combat');
+    expect(createdEv.actions).toEqual([{ op: 'setState', parameterId: stateId, value: 'Combat' }]);
+
+    // Adding a new State keeps bound Switch Containers schema-valid
+    expect(model.addDiscreteValue(stateId, 'Boss')).toBe('Boss');
+    const stAfterAdd = model.project.params.find((pr) => pr.uuid === stateId)!;
+    expect(stAfterAdd.type === 'state' && stAfterAdd.values).toEqual(['Explore', 'Combat', 'Boss']);
+    const swAfterAdd = model.project.sounds.find((s) => s.uuid === swContainerId)!;
+    expect(swAfterAdd.type === 'switch' && swAfterAdd.branches.map((b) => b.value)).toEqual([
+      'Explore',
+      'Combat',
+      'Boss',
+    ]);
+
+    // Renaming a State migrates values, default, sound stateOffsets, switch branches, and event Set State actions
+    model.renameDiscreteValue(stateId, 'Combat', 'Battle');
+    model.renameDiscreteValue(stateId, 'Explore', 'Calm');
+    const stAfterRename = model.project.params.find((pr) => pr.uuid === stateId)!;
+    expect(stAfterRename.type === 'state' && stAfterRename.default).toBe('Calm');
+    expect(stAfterRename.type === 'state' && stAfterRename.values).toEqual(['Calm', 'Battle', 'Boss']);
+    expect(model.project.sounds.find((s) => s.uuid === soundId)?.stateOffsets?.[0]?.value).toBe('Battle');
+    const swAfterRename = model.project.sounds.find((s) => s.uuid === swContainerId)!;
+    expect(swAfterRename.type === 'switch' && swAfterRename.branches.map((b) => b.value)).toEqual([
+      'Calm',
+      'Battle',
+      'Boss',
+    ]);
+    const evAction = model.project.events.find((e) => e.uuid === evId)?.actions[0];
+    expect(evAction?.op === 'setState' && evAction.value).toBe('Battle');
+
+    // Removing a State cleans references and falls back Event actions to default; Undo restores everything
+    model.removeDiscreteValue(stateId, 'Battle');
+    const stAfterRemove = model.project.params.find((pr) => pr.uuid === stateId)!;
+    expect(stAfterRemove.type === 'state' && stAfterRemove.values).toEqual(['Calm', 'Boss']);
+    expect(model.project.sounds.find((s) => s.uuid === soundId)?.stateOffsets).toBeUndefined();
+    const evActionFallback = model.project.events.find((e) => e.uuid === evId)?.actions[0];
+    expect(evActionFallback?.op === 'setState' && evActionFallback.value).toBe('Calm');
+    model.undo();
+    expect(model.project.sounds.find((s) => s.uuid === soundId)?.stateOffsets?.[0]?.value).toBe('Battle');
+
+    // Guard: cannot remove the final remaining value in a group
+    model.removeDiscreteValue(stateId, 'Battle');
+    model.removeDiscreteValue(stateId, 'Boss');
+    expect(() => model.removeDiscreteValue(stateId, 'Calm')).toThrow(/At least one value/);
+
+    // Detach & re-attach State Group on a sound
+    model.attachStateGroupToSound(soundId, stateId);
+    expect(model.project.sounds.find((s) => s.uuid === soundId)?.stateOffsets).toHaveLength(1);
+    model.detachStateGroupFromSound(soundId, stateId);
+    expect(model.project.sounds.find((s) => s.uuid === soundId)?.stateOffsets).toBeUndefined();
+
+    // Drag-and-drop State (with specific child stateValue) & RTPC onto Event Blueprint; Switch rejected cleanly
+    model.addDiscreteValue(stateId, 'Danger');
+    const droppedStateIdx = model.dropOntoEvent(evId, 'params', stateId, 'Danger');
+    const droppedRtpcIdx = model.dropOntoEvent(evId, 'params', rtpcId);
+    expect(droppedStateIdx).toBe(1);
+    expect(droppedRtpcIdx).toBe(2);
+    const actions = model.project.events.find((e) => e.uuid === evId)!.actions;
+    expect(actions[1]).toEqual({ op: 'setState', parameterId: stateId, value: 'Danger', unwired: true });
+    expect(actions[2]).toEqual({ op: 'setRTPC', parameterId: rtpcId, value: 25, unwired: true });
+    expect(() => model.dropOntoEvent(evId, 'params', switchId)).toThrow(/Switch/);
+  });
+
+  it('guards disconnected islands, Audio->Bank drops, isolated single-sound duplication, paired WorkUnit moves, and Media invariants', () => {
+    const model = new CommandModel(baseProject());
+    const wuA = model.createWorkUnit('WU_A');
+    const wuB = model.createWorkUnit('WU_B');
+    const stateId = '00000000-0000-4000-8000-000000000950';
+    model.execute('Add state', (p) => {
+      p.params.push({
+        uuid: stateId,
+        name: 'State_Mode',
+        type: 'state',
+        scope: 'global',
+        smoothingMs: 100,
+        default: 'Idle',
+        values: ['Idle', 'Alert'],
+      });
+    });
+    const imp = model.import(
+      [
+        {
+          uuid: '00000000-0000-4000-8000-000000000951',
+          name: 'Ping.wav',
+          path: 'sources/ping.wav',
+          sourceHash: 'a'.repeat(64),
+          channels: 1,
+          sampleRateHz: 48000,
+          frames: 4800,
+          loop: null,
+          loadPolicy: 'resident',
+          playbackMode: 'buffer',
+          qualityClass: 'ordinary-sfx',
+          licenseRef: 'owner-import-unreviewed',
+          trimDb: 0,
+        },
+        {
+          uuid: '00000000-0000-4000-8000-000000000952',
+          name: 'BGM.wav',
+          path: 'sources/bgm.wav',
+          sourceHash: 'b'.repeat(64),
+          channels: 2,
+          sampleRateHz: 48000,
+          frames: 48000,
+          loop: null,
+          loadPolicy: 'resident',
+          playbackMode: 'buffer',
+          qualityClass: 'music',
+          licenseRef: 'owner-import-unreviewed',
+          trimDb: 0,
+        },
+      ],
+      wuA,
+    );
+    const pingSoundId = imp.soundIds[0]!;
+    const bgmSoundId = imp.soundIds[1]!;
+    const bgmAssetId = imp.assetIds[1]!;
+
+    // 1. Disconnected Play island (unwired root -> downstream play) MUST NOT pollute eventAssets or isControlOnlyEvent
+    const ctrlEvId = model.createEventForState(stateId, 'Alert')!;
+    model.execute('Attach disconnected island', (p) => {
+      const ev = p.events.find((e) => e.uuid === ctrlEvId)!;
+      ev.actions.push(
+        { op: 'setGain', target: 'instance', gainDb: -6, fadeMs: 10, unwired: true },
+        { op: 'play', soundId: pingSoundId, after: { index: 1, on: 'end' } },
+      );
+    });
+    const ctrlEv = model.project.events.find((e) => e.uuid === ctrlEvId)!;
+    expect(isControlOnlyEvent(ctrlEv)).toBe(true);
+    expect(eventAssets(model.project, ctrlEv)).toHaveLength(0);
+
+    // 2. Unified Audio -> Bank drop resolves sounds & containers into bank.dynamicKeep
+    const bankId = model.createBankForWorkUnit(wuA)!;
+    const rndId = model.wrapInContainer('sounds', pingSoundId, 'random')!;
+    model.dropOntoBank(bankId, 'sounds', rndId);
+    expect(model.project.banks.find((b) => b.uuid === bankId)?.dynamicKeep).toContain(imp.assetIds[0]);
+
+    // 3. Duplicating a single Sound clones its paired Asset so 3D edits never silently alias the original
+    const dupSoundId = model.duplicate('sounds', pingSoundId)!;
+    const dupSound = model.project.sounds.find((s) => s.uuid === dupSoundId)!;
+    expect(dupSound.type === 'single' && dupSound.assetId).not.toBe(imp.assetIds[0]);
+    if (dupSound.type === 'single') {
+      model.setAssetSpatial(dupSound.assetId, true);
+      expect(model.project.assets.find((a) => a.uuid === imp.assetIds[0])?.spatial).toBeFalsy();
+      expect(model.project.assets.find((a) => a.uuid === dupSound.assetId)?.spatial).toBe(true);
+    }
+
+    // 4. Moving a single Sound to another WorkUnit brings its paired unshared Asset along
+    model.moveToWorkUnit(dupSoundId, wuB);
+    const movedWuB = model.project.workUnits.find((w) => w.uuid === wuB)!;
+    expect(movedWuB.objects).toContain(dupSoundId);
+    if (dupSound.type === 'single') {
+      expect(movedWuB.objects).toContain(dupSound.assetId);
+    }
+
+    // 5. Media BGM invariants: setAssetLoadPolicy clears delayMs, insertEventActionWired blocks multi-action Media events
+    const bgmEvId = model.createEventForSound(bgmSoundId)!;
+    model.execute('Set delay on pre-media play', (p) => {
+      const a = p.events.find((e) => e.uuid === bgmEvId)!.actions[0]!;
+      if (a.op === 'play') a.delayMs = 250;
+    });
+    model.setAssetLoadPolicy(bgmAssetId, 'media');
+    const bgmPlay = model.project.events.find((e) => e.uuid === bgmEvId)!.actions[0]!;
+    expect(bgmPlay.op === 'play' && bgmPlay.delayMs).toBeUndefined();
+    expect(() => model.insertEventActionWired(bgmEvId, 'setState')).toThrow(/Media BGM/);
   });
 });

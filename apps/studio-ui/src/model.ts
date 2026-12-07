@@ -32,6 +32,83 @@ export function isMediaEvent(project: Project, event: Event): boolean {
   return event.actions.some((a) => a.op === 'play' && isMediaSound(project, a.soundId));
 }
 
+/** Returns all actions reachable from On Event roots (excluding unwired nodes and disconnected islands). */
+export function reachableEventActions(actions: Event['actions']): Event['actions'][number][] {
+  const { roots, start, end } = wireActions(actions);
+  const visited = new Set<number>();
+  const stack = [...roots];
+  const out: Event['actions'][number][] = [];
+  while (stack.length > 0) {
+    const idx = stack.pop()!;
+    if (visited.has(idx)) continue;
+    visited.add(idx);
+    const act = actions[idx];
+    if (!act) continue;
+    out.push(act);
+    for (const child of end[idx] ?? []) stack.push(child);
+    for (const child of start[idx] ?? []) stack.push(child);
+  }
+  return out;
+}
+
+/** True when an Event has >=1 wired reachable action and none of its reachable actions are Play or StopSelf. */
+export function isControlOnlyEvent(event: Event): boolean {
+  const reachable = reachableEventActions(event.actions);
+  return reachable.length > 0 && reachable.every((a) => a.op !== 'play' && a.op !== 'stopSelf');
+}
+
+export function eventAssets(project: Project, event: Event): Asset[] {
+  const soundMap = new Map(project.sounds.map((s) => [s.uuid, s]));
+  const assetMap = new Map(project.assets.map((a) => [a.uuid, a]));
+  const seenSounds = new Set<string>();
+  const seenAssets = new Set<string>();
+  const out: Asset[] = [];
+  const visitSound = (soundUuid: string) => {
+    if (seenSounds.has(soundUuid)) return;
+    seenSounds.add(soundUuid);
+    const s = soundMap.get(soundUuid);
+    if (!s) return;
+    if (s.type === 'single') {
+      const a = assetMap.get(s.assetId);
+      if (a && !seenAssets.has(a.uuid)) {
+        seenAssets.add(a.uuid);
+        out.push(a);
+      }
+    } else if (s.type === 'switch') {
+      for (const br of s.branches) visitSound(br.soundId);
+    } else {
+      for (const childId of s.children) visitSound(childId);
+    }
+  };
+  for (const action of reachableEventActions(event.actions)) {
+    if (action.op === 'play') visitSound(action.soundId);
+  }
+  return out;
+}
+
+export function isSpatialEvent(project: Project, event: Event): boolean {
+  return eventAssets(project, event).some((a) => a.spatial === true);
+}
+
+export function findAssetForSound(project: Project, sound: Sound | undefined): Asset | undefined {
+  if (!sound || sound.type !== 'single') return undefined;
+  return project.assets.find((a) => a.uuid === sound.assetId);
+}
+
+export function findPrimarySoundForAsset(project: Project, assetUuid: string | undefined): Sound | undefined {
+  if (!assetUuid) return undefined;
+  return project.sounds.find((s) => s.type === 'single' && s.assetId === assetUuid);
+}
+
+export function parentContainersOfSound(project: Project, soundUuid: string | undefined): Sound[] {
+  if (!soundUuid) return [];
+  return project.sounds.filter((s) => {
+    if (s.type === 'single') return false;
+    if (s.type === 'switch') return s.branches.some((b) => b.soundId === soundUuid);
+    return s.children.includes(soundUuid);
+  });
+}
+
 export function wouldCreateSoundCycle(sounds: Sound[], parentId: string, candidateChildId: string): boolean {
   if (parentId === candidateChildId) return true;
   const map = new Map(sounds.map((s) => [s.uuid, s]));
@@ -237,6 +314,7 @@ export class CommandModel {
         }
         asset.loadPolicy = 'media';
         asset.playbackMode = 'media';
+        asset.spatial = false;
         asset.loop = null;
         for (const s of p.sounds) {
           if (s.type === 'single' && s.assetId === assetUuid) {
@@ -249,6 +327,9 @@ export class CommandModel {
           if (usesMedia) {
             ev.pitchSemitones = 0;
             if (ev.bindings) ev.bindings = ev.bindings.filter((b) => b.target === 'gain');
+            for (const act of ev.actions) {
+              if (act.op === 'play' && singleIds.has(act.soundId)) delete act.delayMs;
+            }
           }
         }
       } else {
@@ -258,7 +339,41 @@ export class CommandModel {
     });
   }
 
-  import(assets: Asset[], targetWorkUnitUuid?: string) {
+  setAssetSpatial(assetUuid: string, spatial: boolean) {
+    this.execute(spatial ? 'Enable 3D spatial audio' : 'Set 2D audio', (p) => {
+      const asset = p.assets.find((a) => a.uuid === assetUuid);
+      if (!asset) return;
+      if (spatial && asset.playbackMode === 'media') {
+        throw new Error('Media BGM assets are 2D-only; switch load policy to Buffer to enable 3D spatial audio.');
+      }
+      asset.spatial = spatial;
+    });
+  }
+
+  applyAssetChannelConversion(
+    source: Pick<Asset, 'uuid' | 'path' | 'sourceHash'>,
+    converted: { path: string; sourceHash: string; channels: number; sampleRateHz: number; frames: number },
+  ) {
+    this.execute(converted.channels === 1 ? 'Convert to Mono' : 'Convert to Stereo', (p) => {
+      const asset = p.assets.find((a) => a.uuid === source.uuid);
+      if (asset?.sourceHash !== source.sourceHash || asset.path !== source.path) throw new Error('STALE_REVISION');
+      asset.path = converted.path;
+      asset.sourceHash = converted.sourceHash;
+      asset.channels = converted.channels;
+      asset.sampleRateHz = converted.sampleRateHz;
+      asset.frames = converted.frames;
+      if (asset.loop) {
+        asset.loop = {
+          startFrame: Math.min(asset.loop.startFrame, Math.max(0, converted.frames - 1)),
+          endFrame: Math.min(asset.loop.endFrame, converted.frames),
+        };
+      }
+    });
+  }
+
+  import(assets: Asset[], targetWorkUnitUuid?: string): { assetIds: string[]; soundIds: string[] } {
+    const assetIds: string[] = [];
+    const soundIds: string[] = [];
     this.execute('Import audio', (p) => {
       p.licenses ??= [];
       if (!p.licenses.some((l) => l.id === 'owner-import-unreviewed')) {
@@ -285,6 +400,7 @@ export class CommandModel {
           ext,
         );
         p.assets.push(asset);
+        assetIds.push(asset.uuid);
 
         const soundName = uniqueLabel(
           p.sounds.map((s) => nameOf(s)),
@@ -302,10 +418,12 @@ export class CommandModel {
           cooldownMs: 0,
         };
         p.sounds.push(sound);
+        soundIds.push(sound.uuid);
 
         wu.objects.push(asset.uuid, sound.uuid);
       }
     });
+    return { assetIds, soundIds };
   }
 
   duplicate(kind: Kind, uuid: string): string | undefined {
@@ -332,8 +450,22 @@ export class CommandModel {
       if (kind === 'buses' && !copy.parentId) {
         copy.parentId = p.buses[0].uuid;
       }
-      (p[kind] as unknown[]).push(copy);
       const ownerWu = p.workUnits.find((w) => w.objects.includes(uuid));
+      if (kind === 'sounds' && copy.type === 'single' && typeof copy.assetId === 'string') {
+        const origAsset = p.assets.find((a) => a.uuid === copy.assetId);
+        if (origAsset) {
+          const assetCopy = structuredClone(origAsset);
+          assetCopy.uuid = id();
+          assetCopy.name = uniqueLabel(
+            p.assets.map((a) => nameOf(a)),
+            `${nameOf(origAsset).replace(/\.[^.]+$/, '')}_Copy`,
+          );
+          p.assets.push(assetCopy);
+          copy.assetId = assetCopy.uuid;
+          if (ownerWu) ownerWu.objects.push(assetCopy.uuid);
+        }
+      }
+      (p[kind] as unknown[]).push(copy);
       if (ownerWu) ownerWu.objects.push(nextId);
       createdId = nextId;
     });
@@ -394,11 +526,11 @@ export class CommandModel {
     return createdId;
   }
 
-  /** Wwise-style wrap: wraps a Sound or Asset inside a new Random / Sequence / Layer Container in the same WorkUnit. */
+  /** Wwise-style wrap: wraps a Sound or Asset inside a new Random / Sequence / Layer / Switch Container in the same WorkUnit. */
   wrapInContainer(
     targetKind: 'assets' | 'sounds',
     targetUuid: string,
-    containerType: 'random' | 'sequence' | 'layer',
+    containerType: 'random' | 'sequence' | 'layer' | 'switch',
   ): string | undefined {
     let createdId: string | undefined;
     this.execute(`Wrap in ${containerType} container`, (p) => {
@@ -439,13 +571,35 @@ export class CommandModel {
       if (!childId) return;
       const childSound = p.sounds.find((s) => s.uuid === childId);
       const nextId = id();
-      const suffix = containerType === 'random' ? '_Random' : containerType === 'sequence' ? '_Playlist' : '_Layer';
+      const suffix =
+        containerType === 'random'
+          ? '_Random'
+          : containerType === 'sequence'
+            ? '_Playlist'
+            : containerType === 'layer'
+              ? '_Layer'
+              : '_Switch';
       const base = `${childSound ? nameOf(childSound) : containerType}${suffix}`;
       const containerName = uniqueLabel(
         p.sounds.map((s) => nameOf(s)),
         base,
       );
-      if (containerType === 'random') {
+      if (containerType === 'switch') {
+        const discrete = p.params.find((v) => v.type === 'switch' || v.type === 'state');
+        if (!discrete) throw new Error('Create a State or Switch parameter first');
+        const [first, ...rest] = discrete.values.map((value) => ({ value, soundId: childId! }));
+        if (!first) return;
+        p.sounds.push({
+          uuid: nextId,
+          name: containerName,
+          type: 'switch',
+          parameterId: discrete.uuid,
+          branches: [first, ...rest],
+          gainDb: 0,
+          pitchSemitones: 0,
+          ...(childSound?.busId ? { busId: childSound.busId } : {}),
+        });
+      } else if (containerType === 'random') {
         p.sounds.push({
           uuid: nextId,
           name: containerName,
@@ -457,6 +611,7 @@ export class CommandModel {
           randomPitchSemitones: { min: 0, max: 0 },
           gainDb: 0,
           pitchSemitones: 0,
+          ...(childSound?.busId ? { busId: childSound.busId } : {}),
         });
       } else {
         p.sounds.push({
@@ -466,6 +621,7 @@ export class CommandModel {
           children: [childId],
           gainDb: 0,
           pitchSemitones: 0,
+          ...(childSound?.busId ? { busId: childSound.busId } : {}),
         });
       }
       const wu = p.workUnits.find((w) => w.objects.includes(targetUuid)) ?? p.workUnits[0];
@@ -478,14 +634,70 @@ export class CommandModel {
     return createdId;
   }
 
-  /** Resolves a dropped Sound or Asset (auto-wrapping an Asset into a Single Sound if needed) and appends an UNWIRED Play node. */
-  dropOntoEvent(eventUuid: string, droppedKind: Kind, droppedUuid: string): number | null {
+  /** Converts a Random / Sequence / Layer container in-place while preserving children and routing. */
+  convertContainerType(soundUuid: string, nextType: 'random' | 'sequence' | 'layer') {
+    this.execute(`Convert container to ${nextType}`, (p) => {
+      const idx = p.sounds.findIndex((s) => s.uuid === soundUuid);
+      if (idx < 0) return;
+      const cur = p.sounds[idx]!;
+      if (cur.type === 'single' || cur.type === 'switch' || cur.type === nextType) return;
+      const common = {
+        uuid: cur.uuid,
+        name: cur.name,
+        gainDb: cur.gainDb,
+        pitchSemitones: cur.pitchSemitones,
+        ...(cur.busId !== undefined ? { busId: cur.busId } : {}),
+        ...(cur.maxInstances !== undefined ? { maxInstances: cur.maxInstances } : {}),
+        ...(cur.cooldownMs !== undefined ? { cooldownMs: cur.cooldownMs } : {}),
+        ...(cur.bindings ? { bindings: cur.bindings } : {}),
+        ...(cur.stateOffsets ? { stateOffsets: cur.stateOffsets } : {}),
+      };
+      if (nextType === 'random') {
+        const [firstChild, ...restChildren] = cur.children;
+        p.sounds[idx] = {
+          ...common,
+          type: 'random',
+          children: [firstChild, ...restChildren],
+          weights: [1, ...restChildren.map(() => 1)],
+          noRepeat: true,
+          randomGainDb: { min: 0, max: 0 },
+          randomPitchSemitones: { min: 0, max: 0 },
+        };
+      } else {
+        const [firstChild, ...restChildren] = cur.children;
+        p.sounds[idx] = {
+          ...common,
+          type: nextType,
+          children: [firstChild, ...restChildren],
+        };
+      }
+    });
+  }
+
+  /** Resolves a dropped Sound, Asset, State, or RTPC and appends an UNWIRED Blueprint action node. */
+  dropOntoEvent(eventUuid: string, droppedKind: Kind, droppedUuid: string, stateValue?: string): number | null {
     let createdIdx: number | null = null;
     this.execute('Drop onto Event', (p) => {
       const ev = p.events.find((e) => e.uuid === eventUuid);
       if (!ev) return;
       if (isMediaEvent(p, ev)) {
         throw new Error('Media BGM events only support a single Play action.');
+      }
+      if (droppedKind === 'params') {
+        const param = p.params.find((pr) => pr.uuid === droppedUuid);
+        if (!param) return;
+        if (param.type === 'state') {
+          const val = stateValue && param.values.includes(stateValue) ? stateValue : param.default;
+          ev.actions.push({ op: 'setState', parameterId: param.uuid, value: val, unwired: true });
+          createdIdx = ev.actions.length - 1;
+          return;
+        }
+        if (param.type === 'rtpc') {
+          ev.actions.push({ op: 'setRTPC', parameterId: param.uuid, value: param.default, unwired: true });
+          createdIdx = ev.actions.length - 1;
+          return;
+        }
+        throw new Error('Switch parameters are per-emitter; assign them in Switch Containers instead of global Event actions.');
       }
       let targetSoundId: string | undefined;
       if (droppedKind === 'sounds') {
@@ -525,13 +737,185 @@ export class CommandModel {
     return createdIdx;
   }
 
+  /** Wwise Game Syncs: adds a new child State or Switch value and keeps Switch Containers schema-valid. */
+  addDiscreteValue(paramUuid: string, rawValue: string): string | undefined {
+    const value = rawValue.trim();
+    if (!value) return undefined;
+    let added: string | undefined;
+    this.execute('Add state/switch value', (p) => {
+      const target = p.params.find((v) => v.uuid === paramUuid);
+      if (!target || target.type === 'rtpc') return;
+      if (target.values.includes(value)) {
+        throw new Error(`Value "${value}" already exists in ${target.name}`);
+      }
+      target.values.push(value);
+      for (const s of p.sounds) {
+        if (s.type === 'switch' && s.parameterId === target.uuid) {
+          const fallbackSoundId = s.branches[0]?.soundId;
+          if (fallbackSoundId) s.branches.push({ value, soundId: fallbackSoundId });
+        }
+      }
+      added = value;
+    });
+    return added;
+  }
+
+  /** Wwise Game Syncs: renames a child State or Switch value and migrates all Sound/Container/Event references cleanly. */
+  renameDiscreteValue(paramUuid: string, oldValue: string, rawNext: string): string | undefined {
+    const nextValue = rawNext.trim();
+    if (!nextValue || nextValue === oldValue) return undefined;
+    let renamed: string | undefined;
+    this.execute('Rename state/switch value', (p) => {
+      const target = p.params.find((v) => v.uuid === paramUuid);
+      if (!target || target.type === 'rtpc') return;
+      const idx = target.values.indexOf(oldValue);
+      if (idx < 0) return;
+      if (target.values.includes(nextValue)) {
+        throw new Error(`Value "${nextValue}" already exists in ${target.name}`);
+      }
+      target.values[idx] = nextValue;
+      if (target.default === oldValue) target.default = nextValue;
+      for (const s of p.sounds) {
+        if (s.type === 'switch' && s.parameterId === target.uuid) {
+          for (const br of s.branches) {
+            if (br.value === oldValue) br.value = nextValue;
+          }
+        }
+        if (target.type === 'state' && s.stateOffsets?.length) {
+          for (const off of s.stateOffsets) {
+            if (off.parameterId === target.uuid && off.value === oldValue) off.value = nextValue;
+          }
+        }
+      }
+      if (target.type === 'state') {
+        for (const ev of p.events) {
+          for (const act of ev.actions) {
+            if (act.op === 'setState' && act.parameterId === target.uuid && act.value === oldValue) {
+              act.value = nextValue;
+            }
+          }
+        }
+      }
+      renamed = nextValue;
+    });
+    return renamed;
+  }
+
+  /** Wwise Game Syncs: removes a child State or Switch value (>= 1 value required) and cleans up all references. */
+  removeDiscreteValue(paramUuid: string, value: string) {
+    this.execute('Remove state/switch value', (p) => {
+      const target = p.params.find((v) => v.uuid === paramUuid);
+      if (!target || target.type === 'rtpc') return;
+      if (target.values.length <= 1) {
+        throw new Error('At least one value is required in a State or Switch group.');
+      }
+      const next = target.values.filter((v) => v !== value);
+      const [head, ...rest] = next;
+      if (!head) return;
+      target.values = [head, ...rest];
+      if (target.default === value) target.default = head;
+      for (const s of p.sounds) {
+        if (s.type === 'switch' && s.parameterId === target.uuid) {
+          const kept = s.branches.filter((b) => b.value !== value);
+          const [bHead, ...bRest] = kept;
+          if (bHead) s.branches = [bHead, ...bRest];
+        }
+        if (target.type === 'state' && s.stateOffsets?.length) {
+          s.stateOffsets = s.stateOffsets.filter((o) => o.parameterId !== target.uuid || o.value !== value);
+          if (!s.stateOffsets.length) delete s.stateOffsets;
+        }
+      }
+      if (target.type === 'state') {
+        for (const ev of p.events) {
+          for (const act of ev.actions) {
+            if (act.op === 'setState' && act.parameterId === target.uuid && act.value === value) {
+              act.value = target.default;
+            }
+          }
+        }
+      }
+    });
+  }
+
+  /** Wwise States Tab: attaches a State Group to a Sound/Container so all its States can be configured in a table. */
+  attachStateGroupToSound(soundUuid: string, stateParamUuid: string) {
+    this.execute('Attach State Group to sound', (p) => {
+      const sound = p.sounds.find((s) => s.uuid === soundUuid);
+      const st = p.params.find((pr) => pr.uuid === stateParamUuid && pr.type === 'state');
+      if (!sound || !st || st.type !== 'state') return;
+      sound.stateOffsets ??= [];
+      if (sound.stateOffsets.some((o) => o.parameterId === st.uuid)) return;
+      const initialVal = st.values.find((v) => v !== st.default) ?? st.values[0];
+      if (!initialVal) return;
+      sound.stateOffsets.push({ parameterId: st.uuid, value: initialVal, gainDb: 0 });
+    });
+  }
+
+  /** Wwise States Tab: detaches an entire State Group from a Sound/Container. */
+  detachStateGroupFromSound(soundUuid: string, stateParamUuid: string) {
+    this.execute('Remove State Group from sound', (p) => {
+      const sound = p.sounds.find((s) => s.uuid === soundUuid);
+      if (!sound?.stateOffsets) return;
+      sound.stateOffsets = sound.stateOffsets.filter((o) => o.parameterId !== stateParamUuid);
+      if (!sound.stateOffsets.length) delete sound.stateOffsets;
+    });
+  }
+
+  /** Wwise States Matrix: sets or inserts the Gain (dB) offset for a specific (Sound, StateGroup, StateValue) cell. */
+  setSoundStateGainOffset(soundUuid: string, stateParamUuid: string, stateValue: string, gainDb: number) {
+    this.execute('Edit State Gain Offset', (p) => {
+      const sound = p.sounds.find((s) => s.uuid === soundUuid);
+      const st = p.params.find((pr) => pr.uuid === stateParamUuid && pr.type === 'state');
+      if (!sound || !st || st.type !== 'state' || !st.values.includes(stateValue)) return;
+      const clamped = Math.max(-120, Math.min(24, Number.isFinite(gainDb) ? gainDb : 0));
+      sound.stateOffsets ??= [];
+      const existing = sound.stateOffsets.find((o) => o.parameterId === stateParamUuid && o.value === stateValue);
+      if (existing) existing.gainDb = clamped;
+      else sound.stateOffsets.push({ parameterId: stateParamUuid, value: stateValue, gainDb: clamped });
+    });
+  }
+
+  /** Wwise workflow: creates a ready-to-use Set State Event for a State Group + target State value. */
+  createEventForState(paramUuid: string, value?: string): string | undefined {
+    let createdId: string | undefined;
+    this.execute('Create Set State Event', (p) => {
+      const st = p.params.find((pr) => pr.uuid === paramUuid && pr.type === 'state');
+      if (!st || st.type !== 'state') return;
+      const targetVal = value && st.values.includes(value) ? value : st.default;
+      const clean = (raw: string) => raw.replace(/[^\p{L}\p{N}_-]/gu, '_').slice(0, 36) || 'state';
+      const eventName = uniqueLabel(
+        p.events.map((e) => e.uniqueName),
+        `state.${clean(st.name)}.${clean(targetVal)}`,
+      );
+      const nextId = id();
+      p.events.push({
+        uuid: nextId,
+        uniqueName: eventName,
+        busId: (p.buses.find((b) => b.name === 'SFX') ?? p.buses[0]).uuid,
+        actions: [{ op: 'setState', parameterId: st.uuid, value: targetVal }],
+        priority: 50,
+        maxInstances: 8,
+        cooldownMs: 0,
+      });
+      const wu = p.workUnits[0];
+      if (wu) wu.objects.push(nextId);
+      createdId = nextId;
+    });
+    return createdId;
+  }
+
   rewirePlayAction(eventUuid: string, actionIndex: number, targetSoundId: string) {
     this.execute('Rewire Play action', (p) => {
       const ev = p.events.find((e) => e.uuid === eventUuid);
       const action = ev?.actions[actionIndex];
       if (!ev || !action || action.op !== 'play') return;
-      if (isMediaSound(p, targetSoundId) && ev.actions.length > 1) {
-        throw new Error('Media BGM sounds require a single-action Event.');
+      if (isMediaSound(p, targetSoundId)) {
+        if (ev.actions.length > 1) {
+          throw new Error('Media BGM sounds require a single-action Event.');
+        }
+        delete action.delayMs;
+        ev.pitchSemitones = 0;
+        if (ev.bindings) ev.bindings = ev.bindings.filter((b) => b.target === 'gain');
       }
       action.soundId = targetSoundId;
     });
@@ -609,6 +993,23 @@ export class CommandModel {
         bank.entryEvents.push(droppedUuid);
       } else if (droppedKind === 'assets' && !bank.dynamicKeep.includes(droppedUuid)) {
         bank.dynamicKeep.push(droppedUuid);
+      } else if (droppedKind === 'sounds') {
+        const soundMap = new Map(p.sounds.map((s) => [s.uuid, s]));
+        const seen = new Set<string>();
+        const collectAssets = (sid: string) => {
+          if (seen.has(sid)) return;
+          seen.add(sid);
+          const s = soundMap.get(sid);
+          if (!s) return;
+          if (s.type === 'single') {
+            if (!bank.dynamicKeep.includes(s.assetId)) bank.dynamicKeep.push(s.assetId);
+          } else if (s.type === 'switch') {
+            for (const b of s.branches) collectAssets(b.soundId);
+          } else {
+            for (const c of s.children) collectAssets(c);
+          }
+        };
+        collectAssets(droppedUuid);
       } else if (droppedKind === 'banks' && droppedUuid !== bankUuid && !bank.dependencies.includes(droppedUuid)) {
         if (wouldCreateBankCycle(p.banks, bankUuid, droppedUuid)) {
           throw new Error('Cannot add dependency: cyclic SoundBank dependency is not allowed.');
@@ -661,12 +1062,23 @@ export class CommandModel {
 
   moveToWorkUnit(objectUuid: string, targetWorkUnitUuid: string) {
     this.execute('Move object to WorkUnit', (p) => {
-      for (const wu of p.workUnits) {
-        wu.objects = wu.objects.filter((u) => u !== objectUuid);
-      }
       const target = p.workUnits.find((w) => w.uuid === targetWorkUnitUuid);
-      if (target && !target.objects.includes(objectUuid)) {
-        target.objects.push(objectUuid);
+      if (!target) return;
+      const idsToMove = [objectUuid];
+      const snd = p.sounds.find((s) => s.uuid === objectUuid);
+      if (snd?.type === 'single') {
+        const sharedElsewhere = p.sounds.some(
+          (other) => other.uuid !== snd.uuid && other.type === 'single' && other.assetId === snd.assetId,
+        );
+        if (!sharedElsewhere) idsToMove.push(snd.assetId);
+      }
+      for (const moveId of idsToMove) {
+        for (const wu of p.workUnits) {
+          wu.objects = wu.objects.filter((u) => u !== moveId);
+        }
+        if (!target.objects.includes(moveId)) {
+          target.objects.push(moveId);
+        }
       }
     });
   }
@@ -856,6 +1268,9 @@ export class CommandModel {
     this.execute('Add blueprint node', (p) => {
       const ev = p.events.find((e) => e.uuid === eventUuid);
       if (!ev) return;
+      if (isMediaEvent(p, ev)) {
+        throw new Error('Media BGM sounds require a single-action Event.');
+      }
       const unwired = source.from === 'none';
       const after =
         source.from === 'none' || source.from === 'event'
@@ -865,7 +1280,7 @@ export class CommandModel {
             : undefined;
       const wireFields = unwired ? { unwired: true } : after ? { after } : {};
       const mode: BlueprintActionMode = op === 'setGain' ? 'setGainBus' : op;
-      const next = buildActionForMode(p, mode, wireFields);
+      const next = buildActionForMode(p, mode, wireFields, ev.actions.length >= 1);
       ev.actions.push(next);
       createdIdx = ev.actions.length - 1;
     });
@@ -900,7 +1315,12 @@ export class CommandModel {
         preserved.fadeMs = prev.fadeMs;
       }
 
-      const next = buildActionForMode(p, nextMode, preserved);
+      const next = buildActionForMode(p, nextMode, preserved, ev.actions.length > 1);
+      if (next.op === 'play' && isMediaSound(p, next.soundId)) {
+        delete next.delayMs;
+        ev.pitchSemitones = 0;
+        if (ev.bindings) ev.bindings = ev.bindings.filter((b) => b.target === 'gain');
+      }
       ev.actions[actionIndex] = next;
 
       // StopSelf cannot have downstream wires -> safely disconnect any downstream nodes
@@ -999,8 +1419,23 @@ export class CommandModel {
         }
       }
       if (kind === 'buses' && p.buses[0].uuid === uuid) throw new Error('Master bus is required');
+      const removedSound = kind === 'sounds' ? (array[index] as Sound) : undefined;
       array.splice(index, 1);
       for (const unit of p.workUnits) unit.objects = unit.objects.filter((v) => v !== uuid);
+
+      // Unified Audio Source cleanup: removing the sole single Sound for an Asset also removes its now-unused Asset.
+      if (removedSound?.type === 'single') {
+        const assetUuid = removedSound.assetId;
+        const stillReferencedBySound = p.sounds.some((s) => s.type === 'single' && s.assetId === assetUuid);
+        const stillKeptByBank = p.banks.some((b) => b.dynamicKeep.includes(assetUuid));
+        if (!stillReferencedBySound && !stillKeptByBank) {
+          const assetIndex = p.assets.findIndex((a) => a.uuid === assetUuid);
+          if (assetIndex >= 0) {
+            p.assets.splice(assetIndex, 1);
+            for (const unit of p.workUnits) unit.objects = unit.objects.filter((v) => v !== assetUuid);
+          }
+        }
+      }
     });
   }
 }
@@ -1035,6 +1470,7 @@ function buildActionForMode(
     fadeMs?: number;
     busId?: string;
   },
+  forbidMedia = false,
 ): Event['actions'][number] {
   const common = {
     ...(preserved.after ? { after: preserved.after } : {}),
@@ -1042,11 +1478,15 @@ function buildActionForMode(
     ...(preserved.delayMs && preserved.delayMs > 0 ? { delayMs: preserved.delayMs } : {}),
   };
   if (mode === 'play') {
-    const preferred =
-      p.sounds.find(
-        (s) => s.type !== 'single' || p.assets.find((a) => a.uuid === s.assetId)?.playbackMode !== 'media',
-      ) ?? p.sounds[0];
-    if (!preferred) throw new Error('Import audio first');
+    const bufferSound = p.sounds.find(
+      (s) => s.type !== 'single' || p.assets.find((a) => a.uuid === s.assetId)?.playbackMode !== 'media',
+    );
+    const preferred = forbidMedia ? bufferSound : (bufferSound ?? p.sounds[0]);
+    if (!preferred) {
+      throw new Error(
+        forbidMedia ? 'Import at least one Buffer (non-Media) audio asset first.' : 'Import audio first',
+      );
+    }
     return { op: 'play', soundId: preferred.uuid, ...common };
   }
   if (mode === 'setGainBus') {

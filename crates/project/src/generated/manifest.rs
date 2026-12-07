@@ -1198,6 +1198,10 @@ impl<'de> ::serde::Deserialize<'de> for RuntimeActionVariant4Value {
 #[doc = "      \"maximum\": 192000.0,"]
 #[doc = "      \"minimum\": 8000.0"]
 #[doc = "    },"]
+#[doc = "    \"spatial\": {"]
+#[doc = "      \"default\": false,"]
+#[doc = "      \"type\": \"boolean\""]
+#[doc = "    },"]
 #[doc = "    \"targetHash\": {"]
 #[doc = "      \"type\": \"string\","]
 #[doc = "      \"pattern\": \"^[0-9a-f]{64}$\""]
@@ -1234,6 +1238,8 @@ pub struct RuntimeAsset {
     pub playback_mode: RuntimeAssetPlaybackMode,
     #[serde(rename = "sampleRateHz")]
     pub sample_rate_hz: i64,
+    #[serde(default)]
+    pub spatial: bool,
     #[serde(rename = "targetHash")]
     pub target_hash: RuntimeAssetTargetHash,
     #[serde(rename = "trimDb", default = "defaults::runtime_asset_trim_db")]

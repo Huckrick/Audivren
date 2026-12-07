@@ -4,7 +4,7 @@ import type { MediaResources } from './media-resources.js';
 import type { ParameterStore } from './parameters.js';
 const good = (): Result<void> => ({ ok: true, value: undefined });
 const fail = (code: AudioError['code']): Result<never> => ({ ok: false, error: { code } });
-interface Instance { id: Id; assetId: Id; event: RuntimeEvent; handle: MusicHandle; loop: boolean; status: EventState; operation: number; release(): void; ownerId?: Id; emitterId?: Id; error?: AudioError; lastGain?: number }
+interface Instance { id: Id; assetId: Id; event: RuntimeEvent; handle: MusicHandle; loop: boolean; status: EventState; operation: number; release(): void; ownerId?: Id; emitterId?: Id; error?: AudioError; lastGain?: number; lastParams?: Map<Id, number | string> }
 /** Optional ordinary BGM executor; Buffer actions remain in EventEngine. */
 export class MediaEventEngine {
   private readonly events = new Map<Id, { event: RuntimeEvent; assetId: Id; soundId: Id; loop: boolean; fadeInMs: number; busId: Id; unwired: boolean }>();
@@ -29,19 +29,27 @@ export class MediaEventEngine {
   }
   hasEvent(id: Id): boolean { return this.events.has(id); }
   hasInstance(id: Id): boolean { return this.instances.has(id); }
-  private values(i: Instance) {
+  private values(i: Instance, commit = false) {
     const definition = this.events.get(i.event.id)!, sound = this.program.sounds.get(definition.soundId)!, asset = this.program.assets.get(i.assetId)!;
+    const prev = i.lastParams, next = commit ? new Map<Id, number | string>() : undefined;
     let gain = (asset.trimDb ?? 0) + sound.gainDb + (i.event.gainDb ?? 0), smoothing = 0;
     for (const binding of [...(sound.bindings ?? []), ...(i.event.bindings ?? [])]) {
       if (binding.target !== 'gain') throw new TypeError('Media only supports gain bindings');
-      gain += this.parameters.curve(binding.parameterId, { instanceId: i.id, ...(i.emitterId === undefined ? {} : { emitterId: i.emitterId }) }); smoothing = Math.max(smoothing, this.parameters.definitions.get(binding.parameterId)!.smoothingMs);
+      const scope = { instanceId: i.id, ...(i.emitterId === undefined ? {} : { emitterId: i.emitterId }) };
+      const cur = this.parameters.value(binding.parameterId, scope);
+      gain += this.parameters.curve(binding.parameterId, scope);
+      if (!prev || prev.get(binding.parameterId) !== cur) smoothing = Math.max(smoothing, this.parameters.definitions.get(binding.parameterId)!.smoothingMs);
+      next?.set(binding.parameterId, cur);
     }
     for (const o of sound.stateOffsets ?? []) {
-      const p = this.parameters.definitions.get(o.parameterId);
-      if (p && p.smoothingMs > smoothing) smoothing = p.smoothingMs;
-      if (this.parameters.value(o.parameterId) === o.value) gain += o.gainDb;
+      const p = this.parameters.definitions.get(o.parameterId), cur = this.parameters.value(o.parameterId);
+      if (p && (!prev || prev.get(o.parameterId) !== cur) && p.smoothingMs > smoothing) smoothing = p.smoothingMs;
+      if (cur === o.value) gain += o.gainDb;
+      next?.set(o.parameterId, cur);
     }
-    if (!Number.isFinite(gain) || gain < -2400 || gain > 720) throw new RangeError('Media gain range'); return { gain, smoothing };
+    if (!Number.isFinite(gain) || gain < -2400 || gain > 720) throw new RangeError('Media gain range');
+    if (next) i.lastParams = next;
+    return { gain, smoothing };
   }
   validateParameters(): Result<void> { try { for (const i of this.instances.values()) this.values(i); return good(); } catch { return fail('INVALID_ARGUMENT'); } }
   postEvent(id: Id, options: StandardPostOptions & { ownerId?: Id } = {}): Result<StandardEventHandle> {
@@ -66,7 +74,7 @@ export class MediaEventEngine {
     return new Promise((resolve) => { const cancel = this.scheduler.wakeAfter(0, () => { this.notifications.delete(cancel); callback(); resolve(); }); this.notifications.set(cancel, resolve); });
   }
   private start(i: Instance): void {
-    const operation = ++i.operation, value = this.values(i); i.status = 'Preparing';
+    const operation = ++i.operation, value = this.values(i, true); i.status = 'Preparing';
     // Invoke play before any await to preserve the actual caller's gesture.
     const definition = this.events.get(i.event.id)!;
     const playing = this.backend.playMusic(i.handle, { loop: i.loop, fadeMs: definition.fadeInMs, gainDb: value.gain, busId: definition.busId });
@@ -97,7 +105,7 @@ export class MediaEventEngine {
       this.timer = undefined;
       for (const i of this.instances.values()) if (i.status === 'Playing') {
         if (this.clock.state() === 'closed') { this.finish(i, { code: 'DISPOSED' }); continue; }
-        try { const value = this.values(i); if (value.gain !== i.lastGain) { const result = this.backend.setMusicGain!(i.handle, value.gain, value.smoothing); if (!result.ok) { this.backend.releaseMusic(i.handle); this.finish(i, result.error); } else i.lastGain = value.gain; } } catch { this.backend.releaseMusic(i.handle); this.finish(i, { code: 'BACKEND_FAILED' }); }
+        try { const value = this.values(i, true); if (value.gain !== i.lastGain) { const result = this.backend.setMusicGain!(i.handle, value.gain, value.smoothing); if (!result.ok) { this.backend.releaseMusic(i.handle); this.finish(i, result.error); } else i.lastGain = value.gain; } } catch { this.backend.releaseMusic(i.handle); this.finish(i, { code: 'BACKEND_FAILED' }); }
       }
       this.schedule();
     });

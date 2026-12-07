@@ -325,6 +325,7 @@ export interface AuthoringAsset {
   qualityClass: 'critical-sfx' | 'ordinary-sfx' | 'critical-ambience' | 'music' | 'ui';
   licenseRef: string;
   trimDb: number;
+  spatial?: boolean;
   [k: string]: unknown;
 }
 export interface LoopRegion {

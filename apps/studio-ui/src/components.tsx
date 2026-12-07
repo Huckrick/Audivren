@@ -62,6 +62,7 @@ export function NumberField({
   max,
   step = 1,
   unit = '',
+  disabled,
 }: {
   label: string;
   value: number;
@@ -70,6 +71,7 @@ export function NumberField({
   max?: number;
   step?: number;
   unit?: string;
+  disabled?: boolean;
 }) {
   const [text, setText] = useState(String(value));
   useEffect(() => setText(String(value)), [value]);
@@ -86,6 +88,7 @@ export function NumberField({
         min={min}
         max={max}
         step={step}
+        disabled={disabled}
         onChange={(e) => setText(e.target.value)}
         onBlur={() => {
           const n = Number(text);

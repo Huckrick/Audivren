@@ -11,7 +11,7 @@ import { SpatialViewport3D } from './spatial-viewport.js';
 import type { SceneLayers, SceneSnapshot } from './scene.js';
 
 type Handle = 'emitter' | 'listener' | 'range';
-type Plane = 'top' | 'side';
+type StageView = '3d' | 'top' | 'side';
 const scales = [5, 15, 30, 60, 120];
 const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n));
 const tenth = (n: number) => Math.round(n * 10) / 10;
@@ -88,7 +88,7 @@ export function SourceDirectionPad({ direction, onChange, t }: {
 function ScenePlane({ spatial, listenerPlaced, plane, scale, handle, onSelect, onChange, t }: {
   spatial: SpatialAuditionState;
   listenerPlaced: boolean;
-  plane: Plane;
+  plane: 'top' | 'side';
   scale: number;
   handle: Handle;
   onSelect: (handle: Handle) => void;
@@ -127,7 +127,6 @@ function ScenePlane({ spatial, listenerPlaced, plane, scale, handle, onSelect, o
     return `M${sx - r},${sy} a${r},${r} 0 0 ${clockwise} ${2 * r},0 Z`;
   };
 
-  // Prevent Emitter & Listener labels from colliding when handles are close
   const handlesClose = listenerPlaced && Math.hypot(sx - lx, sy - ly) < 34;
   const emitterLabelX = handlesClose && sx < lx ? sx - 11 : sx + 11;
   const emitterLabelAnchor = handlesClose && sx < lx ? 'end' : 'start';
@@ -205,7 +204,12 @@ function DistanceCurve({ spatial, range, listenerPlaced, t }: {
     .map((gain, index) => `${toX(index * limit / 80)},${toY(toDecibels(gain))}`).join(' ');
   return (
     <figure className="scene-distance-curve">
-      <figcaption>{t('场景距离衰减曲线', 'Scene Distance Attenuation Curve')}</figcaption>
+      <div className="curve-head-row">
+        <figcaption>{t('场景距离衰减曲线', 'Scene Distance Attenuation Curve')}</figcaption>
+        <span className="mono curve-range-badges">
+          ref {spatial.refDistance}m · max {spatial.maxDistance}m · k={spatial.rolloff}
+        </span>
+      </div>
       <svg viewBox="0 0 362 118" role="img" aria-label={t('场景距离衰减曲线', 'Scene Distance Attenuation Curve')}>
         <path d="M45 12V93H345 M45 52.5H345 M120 12V93 M195 12V93 M270 12V93 M345 12V93" className="spatial-axis" />
         <line x1={toX(spatial.refDistance)} x2={toX(spatial.refDistance)} y1="12" y2="93" className="spatial-near" />
@@ -235,6 +239,8 @@ export function SpatialView({
   listenerPlaced,
   isPlaying,
   targetLabel,
+  targetIsSpatial = true,
+  onEnableTargetSpatial,
   eventPicker,
   onChange,
   onTogglePlay,
@@ -246,16 +252,18 @@ export function SpatialView({
   listenerPlaced: boolean;
   isPlaying: boolean;
   targetLabel: string | undefined;
+  targetIsSpatial?: boolean;
+  onEnableTargetSpatial?: (() => void) | undefined;
   eventPicker?: ReactNode;
   onChange: (patch: Partial<SpatialAuditionState>) => void;
   onTogglePlay: () => void;
   rtpcPanel: ReactNode;
   t: Translate;
 }) {
-  const [plane, setPlane] = useState<Plane>('top');
+  const [stageView, setStageView] = useState<StageView>('3d');
   const [scale, setScale] = useState(30);
   const [handle, setHandle] = useState<Handle>('listener');
-  const [panel, setPanel] = useState<'3d' | 'distance' | 'rtpc'>('3d');
+  const [panel, setPanel] = useState<'distance' | 'rtpc'>('distance');
   const activePanel = panel === 'rtpc' && !rtpcPanel ? 'distance' : panel;
 
   const sceneSnapshot = useMemo<SceneSnapshot>(() => {
@@ -281,6 +289,8 @@ export function SpatialView({
   }, [scale, spatial, listenerPlaced, targetLabel, isPlaying, t]);
 
   const relAzimuth = listenerPlaced ? spatialRelAzimuthDeg(spatial) : null;
+  const inCoverage = !listenerPlaced || spatial.coverage === 'sphere'
+    || (spatial.coverage === 'upper' ? spatial.listenerY >= spatial.y - 1e-4 : spatial.listenerY <= spatial.y + 1e-4);
 
   return (
     <div className="spatial-audition-shell">
@@ -320,15 +330,34 @@ export function SpatialView({
         </div>
       </div>
 
-      {/* Main 2-column stage: Left = 2D Interactive Authoring Plane, Right = Live 3D View / Distance Curve / RTPC */}
-      <div className="spatial-grid">
-        <section className="spatial-stage-panel">
+      {targetLabel && !targetIsSpatial && (
+        <div className="notice warning spatial-2d-notice">
+          <span>
+            {t(
+              '当前事件关联的音频素材为默认 2D 资产（未开启 3D 开关），试听将按 2D 播放。',
+              'Linked audio assets for this event are 2D (3D switch is off) and will audition in 2D.',
+            )}
+          </span>
+          {onEnableTargetSpatial && (
+            <button type="button" className="btn compact blue" onClick={onEnableTargetSpatial}>
+              {t('开启素材 3D 开关', 'Enable 3D on Assets')}
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Main 2-column Stage: Left = Hero 3D Viewport (with 2D Top/Side switch), Right = Distance Curve + Fixed Range Values / RTPC */}
+      <div className="spatial-grid spatial-audition-grid">
+        <section className="spatial-stage-panel spatial-stage-hero">
           <div className="spatial-panel-bar">
-            <div className="segmented-pills">
-              <button type="button" className={plane === 'top' ? 'active' : ''} aria-pressed={plane === 'top'} onClick={() => setPlane('top')}>
+            <div className="segmented-pills" role="group" aria-label={t('视窗投影', 'Stage projection')}>
+              <button type="button" className={stageView === '3d' ? 'active' : ''} aria-pressed={stageView === '3d'} onClick={() => setStageView('3d')}>
+                {t('3D 视窗', '3D View')}
+              </button>
+              <button type="button" className={stageView === 'top' ? 'active' : ''} aria-pressed={stageView === 'top'} onClick={() => setStageView('top')}>
                 {t('俯视 X/Z 平面', 'Top view · X/Z')}
               </button>
-              <button type="button" className={plane === 'side' ? 'active' : ''} aria-pressed={plane === 'side'} onClick={() => setPlane('side')}>
+              <button type="button" className={stageView === 'side' ? 'active' : ''} aria-pressed={stageView === 'side'} onClick={() => setStageView('side')}>
                 {t('侧视 Y/Z 平面', 'Side view · Y/Z')}
               </button>
             </div>
@@ -338,16 +367,33 @@ export function SpatialView({
           </div>
 
           <div className="spatial-plane-wrap">
-            <ScenePlane
-              spatial={spatial}
-              listenerPlaced={listenerPlaced}
-              plane={plane}
-              scale={scale}
-              handle={handle}
-              onSelect={setHandle}
-              onChange={onChange}
-              t={t}
-            />
+            {stageView === '3d' ? (
+              <div className="spatial-3d-wrap">
+                <SpatialViewport3D
+                  snapshot={sceneSnapshot}
+                  bottomHint={t('拖动发声体/听者移位（按住 Shift 调高度 Y）· 空白处旋转视角', 'Drag emitter/listener on XZ (Shift for Y height) · Drag space to orbit')}
+                  onDragObject={(target, [x, y, z]) => {
+                    if (target === 'listener') onChange({ listenerX: x, listenerY: y, listenerZ: z });
+                    else onChange({ x, y, z });
+                  }}
+                  onGroundClick={([gx, gz]) => {
+                    if (!listenerPlaced) onChange({ listenerX: gx, listenerZ: gz });
+                  }}
+                  t={t}
+                />
+              </div>
+            ) : (
+              <ScenePlane
+                spatial={spatial}
+                listenerPlaced={listenerPlaced}
+                plane={stageView}
+                scale={scale}
+                handle={handle}
+                onSelect={setHandle}
+                onChange={onChange}
+                t={t}
+              />
+            )}
             {!listenerPlaced && (
               <p className="place-listener-hint">
                 {t('在平面上点击放置试听听者。', 'Click the map to place the audition listener.')}
@@ -355,27 +401,41 @@ export function SpatialView({
             )}
           </div>
 
-          <div className="spatial-panel-footer">
-            <div className="button-row spatial-handle-picker">
-              {([
-                ['emitter', t('发声体', 'Emitter')],
-                ['listener', t('听者', 'Listener')],
-                ['range', t('距离范围', 'Distance range')],
-              ] as const).map(([id, label]) => (
-                <button key={id} className="btn compact" aria-pressed={handle === id} onClick={() => setHandle(id)}>
-                  {label}
-                </button>
-              ))}
-            </div>
+          <div className="spatial-panel-footer spatial-hero-footer">
+            {stageView === '3d' ? (
+              <div className="spatial-pose-strip mono">
+                <span>
+                  {t('发声体', 'Emitter')} ({spatial.x}, {spatial.y}, {spatial.z})
+                </span>
+                <span>
+                  {t('听者', 'Listener')} {listenerPlaced ? `(${spatial.listenerX}, ${spatial.listenerY}, ${spatial.listenerZ})` : '—'}
+                </span>
+                {listenerPlaced && spatial.coverage !== 'sphere' && (
+                  <span className={`chip ${inCoverage ? 'success' : 'warning'}`} style={{ height: 20, fontSize: 10 }}>
+                    {inCoverage ? t('在半球覆盖内', 'In coverage') : t('半球背面静音', 'Outside hemisphere')}
+                  </span>
+                )}
+              </div>
+            ) : (
+              <div className="button-row spatial-handle-picker">
+                {([
+                  ['emitter', t('发声体', 'Emitter')],
+                  ['listener', t('听者', 'Listener')],
+                  ['range', t('距离范围', 'Distance range')],
+                ] as const).map(([id, label]) => (
+                  <button key={id} className="btn compact" aria-pressed={handle === id} onClick={() => setHandle(id)}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
+        {/* Right Panel: Distance Curve + Fixed Range & Coverage Values directly beneath it, or RTPC Curves */}
         <section className="spatial-stage-panel">
           <div className="spatial-panel-bar">
             <div className="segmented-pills">
-              <button type="button" className={activePanel === '3d' ? 'active' : ''} aria-pressed={activePanel === '3d'} onClick={() => setPanel('3d')}>
-                {t('3D 视窗', '3D View')}
-              </button>
               <button type="button" className={activePanel === 'distance' ? 'active' : ''} aria-pressed={activePanel === 'distance'} onClick={() => setPanel('distance')}>
                 {t('距离范围', 'Distance range')}
               </button>
@@ -388,14 +448,48 @@ export function SpatialView({
           </div>
 
           <div className="spatial-right-body">
-            {activePanel === '3d' && (
-              <div className="spatial-3d-wrap">
-                <SpatialViewport3D snapshot={sceneSnapshot} t={t} />
-              </div>
-            )}
             {activePanel === 'distance' && (
-              <div className="spatial-curve-wrap">
+              <div className="spatial-attenuation-panel">
                 <DistanceCurve spatial={spatial} range={scale} listenerPlaced={listenerPlaced} t={t} />
+                <div className="spatial-fixed-range-box">
+                  <Select
+                    label={t('发声覆盖', 'Emitter coverage')}
+                    value={spatial.coverage}
+                    onChange={(coverage) => onChange({ coverage: coverage as SpatialAuditionState['coverage'] })}
+                  >
+                    <option value="sphere">{t('球形', 'Full sphere')}</option>
+                    <option value="upper">{t('上半球', 'Upper hemisphere')}</option>
+                    <option value="lower">{t('下半球', 'Lower hemisphere')}</option>
+                  </Select>
+                  <div className="three-columns spatial-range-inputs">
+                    <NumberField
+                      label={t('参考距离', 'Reference distance')}
+                      value={spatial.refDistance}
+                      min={0.1}
+                      max={spatial.maxDistance}
+                      step={0.1}
+                      unit="m"
+                      onChange={(refDistance) => onChange({ refDistance })}
+                    />
+                    <NumberField
+                      label={t('衰减距离上限', 'Falloff limit')}
+                      value={spatial.maxDistance}
+                      min={spatial.refDistance}
+                      max={120}
+                      step={0.1}
+                      unit="m"
+                      onChange={(maxDistance) => onChange({ maxDistance })}
+                    />
+                    <NumberField
+                      label={t('滚降系数', 'Rolloff factor')}
+                      value={spatial.rolloff}
+                      min={0}
+                      max={8}
+                      step={0.1}
+                      onChange={(rolloff) => onChange({ rolloff })}
+                    />
+                  </div>
+                </div>
               </div>
             )}
             {rtpcPanel && (
@@ -422,46 +516,8 @@ export function SpatialView({
         </section>
       </div>
 
-      {/* Compact Attenuation, Orientation, Coordinates & Live Monitor Deck */}
+      {/* Compact Orientation, Monitor Output & Exact Coordinates Deck */}
       <section className="section spatial-controls-deck">
-        <div className="spatial-setting-grid">
-          <Select
-            label={t('发声覆盖', 'Emitter coverage')}
-            value={spatial.coverage}
-            onChange={(coverage) => onChange({ coverage: coverage as SpatialAuditionState['coverage'] })}
-          >
-            <option value="sphere">{t('球形', 'Full sphere')}</option>
-            <option value="upper">{t('上半球', 'Upper hemisphere')}</option>
-            <option value="lower">{t('下半球', 'Lower hemisphere')}</option>
-          </Select>
-          <NumberField
-            label={t('参考距离', 'Reference distance')}
-            value={spatial.refDistance}
-            min={0.1}
-            max={spatial.maxDistance}
-            step={0.1}
-            unit="m"
-            onChange={(refDistance) => onChange({ refDistance })}
-          />
-          <NumberField
-            label={t('衰减距离上限', 'Falloff limit')}
-            value={spatial.maxDistance}
-            min={spatial.refDistance}
-            max={120}
-            step={0.1}
-            unit="m"
-            onChange={(maxDistance) => onChange({ maxDistance })}
-          />
-          <NumberField
-            label={t('滚降系数', 'Rolloff factor')}
-            value={spatial.rolloff}
-            min={0}
-            max={8}
-            step={0.1}
-            onChange={(rolloff) => onChange({ rolloff })}
-          />
-        </div>
-
         <div className="spatial-bottom-row">
           <label className="field spatial-yaw-field">
             <span>{t('听者朝向角 (Listener Yaw)', 'Listener Yaw')} <small className="mono">{spatial.yawDeg}°</small></span>

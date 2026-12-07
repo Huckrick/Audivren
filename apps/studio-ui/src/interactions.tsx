@@ -137,6 +137,7 @@ export interface DragPayload {
   kind: Kind | 'workUnit';
   uuid: string;
   name: string;
+  stateValue?: string;
 }
 
 export function startObjectDrag(e: ReactDragEvent, payload: DragPayload) {
@@ -151,7 +152,12 @@ export function readObjectDrag(e: ReactDragEvent): DragPayload | null {
   try {
     const parsed = JSON.parse(raw) as Partial<DragPayload>;
     if (parsed.kind && parsed.uuid) {
-      return { kind: parsed.kind, uuid: parsed.uuid, name: parsed.name ?? '' };
+      return {
+        kind: parsed.kind,
+        uuid: parsed.uuid,
+        name: parsed.name ?? '',
+        ...(typeof parsed.stateValue === 'string' ? { stateValue: parsed.stateValue } : {}),
+      };
     }
   } catch {
     return null;

@@ -56,10 +56,10 @@ export function validateRuntimeProgram(input: RuntimeManifest, bankInput: Runtim
   const bufferSpecs: ResourceSpec[] = [], mediaSpecs: ResourceSpec[] = [], resident = new Set<Id>();
   for (const a of m.assets) {
     if (!a) reject(); add(a.id);
-    if (!sint(a.frames) || a.frames <= 0 || !intRange(a.sampleRateHz, 8000, 96000) || (a.channels !== 1 && a.channels !== 2) || !/^[a-f0-9]{64}$/.test(a.targetHash) || !db(a.trimDb ?? 0)) reject();
+    if (!sint(a.frames) || a.frames <= 0 || !intRange(a.sampleRateHz, 8000, 96000) || (a.channels !== 1 && a.channels !== 2) || !/^[a-f0-9]{64}$/.test(a.targetHash) || !db(a.trimDb ?? 0) || (a.spatial !== undefined && !bool(a.spatial))) reject();
     const media = a.playbackMode === 'media';
     if ((!media && a.playbackMode !== 'buffer') || !['resident', 'on-demand', 'media'].includes(a.loadPolicy) || media !== (a.loadPolicy === 'media')) reject();
-    if (media && !allowMedia) reject('UNSUPPORTED_FEATURE');
+    if (media && (!allowMedia || a.spatial)) reject('UNSUPPORTED_FEATURE');
     if (a.frames / a.sampleRateHz > (media ? 3600 : 30)) reject('BUDGET_EXCEEDED');
     if (!arr(a.variants) || a.variants.length !== 1) reject('UNSUPPORTED_FEATURE'); const v = a.variants[0]!;
     if (!v || !path(v.url) || !['pcm', 'opus'].includes(v.codec) || v.mime !== (v.codec === 'pcm' ? 'audio/wav' : 'audio/ogg; codecs=opus') || !sint(v.bytes) || v.bytes <= 0 || v.bytes > 26214400) reject();

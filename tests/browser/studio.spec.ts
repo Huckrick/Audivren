@@ -60,9 +60,11 @@ test('WP06 Studio end-to-end: starter project, edit, build, audition, and static
     await page.getByRole('button', { name: /载入 CC0 示例工程|Load CC0 Starter/ }).first().click();
     await expect(page.locator('.project-title strong')).toHaveText('Station_01.audproj', { timeout: 10000 });
 
-    // Verify dual explorers render Wwise hierarchy + WorkUnit-grouped events and waveform peaks load
+    // Verify dual explorers render unified 4-tab Audio/Containers + WorkUnit-grouped events and waveform peaks load
     await expect(page.locator('.explorer')).toHaveCount(2);
+    await expect(page.locator('.explorer').first().locator('.explorer-tabs button')).toHaveCount(4);
     await expect(page.locator('.waveform svg').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('.source-container-card')).toBeVisible();
     await expect(page.locator('.explorer-b .wwise-folder')).toHaveCount(2);
 
     // Verify balanced bottom dock (Monitor has spacious coordinate chart >= 45% width and zero text clipping)
@@ -85,11 +87,13 @@ test('WP06 Studio end-to-end: starter project, edit, build, audition, and static
     await mkdir(resolve(root, 'reports/WP06'), { recursive: true });
     await page.screenshot({ path: resolve(root, 'reports/WP06/studio-desktop.png') });
 
-    // Select a Sound object (SFX_Impact_Layer) -> MUST NOT show Event Blueprint, DOES show RTPC & State Bindings!
+    // Select a Container (SFX_Impact_Layer) -> shows Container editor + RTPC & State Bindings, MUST NOT show Event Blueprint!
     await page.locator('.explorer').first().locator('.wwise-row', { hasText: 'SFX_Impact_Layer' }).first().click();
     await expect(page.locator('.editor-tabs button', { hasText: /事件蓝图|Event Blueprint/ })).toHaveCount(0);
+    await page.screenshot({ path: resolve(root, 'reports/WP06/studio-container.png') });
     await page.locator('.editor-tabs button', { hasText: /RTPC \/ State 绑定|RTPC & State Bindings/ }).click();
-    await expect(page.locator('.state-offset-row')).toHaveCount(1);
+    await expect(page.locator('.wwise-state-group-card')).toHaveCount(1);
+    await expect(page.locator('.state-offset-row')).toHaveCount(2);
     await page.screenshot({ path: resolve(root, 'reports/WP06/studio-sound-bindings.png') });
 
     // Open Event Blueprint on sfx.combo_hit -> pure wire-driven DAG (NO parallel/sequential buttons inside nodes!)
@@ -177,29 +181,103 @@ test('WP06 Studio end-to-end: starter project, edit, build, audition, and static
     await expect(page.locator('.ue-node')).toHaveCount(5);
     await expect(page.locator('.ue-wire')).toHaveCount(5);
 
-    // Select first asset to test Inspector edit + Undo
-    await page.locator('.explorer').first().getByRole('button', { name: /Audio/ }).click();
-    await page.locator('.explorer').first().locator('.wwise-row').first().click();
-    await expect(page.locator('.editor-heading h1')).toHaveText('UI_Click_01.wav');
-    const nameInput = page.getByLabel(/对象名称|Object name/);
-    await nameInput.fill('UI_Click_Edited.wav');
-    await nameInput.press('Enter');
-    await expect(page.locator('.editor-heading h1')).toHaveText('UI_Click_Edited.wav');
-    await page.getByRole('button', { name: 'Undo' }).click();
-    await expect(page.locator('.editor-heading h1')).toHaveText('UI_Click_01.wav');
+    // Select UI_Click_01 in unified Audio tab to test inline Container setup, 3D toggle, Mono↔Stereo conversion & Undo
+    await page.locator('.explorer').first().getByRole('button', { name: /A Audio/ }).click();
+    await page.locator('.explorer').first().locator('.wwise-row', { hasText: 'UI_Click_01' }).first().click();
+    await expect(page.locator('.editor-heading h1')).toHaveText('UI_Click_01');
+    await expect(page.locator('.source-container-card .source-parent-pill', { hasText: 'UI_Click_Random' })).toBeVisible();
+    const spatialToggle = page.locator('.spatial-asset-toggle input[type="checkbox"]');
+    await expect(spatialToggle).not.toBeChecked();
+    await expect(page.getByText('2D Default Audio', { exact: true })).toBeVisible();
+    await spatialToggle.check();
+    await expect(page.getByText('3D Spatial Asset', { exact: true })).toBeVisible();
+    await expect(page.locator('.spatial-mono-tip')).toBeVisible();
 
-    // Check 3D Spatial Audition tab renders both 2D radar and three.js WebGL canvas
+    // Real lossless Stereo -> Mono -> Stereo conversion with instant waveform/metadata update & Undo
+    await page.locator('.channel-convert-row').getByRole('button', { name: /Convert to Mono/ }).click();
+    await expect(page.getByText('1 · Mono', { exact: true })).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('.spatial-mono-tip')).toHaveCount(0);
+    await expect(page.locator('.waveform svg')).toHaveCount(1);
+    await page.locator('.channel-convert-row').getByRole('button', { name: /Convert to Stereo/ }).click();
+    await expect(page.getByText('2 · Stereo', { exact: true })).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('.waveform svg')).toHaveCount(2);
+    for (let i = 0; i < 3; i++) {
+      await page.getByRole('button', { name: 'Undo' }).click();
+    }
+    await expect(page.getByText('2D Default Audio', { exact: true })).toBeVisible();
+    await expect(page.getByText('2 · Stereo', { exact: true })).toBeVisible();
+
+    // Directly set up a Container from inside the Audio Source editor, switch mode in-place, then Undo cleanly
+    await page.locator('.source-container-card').getByRole('button', { name: 'Wrap in Random', exact: true }).click();
+    await expect(page.locator('.editor-heading h1')).toHaveText('UI_Click_01_Random');
+    await page.getByRole('group', { name: 'Container playback mode' }).getByRole('button', { name: 'Sequence', exact: true }).click();
+    await expect(page.getByText('PLAYLIST · SEQUENCE', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await page.getByRole('button', { name: 'Undo' }).click();
+
+    // Wwise Game Syncs & States E2E: grouped Syncs tree, State CRUD, Matrix edit, Set State Event creation & Blueprint +State
+    const explorerA = page.locator('.explorer').first();
+    await explorerA.getByRole('button', { name: 'A Syncs' }).click();
+    await expect(explorerA.locator('.wwise-folder')).toHaveCount(3);
+    await explorerA.locator('.wwise-row', { hasText: 'State_Gameplay' }).first().click();
+    await expect(page.locator('.editor-heading h1')).toHaveText('State_Gameplay');
+    await expect(page.locator('.state-matrix-table')).toBeVisible();
+    await expect(page.locator('.state-matrix-obj-link', { hasText: 'SFX_Impact_Layer' })).toBeVisible();
+
+    // Add a new State, edit its Matrix dB offset, live-activate it, and capture State Group screenshot
+    await page.getByLabel('New state name').fill('Paused');
+    await page.getByRole('button', { name: 'Add State', exact: true }).click();
+    await expect(page.getByText('3 states', { exact: true })).toBeVisible();
+    const pausedDbInput = page.getByLabel('SFX_Impact_Layer Paused dB');
+    await pausedDbInput.fill('-12');
+    await pausedDbInput.press('Enter');
+    await page.locator('.sync-member-row').filter({ has: page.getByLabel('State name Paused') }).getByRole('button', { name: 'Test', exact: true }).click();
+    await expect(page.getByText('Global · Paused', { exact: true })).toBeVisible();
+    await page.screenshot({ path: resolve(root, 'reports/WP06/studio-state-group.png'), animations: 'disabled' });
+
+    // Inline State rename migrates Matrix + child row, then 1-click creates a wired Set State Event in Blueprint
+    const renamePaused = page.getByLabel('State name Paused');
+    await renamePaused.fill('PauseMenu');
+    await renamePaused.press('Enter');
+    await expect(page.getByLabel('State name PauseMenu')).toBeVisible();
+    await expect(page.getByLabel('SFX_Impact_Layer PauseMenu dB')).toHaveValue('-12');
+    await page.locator('.sync-member-row').nth(2).getByRole('button', { name: 'New Event', exact: true }).click();
+    await expect(page.locator('.ue-blueprint-viewport')).toBeVisible();
+    await expect(page.locator('.ue-node.ue-setState')).toHaveCount(1);
+    await expect(page.locator('.ue-node.ue-unwired')).toHaveCount(0);
+    await page.locator('.ue-hud-bottom button', { hasText: '+ State' }).click();
+    await expect(page.locator('.ue-node.ue-setState')).toHaveCount(2);
+    await expect(page.locator('.ue-node.ue-unwired')).toHaveCount(1);
+    // Undo all 5 Game Sync mutations cleanly back to original Station_01 state
+    for (let i = 0; i < 5; i++) {
+      await page.getByRole('button', { name: 'Undo' }).click();
+    }
+    await explorerA.getByRole('button', { name: /A Audio/ }).click();
+    await page.locator('.explorer').first().locator('.wwise-row', { hasText: 'UI_Click_01' }).first().click();
+    await expect(page.locator('.editor-heading h1')).toHaveText('UI_Click_01');
+
+    const nameInput = page.getByLabel(/对象名称|Object name/);
+    await nameInput.fill('UI_Click_Edited');
+    await nameInput.press('Enter');
+    await expect(page.locator('.editor-heading h1')).toHaveText('UI_Click_Edited');
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(page.locator('.editor-heading h1')).toHaveText('UI_Click_01');
+
+    // Check 3D Spatial Audition tab opens in Hero 3D View with Distance Attenuation Curve + fixed range controls
     await page.getByRole('button', { name: /3D 试听|3D Audition/ }).click();
     await expect(page.getByText('No listener reported', { exact: true })).toBeVisible();
     await expect(page.locator('[data-game-listener]')).toHaveCount(0);
     await page.getByRole('button', { name: 'Event Audition', exact: true }).click();
-    await expect(page.locator('.radar-stage')).toBeVisible();
-    await page.locator('.spatial-grid .spatial-stage-panel').last().getByRole('button', { name: 'Distance range' }).click();
+    await expect(page.locator('.vp3d-shell')).toBeVisible();
     await expect(page.getByRole('img', { name: 'Scene Distance Attenuation Curve' })).toBeVisible();
+    await page.getByRole('button', { name: 'Top view · X/Z', exact: true }).click();
+    await expect(page.locator('.radar-stage')).toBeVisible();
+    await page.getByRole('button', { name: '3D View', exact: true }).click();
     const listenerYaw = page.getByRole('slider', { name: /Listener Yaw/ });
     await listenerYaw.fill('45');
     await page.getByRole('button', { name: 'Reset Position' }).click();
     await expect(listenerYaw).toHaveValue('0');
+    await page.getByText('Coordinates', { exact: true }).click();
     await expect(page.getByLabel('Emitter Z')).toHaveValue('-1');
 
     await page.getByRole('button', { name: 'Mixer', exact: true }).click();
@@ -318,7 +396,7 @@ test('Studio drop, explicit Bank membership, repeatable Event deletion and unsav
       transfer.items.add(new File([new Uint8Array(bytes)], 'Dropped.wav', { type: 'audio/wav' }));
       element.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
     }, [...tone]);
-    await expect(page.locator('.editor-heading h1')).toHaveText('Dropped.wav');
+    await expect(page.locator('.editor-heading h1')).toHaveText('Dropped');
     const guardActive = () => page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })));
     expect(await guardActive()).toBe(true);
     await page.getByRole('button', { name: 'Save', exact: true }).click();
@@ -328,8 +406,8 @@ test('Studio drop, explicit Bank membership, repeatable Event deletion and unsav
     }).toEqual([1, 1, 0, 0]);
     await expect.poll(guardActive).toBe(false);
 
+    // Unified Audio tab already shows Dropped right in Explorer A (no separate Hierarchy tab switch needed!)
     const explorer = page.locator('.explorer').first();
-    await explorer.getByRole('button', { name: 'A Hierarchy', exact: true }).click();
     const sound = explorer.locator('.wwise-row', { hasText: 'Dropped' });
     await sound.click({ button: 'right' });
     await page.getByText('Create Play Event', { exact: true }).click();
@@ -378,13 +456,19 @@ test('Studio spatial editing moves the listener, auditions coverage, and drives 
     await expect(page.locator('.project-title strong')).toHaveText('Station_01.audproj');
     const explorer = page.locator('.explorer').first();
     await explorer.getByRole('button', { name: 'A Syncs' }).click();
-    await explorer.getByRole('button', { name: 'Import A' }).click();
+    await explorer.getByRole('button', { name: 'New RTPC', exact: true }).click();
     await expect(page.locator('.editor-heading h1')).toHaveText('RTPC_4');
 
     await page.getByRole('button', { name: '3D Audition', exact: true }).click();
     await page.getByRole('button', { name: 'Event Audition', exact: true }).click();
+    // Selecting a 2D event shows the 2D-asset notice; switching to the 3D event clears it
+    await page.getByRole('combobox', { name: 'Scene Event' }).selectOption({ label: 'ui.confirm' });
+    await expect(page.locator('.spatial-2d-notice')).toBeVisible();
     await page.getByRole('combobox', { name: 'Scene Event' }).selectOption({ label: 'sfx.spatial_ping' });
+    await expect(page.locator('.spatial-2d-notice')).toHaveCount(0);
+    await expect(page.locator('.vp3d-shell')).toBeVisible();
     await page.getByRole('combobox', { name: 'View scale' }).selectOption('15');
+    await page.getByRole('button', { name: 'Top view · X/Z', exact: true }).click();
     const plane = page.getByRole('application', { name: 'Top view · X/Z' });
     await plane.scrollIntoViewIfNeeded();
     await expect(page.getByRole('button', { name: 'Audition sfx.spatial_ping (Space)' })).toBeDisabled();
@@ -417,6 +501,13 @@ test('Studio spatial editing moves the listener, auditions coverage, and drives 
     await page.getByRole('combobox', { name: 'Emitter coverage' }).selectOption('lower');
     await expect(output).toHaveAttribute('data-signal', 'true');
     await page.getByRole('button', { name: 'Stop 3D (Space)' }).click();
+
+    // Switch back to 3D View with Lower hemisphere active & capture visual review screenshot
+    await page.getByRole('button', { name: '3D View', exact: true }).click();
+    await expect(page.locator('.vp3d-shell')).toBeVisible();
+    await page.locator('.editor-scroll').evaluate((element) => element.scrollTo(0, 0));
+    await mkdir(reportDir, { recursive: true });
+    await page.screenshot({ path: join(reportDir, 'studio-spatial-3d-hemisphere.png') });
 
     await page.getByRole('button', { name: 'View RTPC Curves' }).click();
     const rtpc = page.getByRole('combobox', { name: 'RTPC curve' });

@@ -366,6 +366,13 @@ fn validate_semantics(kind: DocumentKind, v: &Value) -> Result<(), Vec<Validatio
                 "Media policy/mode mismatch",
             ));
         }
+        if is_media && asset["spatial"] == true {
+            errors.push(issue(
+                "UNSUPPORTED_FEATURE",
+                &format!("/assets/{idx}/spatial"),
+                "Media assets are 2D-only and do not support 3D spatialization",
+            ));
+        }
         if authoring {
             if !valid_path(asset["path"].as_str().unwrap_or_default()) {
                 errors.push(issue(
@@ -455,6 +462,10 @@ fn validate_semantics(kind: DocumentKind, v: &Value) -> Result<(), Vec<Validatio
         if sound["type"] == "random" {
             let weights = array(sound, "weights");
             if weights.len() != children.len()
+                || weights.iter().any(|w| {
+                    !w.as_f64()
+                        .is_some_and(|x| x.is_finite() && (0.0..=1e9).contains(&x))
+                })
                 || !weights.iter().any(|w| w.as_f64().is_some_and(|x| x > 0.0))
             {
                 errors.push(issue(
@@ -463,12 +474,20 @@ fn validate_semantics(kind: DocumentKind, v: &Value) -> Result<(), Vec<Validatio
                     "Invalid random weights",
                 ));
             }
-            for field in ["randomGainDb", "randomPitchSemitones"] {
-                if sound[field]["min"].as_f64() > sound[field]["max"].as_f64() {
+            for (field, lo, hi) in [
+                ("randomGainDb", -120.0, 24.0),
+                ("randomPitchSemitones", -48.0, 48.0),
+            ] {
+                let min = sound[field]["min"].as_f64();
+                let max = sound[field]["max"].as_f64();
+                if !min.is_some_and(|x| x.is_finite() && (lo..=hi).contains(&x))
+                    || !max.is_some_and(|x| x.is_finite() && (lo..=hi).contains(&x))
+                    || min > max
+                {
                     errors.push(issue(
                         "INVALID_ARGUMENT",
                         "/sounds",
-                        "Reversed random range",
+                        "Invalid or reversed random range",
                     ));
                 }
             }
@@ -732,14 +751,22 @@ fn validate_semantics(kind: DocumentKind, v: &Value) -> Result<(), Vec<Validatio
                 }
                 previous = Some(input);
             }
-        } else if !array(param, "values").contains(&param["default"])
-            || (param["type"] == "state" && param["scope"] != "global")
-        {
-            errors.push(issue(
-                "INVALID_ARGUMENT",
-                "/params",
-                "Invalid discrete parameter default/scope",
-            ));
+        } else {
+            let vals = array(param, "values");
+            let mut seen_vals = HashSet::new();
+            let dup = vals
+                .iter()
+                .any(|v| v.as_str().map(|s| !seen_vals.insert(s)).unwrap_or(true));
+            if dup
+                || !vals.contains(&param["default"])
+                || (param["type"] == "state" && param["scope"] != "global")
+            {
+                errors.push(issue(
+                    "INVALID_ARGUMENT",
+                    "/params",
+                    "Invalid discrete parameter values/default/scope",
+                ));
+            }
         }
     }
     if authoring {

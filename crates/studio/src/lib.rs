@@ -1,7 +1,10 @@
 //! Project-scoped editor host; shared by Tauri and the loopback development UI.
 pub mod aapi;
 use audivren_compiler::{registry::synchronize_registry, BuildOptions, CompilerHost};
-use audivren_media::{decode_lossless, probe, project_path, read_bounded, sha256};
+use audivren_media::{
+    convert_channels, decode_lossless, encode_wav_bytes, probe, project_path, read_bounded, sha256,
+    ChannelMixMode,
+};
 use audivren_project::{validate_document, DocumentKind, MAX_DOCUMENT_BYTES};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -150,6 +153,14 @@ pub enum Request {
     },
     MediaPeaks {
         asset_id: String,
+        path: Option<String>,
+        source_hash: Option<String>,
+    },
+    MediaConvertChannels {
+        path: String,
+        source_hash: String,
+        target_channels: u16,
+        mode: Option<ChannelMixMode>,
     },
     CompilerBuild {
         codec: String,
@@ -366,23 +377,51 @@ impl StudioHost {
             Request::ProjectPreflight { project, codec } => {
                 audivren_compiler::preflight(project, &codec).map_err(|e| e.code)
             }
-            Request::ProjectValidate { project } => Ok(
-                match validate_document(DocumentKind::Project, &bytes(&project)?) {
-                    Ok(()) => json!({"valid":true,"issues":[]}),
-                    Err(issues) => json!({"valid":false,"issues":issues}),
-                },
-            ),
+            Request::ProjectValidate { mut project } => {
+                if let Ok(s) = lock(&self.session) {
+                    if project["projectId"] == s.project["projectId"] {
+                        project["registry"] = s.project["registry"].clone();
+                        drop(s);
+                        let _ = synchronize_registry(&mut project);
+                    }
+                }
+                Ok(
+                    match validate_document(DocumentKind::Project, &bytes(&project)?) {
+                        Ok(()) => json!({"valid":true,"issues":[]}),
+                        Err(issues) => json!({"valid":false,"issues":issues}),
+                    },
+                )
+            }
             Request::MediaProbe { asset_id } => {
-                let (_, data) = self.source(&asset_id)?;
+                let (_, _, data) = self.source(&asset_id)?;
                 Ok(json!(probe(&decode_lossless(&data)?)))
             }
-            Request::MediaPeaks { asset_id } => {
-                let (asset, data) = self.source(&asset_id)?;
-                let hash = sha256(&data);
-                if asset["sourceHash"] != hash {
-                    return Err("SOURCE_HASH_MISMATCH".into());
-                }
-                let root = lock(&self.session)?.root.clone();
+            Request::MediaPeaks {
+                asset_id,
+                path,
+                source_hash,
+            } => {
+                let (root, hash, data) = if let (Some(rel), Some(expected)) = (path, source_hash) {
+                    let lower = rel.to_ascii_lowercase();
+                    if !lower.ends_with(".wav") && !lower.ends_with(".flac") {
+                        return Err("INVALID_PATH".into());
+                    }
+                    let root = lock(&self.session)?.root.clone();
+                    let file = project_path(&root, &rel, false)?;
+                    let bytes = read_bounded(&file, MAX_IMPORT)?;
+                    let actual = sha256(&bytes);
+                    if actual != expected {
+                        return Err("SOURCE_HASH_MISMATCH".into());
+                    }
+                    (root, actual, bytes)
+                } else {
+                    let (root, asset, bytes) = self.source(&asset_id)?;
+                    let actual = sha256(&bytes);
+                    if asset["sourceHash"] != actual {
+                        return Err("SOURCE_HASH_MISMATCH".into());
+                    }
+                    (root, actual, bytes)
+                };
                 let cache = format!(".audivren/peaks/{hash}.json");
                 if let Ok(path) = project_path(&root, &cache, false) {
                     let v = read_bounded(&path, 2 * 1024 * 1024)?;
@@ -413,6 +452,58 @@ impl StudioHost {
                 atomic(&root, &cache, &bytes(&v)?)?;
                 Ok(v)
             }
+            Request::MediaConvertChannels {
+                path,
+                source_hash,
+                target_channels,
+                mode,
+            } => {
+                let lower = path.to_ascii_lowercase();
+                if !lower.ends_with(".wav") && !lower.ends_with(".flac") {
+                    return Err("INVALID_PATH".into());
+                }
+                let root = lock(&self.session)?.root.clone();
+                let source_file = project_path(&root, &path, false)?;
+                let data = read_bounded(&source_file, MAX_IMPORT)?;
+                if sha256(&data) != source_hash {
+                    return Err("SOURCE_HASH_MISMATCH".into());
+                }
+                let audio = decode_lossless(&data)?;
+                if audio.channels == target_channels {
+                    let meta = probe(&audio);
+                    return Ok(json!({
+                        "path": path,
+                        "sourceHash": source_hash,
+                        "channels": meta.channels,
+                        "sampleRateHz": meta.sample_rate_hz,
+                        "frames": meta.frames,
+                        "probe": meta
+                    }));
+                }
+                let mix_mode = mode.unwrap_or(if target_channels == 1 {
+                    ChannelMixMode::Average
+                } else {
+                    ChannelMixMode::DualMono
+                });
+                let converted = convert_channels(&audio, target_channels, mix_mode)?;
+                let wav_bytes = encode_wav_bytes(&converted)?;
+                if wav_bytes.len() as u64 > MAX_IMPORT {
+                    return Err("INPUT_TOO_LARGE".into());
+                }
+                let new_hash = sha256(&wav_bytes);
+                let new_path = format!("sources/{new_hash}.wav");
+                let meta = probe(&converted);
+                let asset_stub = json!({"path": new_path, "sourceHash": new_hash});
+                store_source(&root, &asset_stub, &wav_bytes)?;
+                Ok(json!({
+                    "path": new_path,
+                    "sourceHash": new_hash,
+                    "channels": meta.channels,
+                    "sampleRateHz": meta.sample_rate_hz,
+                    "frames": meta.frames,
+                    "probe": meta
+                }))
+            }
             Request::CompilerBuild {
                 codec,
                 bitrate_kbps,
@@ -435,17 +526,17 @@ impl StudioHost {
             }
         }
     }
-    fn source(&self, id: &str) -> Outcome<(Value, Vec<u8>)> {
-        let (asset, path) = {
+    fn source(&self, id: &str) -> Outcome<(PathBuf, Value, Vec<u8>)> {
+        let (root, asset, path) = {
             let s = lock(&self.session)?;
             let a = s.project["assets"]
                 .as_array()
                 .and_then(|xs| xs.iter().find(|a| a["uuid"] == id))
                 .ok_or("UNKNOWN_ASSET")?;
             let path = project_path(&s.root, a["path"].as_str().ok_or("INVALID_PATH")?, false)?;
-            (a.clone(), path)
+            (s.root.clone(), a.clone(), path)
         };
-        Ok((asset, read_bounded(&path, MAX_IMPORT)?))
+        Ok((root, asset, read_bounded(&path, MAX_IMPORT)?))
     }
     pub fn import_bytes(&self, name: &str, data: &[u8]) -> Outcome<Value> {
         let result = describe_import(name, data)?;
@@ -637,16 +728,39 @@ impl StudioHost {
         });
         Ok(response)
     }
-    /// Source files are addressed by known asset UUID; builds by immutable version + safe relative path.
+    /// Source files are addressed by known asset UUID or content-addressed hash; builds by immutable version + safe relative path.
     pub fn read_asset(&self, relative: &str) -> Outcome<(Vec<u8>, String)> {
         if let Some(id) = relative.strip_prefix("source/") {
-            let (a, b) = self.source(id)?;
+            let (_, a, b) = self.source(id)?;
             let mime = if a["path"].as_str().unwrap_or("").ends_with(".flac") {
                 "audio/flac"
             } else {
                 "audio/wav"
             };
             return Ok((b, mime.into()));
+        }
+        if let Some(file_name) = relative.strip_prefix("sources/") {
+            let Some((stem, ext)) = file_name.split_once('.') else {
+                return Err("INVALID_PATH".into());
+            };
+            if stem.len() != 64
+                || !stem.bytes().all(|c| matches!(c, b'0'..=b'9' | b'a'..=b'f'))
+                || !matches!(ext, "wav" | "flac")
+            {
+                return Err("INVALID_PATH".into());
+            }
+            let root = lock(&self.session)?.root.clone();
+            let path = project_path(&root, relative, false)?;
+            let data = read_bounded(&path, MAX_IMPORT)?;
+            if sha256(&data) != stem {
+                return Err("SOURCE_HASH_MISMATCH".into());
+            }
+            let mime = if ext == "flac" {
+                "audio/flac"
+            } else {
+                "audio/wav"
+            };
+            return Ok((data, mime.into()));
         }
         let rest = relative.strip_prefix("build/").ok_or("INVALID_RESOURCE")?;
         let (id, path) = rest.split_once('/').ok_or("INVALID_RESOURCE")?;
@@ -710,7 +824,8 @@ impl StudioHost {
                              name: &str,
                              quality: &str,
                              license: &str,
-                             with_loop: bool|
+                             with_loop: bool,
+                             is_spatial: bool|
          -> Outcome<Value> {
             let src = project_path(&golden, rel, false)?;
             let data = read_bounded(&src, MAX_IMPORT)?;
@@ -737,7 +852,8 @@ impl StudioHost {
                 "playbackMode": "buffer",
                 "qualityClass": quality,
                 "licenseRef": license,
-                "trimDb": 0
+                "trimDb": 0,
+                "spatial": is_spatial
             }))
         };
         let a_click1 = import_golden(
@@ -746,12 +862,14 @@ impl StudioHost {
             "ui",
             "kenney-cc0",
             false,
+            false,
         )?;
         let a_click2 = import_golden(
             "kenney/click2.wav",
             "UI_Click_02.wav",
             "ui",
             "kenney-cc0",
+            false,
             false,
         )?;
         let a_switch = import_golden(
@@ -760,6 +878,7 @@ impl StudioHost {
             "ordinary-sfx",
             "kenney-cc0",
             false,
+            false,
         )?;
         let a_loop = import_golden(
             "loop.wav",
@@ -767,6 +886,7 @@ impl StudioHost {
             "critical-ambience",
             "audivren-golden-cc0",
             true,
+            false,
         )?;
         let a_stereo = import_golden(
             "stereo.wav",
@@ -774,6 +894,7 @@ impl StudioHost {
             "critical-sfx",
             "audivren-golden-cc0",
             false,
+            true,
         )?;
 
         let master_id = uuid()?;
@@ -940,7 +1061,7 @@ fn describe_import(name: &str, data: &[u8]) -> Outcome<Value> {
     let hash = sha256(data);
     let path = format!("sources/{hash}.{extension}");
     Ok(
-        json!({"asset":{"uuid":uuid()?,"name":name.rsplit(['/', '\\']).next().unwrap_or("Audio"),"path":path,"sourceHash":hash,"channels":metadata.channels,"sampleRateHz":metadata.sample_rate_hz,"frames":metadata.frames,"loop":null,"loadPolicy":if metadata.duration_sec>30.0{"media"}else{"on-demand"},"playbackMode":if metadata.duration_sec>30.0{"media"}else{"buffer"},"qualityClass":if metadata.duration_sec>30.0{"music"}else{"ordinary-sfx"},"licenseRef":"owner-import-unreviewed","trimDb":0},"probe":metadata}),
+        json!({"asset":{"uuid":uuid()?,"name":name.rsplit(['/', '\\']).next().unwrap_or("Audio"),"path":path,"sourceHash":hash,"channels":metadata.channels,"sampleRateHz":metadata.sample_rate_hz,"frames":metadata.frames,"loop":null,"loadPolicy":if metadata.duration_sec>30.0{"media"}else{"on-demand"},"playbackMode":if metadata.duration_sec>30.0{"media"}else{"buffer"},"qualityClass":if metadata.duration_sec>30.0{"music"}else{"ordinary-sfx"},"licenseRef":"owner-import-unreviewed","trimDb":0,"spatial":false},"probe":metadata}),
     )
 }
 fn store_source(root: &Path, asset: &Value, data: &[u8]) -> Outcome<()> {
@@ -1035,6 +1156,8 @@ mod tests {
         let peaks = host
             .call(Request::MediaPeaks {
                 asset_id: asset_id.clone(),
+                path: None,
+                source_hash: None,
             })
             .unwrap();
         assert!(peaks["bins"].as_u64().unwrap() >= 1);
@@ -1042,6 +1165,8 @@ mod tests {
         let peaks2 = host
             .call(Request::MediaPeaks {
                 asset_id: asset_id.clone(),
+                path: None,
+                source_hash: None,
             })
             .unwrap();
         assert_eq!(peaks["sourceHash"], peaks2["sourceHash"]);
@@ -1180,6 +1305,127 @@ mod tests {
             host.export_to(&nested_dir).unwrap_err(),
             "EXPORT_TARGET_INSIDE_SOURCE"
         );
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn converts_asset_channels_losslessly_and_preserves_spatial_defaults() {
+        let (host, dir) = temp_host();
+        let snap = host.call(Request::ProjectExample).unwrap();
+        let assets = snap["project"]["assets"].as_array().unwrap();
+        let click = assets
+            .iter()
+            .find(|a| a["name"] == "UI_Click_01.wav")
+            .unwrap();
+        let spatial_ping = assets
+            .iter()
+            .find(|a| a["name"] == "SFX_Spatial_Ping.wav")
+            .unwrap();
+        assert_eq!(click["spatial"], false);
+        assert_eq!(spatial_ping["spatial"], true);
+        assert_eq!(spatial_ping["channels"], 2);
+
+        // Convert 2ch Stereo -> 1ch Mono (Average)
+        let orig_path = spatial_ping["path"].as_str().unwrap().to_string();
+        let orig_hash = spatial_ping["sourceHash"].as_str().unwrap().to_string();
+        let mono = host
+            .call(Request::MediaConvertChannels {
+                path: orig_path.clone(),
+                source_hash: orig_hash.clone(),
+                target_channels: 1,
+                mode: Some(ChannelMixMode::Average),
+            })
+            .unwrap();
+        assert_eq!(mono["channels"], 1);
+        assert_eq!(mono["frames"], spatial_ping["frames"]);
+        let mono_path = mono["path"].as_str().unwrap().to_string();
+        let mono_hash = mono["sourceHash"].as_str().unwrap().to_string();
+        assert_ne!(mono_hash, orig_hash);
+
+        // Converted file is immediately readable via content-addressed path AND peaks, while original stays intact for Undo
+        let (mono_wav, mime) = host.read_asset(&mono_path).unwrap();
+        assert_eq!(mime, "audio/wav");
+        assert_eq!(sha256(&mono_wav), mono_hash);
+        let (orig_wav, _) = host.read_asset(&orig_path).unwrap();
+        assert_eq!(sha256(&orig_wav), orig_hash);
+        let mono_peaks = host
+            .call(Request::MediaPeaks {
+                asset_id: spatial_ping["uuid"].as_str().unwrap().to_string(),
+                path: Some(mono_path.clone()),
+                source_hash: Some(mono_hash.clone()),
+            })
+            .unwrap();
+        assert_eq!(mono_peaks["channels"].as_array().unwrap().len(), 1);
+
+        // Convert 1ch Mono -> 2ch Stereo (DualMono)
+        let back_stereo = host
+            .call(Request::MediaConvertChannels {
+                path: mono_path,
+                source_hash: mono_hash,
+                target_channels: 2,
+                mode: Some(ChannelMixMode::DualMono),
+            })
+            .unwrap();
+        assert_eq!(back_stereo["channels"], 2);
+        assert_eq!(back_stereo["frames"], spatial_ping["frames"]);
+
+        // Media asset rejects spatial=true in validator
+        let mut invalid = snap["project"].clone();
+        invalid["assets"][0]["loadPolicy"] = json!("media");
+        invalid["assets"][0]["playbackMode"] = json!("media");
+        invalid["assets"][0]["spatial"] = json!(true);
+        let validation = host
+            .call(Request::ProjectValidate { project: invalid })
+            .unwrap();
+        assert_eq!(validation["valid"], false);
+
+        // ProjectValidate synchronizes registry on unsaved session drafts so new objects pass without false /registry failures
+        let mut draft_with_new_state = snap["project"].clone();
+        draft_with_new_state["params"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!({
+                "uuid": "00000000-0000-4000-8000-000000000998",
+                "name": "State_Unsaved",
+                "type": "state",
+                "scope": "global",
+                "smoothingMs": 150,
+                "default": "Off",
+                "values": ["Off", "On"]
+            }));
+        let draft_validation = host
+            .call(Request::ProjectValidate {
+                project: draft_with_new_state,
+            })
+            .unwrap();
+        assert_eq!(draft_validation["valid"], true);
+
+        // MediaPeaks & MediaConvertChannels accept valid custom relative paths outside `sources/` and no-op same-channel requests
+        let project_root = host.session.lock().unwrap().root.clone();
+        fs::create_dir_all(project_root.join("audio")).unwrap();
+        let src_bytes =
+            fs::read(project_root.join(spatial_ping["path"].as_str().unwrap())).unwrap();
+        let custom_hash = sha256(&src_bytes);
+        fs::write(project_root.join("audio/custom.wav"), &src_bytes).unwrap();
+        let custom_peaks = host
+            .call(Request::MediaPeaks {
+                asset_id: spatial_ping["uuid"].as_str().unwrap().into(),
+                path: Some("audio/custom.wav".into()),
+                source_hash: Some(custom_hash.clone()),
+            })
+            .unwrap();
+        assert_eq!(custom_peaks["sourceHash"], custom_hash);
+        let noop_convert = host
+            .call(Request::MediaConvertChannels {
+                path: "audio/custom.wav".into(),
+                source_hash: custom_hash.clone(),
+                target_channels: 2,
+                mode: Some(ChannelMixMode::DualMono),
+            })
+            .unwrap();
+        assert_eq!(noop_convert["path"], "audio/custom.wav");
+        assert_eq!(noop_convert["sourceHash"], custom_hash);
 
         let _ = fs::remove_dir_all(&dir);
     }

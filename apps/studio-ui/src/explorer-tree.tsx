@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { isMediaEvent, nameOf } from './model.js';
-import type { Asset, Bank, Event, Kind, Project, Sound } from './model.js';
+import type { Asset, Bank, Event, Kind, Param, Project, Sound } from './model.js';
 import { hasObjectDrag, readObjectDrag, startObjectDrag } from './interactions.js';
-import { loadPolicyLabel } from './terminology.js';
 import type { Translate } from './components.js';
 import {
   IconBolt,
@@ -13,6 +12,8 @@ import {
   IconFolder,
   IconMusic,
   IconPlus,
+  IconSliders,
+  IconSwitch,
   IconWave,
 } from './icons.js';
 
@@ -85,36 +86,69 @@ export function WwiseHierarchyTree({
     const bMap = new Map(project.buses.map((b) => [b.uuid, b]));
 
     const childSoundIds = new Set<string>();
-    if (kind === 'sounds' && !q) {
+    const wrappedAssetIds = new Set<string>();
+    if (kind === 'sounds') {
       for (const s of project.sounds) {
-        if (s.type === 'switch') s.branches.forEach((b) => childSoundIds.add(b.soundId));
-        else if (s.type !== 'single') s.children.forEach((c) => childSoundIds.add(c));
+        if (s.type === 'single') wrappedAssetIds.add(s.assetId);
+        else if (!q) {
+          if (s.type === 'switch') s.branches.forEach((b) => childSoundIds.add(b.soundId));
+          else s.children.forEach((c) => childSoundIds.add(c));
+        }
       }
     }
+    const orphanAssets = kind === 'sounds' ? project.assets.filter((a) => !wrappedAssetIds.has(a.uuid)) : [];
+    const matchesQuery = (item: Asset | Sound | Event | Bank) => {
+      if (!q) return true;
+      if (nameOf(item).toLowerCase().includes(q)) return true;
+      if (kind === 'sounds' && 'type' in item && item.type === 'single' && 'assetId' in item && typeof item.assetId === 'string') {
+        const linked = aMap.get(item.assetId);
+        if (linked && nameOf(linked).toLowerCase().includes(q)) return true;
+      }
+      return false;
+    };
 
     const assigned = new Set<string>();
-    const list: { uuid: string; name: string; isVirtual?: boolean; items: (Asset | Sound | Event | Bank)[] }[] = [];
+    const assignedOrphans = new Set<string>();
+    const list: {
+      uuid: string;
+      name: string;
+      isVirtual?: boolean;
+      items: (Asset | Sound | Event | Bank)[];
+      orphanAssets: Asset[];
+    }[] = [];
 
     for (const wu of project.workUnits) {
       const wuSet = new Set(wu.objects);
       const items = project[kind].filter((item) => {
         if (!wuSet.has(item.uuid)) return false;
         assigned.add(item.uuid);
-        if (q && !nameOf(item).toLowerCase().includes(q)) return false;
+        if (!matchesQuery(item)) return false;
         if (kind === 'sounds' && !q && childSoundIds.has(item.uuid)) return false;
         return true;
       });
-      list.push({ uuid: wu.uuid, name: wu.name, items });
+      const orphans = orphanAssets.filter((a) => {
+        if (!wuSet.has(a.uuid)) return false;
+        assignedOrphans.add(a.uuid);
+        return matchesQuery(a);
+      });
+      list.push({ uuid: wu.uuid, name: wu.name, items, orphanAssets: orphans });
     }
 
     const unassigned = project[kind].filter((item) => {
       if (assigned.has(item.uuid)) return false;
-      if (q && !nameOf(item).toLowerCase().includes(q)) return false;
+      if (!matchesQuery(item)) return false;
       if (kind === 'sounds' && !q && childSoundIds.has(item.uuid)) return false;
       return true;
     });
-    if (unassigned.length > 0 || list.length === 0) {
-      list.push({ uuid: '__default__', name: t('未归类对象', 'Unassigned'), isVirtual: true, items: unassigned });
+    const unassignedOrphans = orphanAssets.filter((a) => !assignedOrphans.has(a.uuid) && matchesQuery(a));
+    if (unassigned.length > 0 || unassignedOrphans.length > 0 || list.length === 0) {
+      list.push({
+        uuid: '__default__',
+        name: t('未归类对象', 'Unassigned'),
+        isVirtual: true,
+        items: unassigned,
+        orphanAssets: unassignedOrphans,
+      });
     }
     return { soundMap: sMap, assetMap: aMap, busMap: bMap, groups: list };
   }, [project, kind, q, t]);
@@ -145,13 +179,16 @@ export function WwiseHierarchyTree({
     depth: number,
     branchLabel?: string,
     ancestors = new Set<string>(),
+    siblingIdx = 0,
   ): ReactNode => {
     if (ancestors.has(sound.uuid)) return null;
     const nextAncestors = new Set(ancestors);
     nextAncestors.add(sound.uuid);
     const isContainer = sound.type !== 'single';
     const isExpanded = !collapsed[`snd:${sound.uuid}`];
-    const isSelected = selectedKind === 'sounds' && selectedId === sound.uuid;
+    const isSelected =
+      (selectedKind === 'sounds' && selectedId === sound.uuid) ||
+      (selectedKind === 'assets' && sound.type === 'single' && sound.assetId === selectedId);
     const isRenaming = renamingId === sound.uuid;
     const canDropChild = sound.type === 'random' || sound.type === 'layer' || sound.type === 'sequence';
 
@@ -174,7 +211,7 @@ export function WwiseHierarchyTree({
     const busName = sound.busId ? busMap.get(sound.busId)?.name : undefined;
 
     return (
-      <div key={`${sound.uuid}-${branchLabel ?? depth}`}>
+      <div key={`${sound.uuid}-${siblingIdx}-${branchLabel ?? depth}`}>
         <div
           draggable={!isRenaming}
           className={`wwise-row ${isSelected ? 'selected' : ''} ${dropTarget === `snd:${sound.uuid}` ? 'drop-active' : ''}`}
@@ -246,17 +283,27 @@ export function WwiseHierarchyTree({
               </strong>
             )}
             <small>
-              {busName ? `${busName} · ` : ''}
-              {sound.maxInstances ? `Max ${sound.maxInstances} · ` : ''}
-              {isContainer
-                ? `${children.length} ${t('子项', 'items')}`
-                : linkedAsset
-                  ? `${(linkedAsset.frames / linkedAsset.sampleRateHz).toFixed(2)}s${linkedAsset.loop ? ' · LOOP' : ''}`
-                  : 'single'}
+              {isContainer ? (
+                <>
+                  {children.length} {t('子项', 'items')}
+                  {busName ? ` · ${busName}` : ''}
+                </>
+              ) : linkedAsset ? (
+                <>
+                  {linkedAsset.spatial ? '3D' : '2D'} · {linkedAsset.channels === 1 ? 'Mono' : 'Stereo'} ·{' '}
+                  {(linkedAsset.frames / linkedAsset.sampleRateHz).toFixed(2)}s
+                  {linkedAsset.loop && <> · {t('循环', 'Loop')}</>}
+                </>
+              ) : (
+                'single'
+              )}
             </small>
           </span>
         </div>
-        {isContainer && isExpanded && depth < 4 && children.map((c) => renderSoundNode(c.sound, depth + 1, c.label, nextAncestors))}
+        {isContainer &&
+          isExpanded &&
+          depth < project.settings.maxContainerDepth &&
+          children.map((c, idx) => renderSoundNode(c.sound, depth + 1, c.label, nextAncestors, idx))}
       </div>
     );
   };
@@ -295,7 +342,7 @@ export function WwiseHierarchyTree({
                 setDropTarget(null);
                 if (group.isVirtual) return;
                 const payload = readObjectDrag(e);
-                if (payload && payload.kind !== 'workUnit') {
+                if (payload && payload.kind !== 'workUnit' && payload.kind !== 'params' && payload.kind !== 'buses') {
                   e.preventDefault();
                   e.stopPropagation();
                   onDropOnWorkUnit(group.uuid, payload.kind, payload.uuid);
@@ -328,7 +375,7 @@ export function WwiseHierarchyTree({
               ) : (
                 <strong className="wwise-folder-name">{group.name}</strong>
               )}
-              <span className="wwise-count">{group.items.length}</span>
+              <span className="wwise-count">{group.items.length + group.orphanAssets.length}</span>
               {!group.isVirtual && (
                 <button
                   type="button"
@@ -347,10 +394,41 @@ export function WwiseHierarchyTree({
 
             {isExpanded && (
               <div className="wwise-group-body">
-                {group.items.length === 0 ? (
+                {group.items.length === 0 && group.orphanAssets.length === 0 ? (
                   <p className="wwise-empty">{t('空目录（右键或点 + 新建）', 'Empty (right-click or +)')}</p>
                 ) : kind === 'sounds' ? (
-                  (group.items as Sound[]).map((s) => renderSoundNode(s, 0))
+                  <>
+                    {(group.items as Sound[]).map((s) => renderSoundNode(s, 0))}
+                    {group.orphanAssets.map((a) => {
+                      const isSelected = selectedKind === 'assets' && selectedId === a.uuid;
+                      return (
+                        <div
+                          key={a.uuid}
+                          draggable={renamingId !== a.uuid}
+                          className={`wwise-row ${isSelected ? 'selected' : ''}`}
+                          style={{ paddingLeft: 18 }}
+                          onClick={() => onSelect('assets', a.uuid)}
+                          onContextMenu={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onOpenObjectMenu(e, 'assets', a);
+                          }}
+                          onDragStart={(e) => startObjectDrag(e, { kind: 'assets', uuid: a.uuid, name: nameOf(a) })}
+                        >
+                          <span className={`object-icon small ${a.playbackMode === 'media' ? 'media-tint' : ''}`}>
+                            {a.playbackMode === 'media' ? <IconMusic size={12} /> : <IconWave size={12} />}
+                          </span>
+                          <span className="wwise-row-copy">
+                            {renamingId === a.uuid ? renderInlineRename('assets', a.uuid) : <strong>{nameOf(a)}</strong>}
+                            <small>
+                              {a.spatial ? '3D' : '2D'} · {a.channels === 1 ? 'Mono' : 'Stereo'} · {(a.frames / a.sampleRateHz).toFixed(2)}s
+                              {a.loop && <> · {t('循环', 'Loop')}</>}
+                            </small>
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </>
                 ) : kind === 'assets' ? (
                   (group.items as Asset[]).map((a) => {
                     const isSelected = selectedKind === 'assets' && selectedId === a.uuid;
@@ -374,7 +452,7 @@ export function WwiseHierarchyTree({
                         <span className="wwise-row-copy">
                           {renamingId === a.uuid ? renderInlineRename('assets', a.uuid) : <strong>{nameOf(a)}</strong>}
                           <small>
-                            {loadPolicyLabel(t, a.loadPolicy)} · {(a.frames / a.sampleRateHz).toFixed(2)}s
+                            {a.spatial ? '3D' : '2D'} · {a.channels === 1 ? 'Mono' : 'Stereo'} · {(a.frames / a.sampleRateHz).toFixed(2)}s
                             {a.loop && <> · {t('循环', 'Loop')}</>}
                           </small>
                         </span>
@@ -436,6 +514,257 @@ export function WwiseHierarchyTree({
                             {t('事件：{count}', 'Events: {count}', { count: b.entryEvents.length })} · {Math.round(b.budgetBytes / 1048576)} MiB
                           </small>
                         </span>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Wwise-style Game Syncs Tree grouped into States, Switches, and RTPC with expandable child values & Blueprint drag. */
+export function WwiseSyncsTree({
+  project,
+  query,
+  selectedId,
+  selectedKind,
+  liveSyncs,
+  renamingId,
+  onClearRename,
+  onCommitRenameObject,
+  t,
+  onSelect,
+  onAddParam,
+  onApplySync,
+  onOpenObjectMenu,
+  onOpenValueMenu,
+}: {
+  project: Project;
+  query: string;
+  selectedId: string;
+  selectedKind: Kind;
+  liveSyncs: Record<string, string | number>;
+  renamingId: string | null;
+  onClearRename: () => void;
+  onCommitRenameObject: (k: Kind, uuid: string, name: string) => void;
+  t: Translate;
+  onSelect: (k: Kind, uuid: string) => void;
+  onAddParam: (type: Param['type']) => void;
+  onApplySync: (paramUuid: string, value: string | number) => void;
+  onOpenObjectMenu: (e: ReactMouseEvent, k: Kind, item: { uuid: string; [key: string]: unknown }) => void;
+  onOpenValueMenu: (e: ReactMouseEvent, param: Param, value: string) => void;
+}) {
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [renameText, setRenameText] = useState('');
+  const renameInputRef = useRef<HTMLInputElement>(null);
+  const renameCancelledRef = useRef(false);
+  const q = query.trim().toLowerCase();
+
+  useEffect(() => {
+    if (!renamingId) return;
+    renameCancelledRef.current = false;
+    const obj = project.params.find((p) => p.uuid === renamingId);
+    if (!obj) return;
+    setRenameText(obj.name);
+    requestAnimationFrame(() => {
+      renameInputRef.current?.focus();
+      renameInputRef.current?.select();
+    });
+  }, [renamingId]);
+
+  const toggle = (key: string) => setCollapsed((prev) => ({ ...prev, [key]: !prev[key] }));
+
+  const groups: {
+    type: Param['type'];
+    title: string;
+    addLabel: string;
+    icon: ReactNode;
+    items: Param[];
+  }[] = [
+    {
+      type: 'state',
+      title: t('状态组 (States)', 'States'),
+      addLabel: t('新建 State 状态组', 'New State Group'),
+      icon: <IconBolt size={12} />,
+      items: project.params.filter(
+        (p) => p.type === 'state' && (!q || p.name.toLowerCase().includes(q) || p.values.some((v) => v.toLowerCase().includes(q))),
+      ),
+    },
+    {
+      type: 'switch',
+      title: t('切换组 (Switches)', 'Switches'),
+      addLabel: t('新建 Switch 切换组', 'New Switch Group'),
+      icon: <IconSwitch size={12} />,
+      items: project.params.filter(
+        (p) => p.type === 'switch' && (!q || p.name.toLowerCase().includes(q) || p.values.some((v) => v.toLowerCase().includes(q))),
+      ),
+    },
+    {
+      type: 'rtpc',
+      title: t('游戏参数 (RTPC)', 'RTPC Parameters'),
+      addLabel: t('新建 RTPC 参数', 'New RTPC'),
+      icon: <IconSliders size={12} />,
+      items: project.params.filter((p) => p.type === 'rtpc' && (!q || p.name.toLowerCase().includes(q))),
+    },
+  ];
+
+  return (
+    <div className="wwise-tree">
+      {groups.map((group) => {
+        const isOpen = !collapsed[`sync-cat:${group.type}`];
+        return (
+          <div className="wwise-group" key={group.type}>
+            <div className="wwise-folder" onClick={() => toggle(`sync-cat:${group.type}`)}>
+              <span className="tree-chevron">
+                {isOpen ? <IconChevronDown size={11} /> : <IconChevronRight size={11} />}
+              </span>
+              {group.icon}
+              <strong className="wwise-folder-name">{group.title}</strong>
+              <span className="wwise-count">{group.items.length}</span>
+              <button
+                type="button"
+                className="folder-quick-add"
+                title={group.addLabel}
+                aria-label={group.addLabel}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onAddParam(group.type);
+                }}
+              >
+                <IconPlus size={11} />
+              </button>
+            </div>
+
+            {isOpen && (
+              <div className="wwise-group-body">
+                {group.items.length === 0 ? (
+                  <p className="wwise-empty">{t('暂无条目（点 + 新建）', 'None yet (click +)')}</p>
+                ) : (
+                  group.items.map((param) => {
+                    const isSelected = selectedKind === 'params' && selectedId === param.uuid;
+                    const isRenaming = renamingId === param.uuid;
+                    const isDiscrete = param.type !== 'rtpc';
+                    const expanded = !collapsed[`sync:${param.uuid}`];
+                    const activeVal = isDiscrete ? String(liveSyncs[param.uuid] ?? param.default) : '';
+                    const badge = param.type === 'state' ? 'ST' : param.type === 'switch' ? 'SW' : 'RTPC';
+                    return (
+                      <div key={param.uuid}>
+                        <div
+                          draggable={!isRenaming}
+                          className={`wwise-row ${isSelected ? 'selected' : ''}`}
+                          style={{ paddingLeft: 10 }}
+                          onClick={() => onSelect('params', param.uuid)}
+                          onContextMenu={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onOpenObjectMenu(e, 'params', param);
+                          }}
+                          onDragStart={(e) => {
+                            e.stopPropagation();
+                            startObjectDrag(e, { kind: 'params', uuid: param.uuid, name: param.name });
+                          }}
+                        >
+                          {isDiscrete ? (
+                            <button
+                              type="button"
+                              className="tree-chevron"
+                              aria-label={t('展开或折叠状态值', 'Toggle values')}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggle(`sync:${param.uuid}`);
+                              }}
+                            >
+                              {expanded ? <IconChevronDown size={11} /> : <IconChevronRight size={11} />}
+                            </button>
+                          ) : (
+                            <span className="tree-chevron-spacer" />
+                          )}
+                          <span className={`wwise-badge sync-${param.type}`}>{badge}</span>
+                          <span className="wwise-row-copy">
+                            {isRenaming ? (
+                              <input
+                                ref={renameInputRef}
+                                className="inline-rename-input"
+                                value={renameText}
+                                onClick={(e) => e.stopPropagation()}
+                                onChange={(e) => setRenameText(e.target.value)}
+                                onBlur={() => {
+                                  if (!renameCancelledRef.current) onCommitRenameObject('params', param.uuid, renameText);
+                                  onClearRename();
+                                }}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter') e.currentTarget.blur();
+                                  if (e.key === 'Escape') {
+                                    renameCancelledRef.current = true;
+                                    onClearRename();
+                                  }
+                                }}
+                              />
+                            ) : (
+                              <strong>{param.name}</strong>
+                            )}
+                            <small>
+                              {param.type === 'rtpc'
+                                ? `${param.range.min}..${param.range.max} ${param.unit} · ${param.smoothingMs}ms`
+                                : param.type === 'state'
+                                  ? `${param.values.length} · ${param.smoothingMs}ms · ${activeVal}`
+                                  : `${param.values.length} · ${param.scope} · ${activeVal}`}
+                            </small>
+                          </span>
+                        </div>
+
+                        {isDiscrete && expanded && (
+                          <div className="sync-children-list">
+                            {param.values.map((val) => {
+                              const isActive = activeVal === val;
+                              const isDefault = param.default === val;
+                              return (
+                                <div
+                                  key={val}
+                                  draggable={param.type === 'state'}
+                                  className={`wwise-row sync-value-row ${isActive ? 'sync-active' : ''}`}
+                                  style={{ paddingLeft: 28 }}
+                                  title={
+                                    param.type === 'state'
+                                      ? t('点击激活此状态 · 拖入事件蓝图可创建 Set State', 'Click to activate state · Drag into Event Blueprint to Set State')
+                                      : t('点击切换当前试听值', 'Click to set live switch value')
+                                  }
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onSelect('params', param.uuid);
+                                    onApplySync(param.uuid, val);
+                                  }}
+                                  onContextMenu={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    onOpenValueMenu(e, param, val);
+                                  }}
+                                  onDragStart={(e) => {
+                                    if (param.type !== 'state') return;
+                                    e.stopPropagation();
+                                    startObjectDrag(e, {
+                                      kind: 'params',
+                                      uuid: param.uuid,
+                                      name: `${param.name} = ${val}`,
+                                      stateValue: val,
+                                    });
+                                  }}
+                                >
+                                  <span className={`sync-value-dot ${isActive ? 'on' : ''}`} />
+                                  <span className="wwise-row-copy">
+                                    <strong>{val}</strong>
+                                  </span>
+                                  {isDefault && <span className="sync-default-tag">{t('默认', 'Def')}</span>}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
                       </div>
                     );
                   })

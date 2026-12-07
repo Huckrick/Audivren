@@ -125,8 +125,14 @@ function query(project: Project, revision: number, params: Record<string, unknow
 
 function actions(value: unknown): Event['actions'] {
   if (!Array.isArray(value) || value.length === 0 || value.length > 100) throw new AapiError('INVALID_PARAMS');
-  // Rust validates the discriminated action schema, references and graph before any commit.
-  return value.map(record) as unknown as Event['actions'];
+  // Normalize UUID fields inside actions to lowercase for Rust schema parity before validation.
+  return value.map((item) => {
+    const rec = { ...record(item) };
+    for (const key of ['soundId', 'busId', 'parameterId'] as const) {
+      if (typeof rec[key] === 'string') rec[key] = uuid(rec[key]);
+    }
+    return rec;
+  }) as unknown as Event['actions'];
 }
 
 function addUnreviewedLicense(project: Project) {
@@ -307,7 +313,10 @@ export async function serveAapi(sessionId: string, current: () => AapiEditor, ac
           check();
           if (!result.valid) throw new AapiError('INVALID_PROJECT', result.issues);
           await claim(batch.uploads);
-          model.execute(text(params.label ?? 'AAPI edit'), (draft) => Object.assign(draft, batch.project));
+          model.execute(text(params.label ?? 'AAPI edit'), (draft) => {
+            const liveRegistry = draft.registry;
+            Object.assign(draft, batch.project, { registry: liveRegistry });
+          });
           return { revision: model.version, results: batch.results };
         }
         case 'project.save':

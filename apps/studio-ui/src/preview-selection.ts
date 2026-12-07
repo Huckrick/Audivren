@@ -91,22 +91,48 @@ export class PreviewSelection {
         value: (id) => {
           const p = this.params.get(id);
           if (!p) throw new Error('UNKNOWN_PARAMETER');
-          return sync[p.uuid] ?? p.default;
+          const raw = sync[p.uuid];
+          if (p.type === 'rtpc') {
+            const n = Number(raw);
+            return Number.isFinite(n) ? Math.max(p.range.min, Math.min(p.range.max, n)) : p.default;
+          }
+          return typeof raw === 'string' && p.values.includes(raw) ? raw : p.default;
         },
       },
       tx,
     );
+    const soundByUuid = new Map(this.project.sounds.map((s) => [s.uuid, s]));
+    const masterBusUuid = this.project.buses.find((b) => b.parentId === null)?.uuid;
+    const pathToLeaf = (rootUuid: string, targetUuid: string): string[] => {
+      const visited = new Set<string>();
+      const dfs = (cur: string): string[] | null => {
+        if (cur === targetUuid) return [cur];
+        if (visited.has(cur)) return null;
+        visited.add(cur);
+        const node = soundByUuid.get(cur);
+        if (!node || node.type === 'single') return null;
+        const kids = node.type === 'switch' ? node.branches.map((b) => b.soundId) : node.children;
+        for (const kid of kids) {
+          const sub = dfs(kid);
+          if (sub) return [cur, ...sub];
+        }
+        return null;
+      };
+      return dfs(rootUuid) ?? [targetUuid];
+    };
     const leaves = recipes.map((r) => {
       const asset = this.assets.get(r.assetId);
       if (!asset) throw new Error('UNKNOWN_ASSET');
+      const leafSoundUuid = this.uuids.get(r.soundId) ?? sound.uuid;
       const chain: string[] = [];
-      let bus = r.busId === undefined ? fallbackBus : this.uuids.get(r.busId);
+      let bus = (r.busId === undefined ? fallbackBus : this.uuids.get(r.busId)) ?? masterBusUuid;
       while (bus && !chain.includes(bus)) {
         chain.push(bus);
         bus = this.buses.get(bus)?.parentId ?? undefined;
       }
       return {
         asset,
+        soundIds: pathToLeaf(sound.uuid, leafSoundUuid),
         busChain: chain,
         baseGainDb: r.gainDb + (asset.trimDb ?? 0),
         basePitchSemitones: r.pitchSemitones,
